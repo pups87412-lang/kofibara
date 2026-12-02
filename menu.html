@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Меню — ТОКИО Суши-бар</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">ТОКИ<span>О</span></a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="menu.html" class="active">Меню</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="accountBtn">Аккаунт</button>
+        <button class="btn btn-red" id="cartBtn">
+          Корзина <span id="cartCount"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- МЕНЮ -->
+  <h2 class="section-title" style="margin-top:40px;">Меню</h2>
+
+  <div class="menu-grid">
+
+    <!-- Карточки блюд -->
+    <div class="menu-card" onclick="addToCart('Филадельфия', 590)">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="menu-body">
+        <h4>Филадельфия</h4>
+        <p class="desc">Лосось, сливочный сыр, огурец</p>
+        <span class="price">590 ₽</span>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="addToCart('Калифорния', 520)">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="menu-body">
+        <h4>Калифорния</h4>
+        <p class="desc">Краб, авокадо, икра тобико</p>
+        <span class="price">520 ₽</span>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="addToCart('Дракон', 640)">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="menu-body">
+        <h4>Дракон</h4>
+        <p class="desc">Угорь, авокадо, соус унаги</p>
+        <span class="price">640 ₽</span>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="addToCart('Сет Токио', 1490)">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="menu-body">
+        <h4>Сет Токио</h4>
+        <p class="desc">32 ролла, ассорти</p>
+        <span class="price">1490 ₽</span>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="addToCart('Мисо-суп', 290)">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="menu-body">
+        <h4>Мисо-суп</h4>
+        <p class="desc">Тофу, водоросли, зелёный лук</p>
+        <span class="price">290 ₽</span>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="addToCart('Удон с курицей', 390)">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="menu-body">
+        <h4>Удон с курицей</h4>
+        <p class="desc">Пшеничная лапша, овощи, соус</p>
+        <span class="price">390 ₽</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    © ТОКИО Суши-бар · Барнаул
+  </footer>
+
+  <!-- ВАЖНО: type="module" для Firebase -->
+  <script type="module" src="cart.js"></script>
+</body>
+</html>

@@ -2,7 +2,6 @@
    ТОКИО — Firebase Auth + Firestore + Корзина
    ========================================= */
 
-// Firebase SDK (v10, модульный через CDN)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getAuth,
@@ -18,7 +17,6 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// Конфиг Firebase
 const firebaseConfig = {
   apiKey: "AIzaSyB-f7xWJKcxiNX6dGuWuxqh6c7E",
   authDomain: "tokyo-sushi-9220e.firebaseapp.com",
@@ -32,11 +30,9 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// ----- Состояние -----
 let currentUser = null;
 let cart = JSON.parse(localStorage.getItem('tokyo_cart') || '[]');
 
-// ----- DOM (появляются после загрузки страницы) -----
 document.addEventListener('DOMContentLoaded', () => {
   injectCartModal();
   injectAccountModal();
@@ -44,12 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCartCount();
 });
 
-// =========================================
-// МОДАЛКА КОРЗИНЫ (вставляется в body)
-// =========================================
+/* ===== МОДАЛКА КОРЗИНЫ ===== */
 function injectCartModal() {
   if (document.getElementById('cartModal')) return;
-
   const html = `
   <div class="modal-overlay" id="cartModal">
     <div class="modal">
@@ -60,7 +53,7 @@ function injectCartModal() {
         <span>Итого:</span>
         <span class="sum" id="cartTotalSum">0 ₽</span>
       </div>
-      <div id="cartAuthNote" style="color:#8A8A8A;font-size:14px;margin-bottom:14px;display:none;">
+      <div id="cartAuthNote" style="color:#8C8078;font-size:14px;margin-bottom:14px;display:none;">
         Для оформления заказа войдите через Google.
       </div>
       <button class="btn btn-red" id="checkoutBtn" onclick="checkout()">Оформить заказ</button>
@@ -69,19 +62,16 @@ function injectCartModal() {
   document.body.insertAdjacentHTML('beforeend', html);
 }
 
-// =========================================
-// МОДАЛКА АККАУНТА
-// =========================================
+/* ===== МОДАЛКА АККАУНТА ===== */
 function injectAccountModal() {
   if (document.getElementById('accountModal')) return;
-
   const html = `
   <div class="modal-overlay" id="accountModal">
     <div class="modal">
       <button class="modal-close" onclick="closeAccount()">×</button>
       <div id="accountGuest">
         <h3>Вход</h3>
-        <p style="color:#8A8A8A;font-size:14px;margin-bottom:18px;">
+        <p style="color:#8C8078;font-size:14px;margin-bottom:18px;">
           Войдите через Google, чтобы оформлять заказы.
         </p>
         <button class="btn btn-red" onclick="loginWithGoogle()">
@@ -90,8 +80,8 @@ function injectAccountModal() {
       </div>
       <div id="accountUser" style="display:none;">
         <h3>Аккаунт</h3>
-        <p id="accountName" style="margin-bottom:6px;font-size:17px;"></p>
-        <p id="accountEmail" style="color:#8A8A8A;font-size:14px;margin-bottom:18px;"></p>
+        <p id="accountName" style="margin-bottom:6px;font-size:17px;font-weight:700;"></p>
+        <p id="accountEmail" style="color:#8C8078;font-size:14px;margin-bottom:18px;"></p>
         <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
       </div>
     </div>
@@ -99,20 +89,15 @@ function injectAccountModal() {
   document.body.insertAdjacentHTML('beforeend', html);
 }
 
-// =========================================
-// КНОПКИ В ШАПКЕ
-// =========================================
+/* ===== КНОПКИ В ШАПКЕ ===== */
 function bindHeaderButtons() {
   const cartBtn = document.getElementById('cartBtn');
   const accountBtn = document.getElementById('accountBtn');
-
   if (cartBtn) cartBtn.addEventListener('click', openCart);
   if (accountBtn) accountBtn.addEventListener('click', openAccount);
 }
 
-// =========================================
-// ОТКРЫТИЕ / ЗАКРЫТИЕ
-// =========================================
+/* ===== ОТКРЫТИЕ / ЗАКРЫТИЕ ===== */
 window.openCart = function () {
   renderCart();
   document.getElementById('cartModal').classList.add('open');
@@ -127,19 +112,13 @@ window.closeAccount = function () {
   document.getElementById('accountModal').classList.remove('open');
 };
 
-// =========================================
-// КОРЗИНА: добавить товар
-// =========================================
+/* ===== КОРЗИНА ===== */
 window.addToCart = function (name, price) {
   const existing = cart.find(i => i.name === name);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ name, price, qty: 1 });
-  }
+  if (existing) existing.qty += 1;
+  else cart.push({ name, price, qty: 1 });
   saveCart();
   renderCartCount();
-  // мини-уведомление
   alert(`«${name}» добавлено в корзину`);
 };
 
@@ -160,7 +139,6 @@ function renderCart() {
   const totalSum = document.getElementById('cartTotalSum');
   const authNote = document.getElementById('cartAuthNote');
   const checkoutBtn = document.getElementById('checkoutBtn');
-
   if (!box) return;
 
   if (cart.length === 0) {
@@ -205,9 +183,7 @@ window.removeFromCart = function (idx) {
   renderCartCount();
 };
 
-// =========================================
-// ВХОД / ВЫХОД
-// =========================================
+/* ===== ВХОД / ВЫХОД ===== */
 window.loginWithGoogle = async function () {
   const provider = new GoogleAuthProvider();
   try {
@@ -219,11 +195,8 @@ window.loginWithGoogle = async function () {
 };
 
 window.logoutUser = async function () {
-  try {
-    await signOut(auth);
-  } catch (e) {
-    alert('Ошибка выхода: ' + e.message);
-  }
+  try { await signOut(auth); }
+  catch (e) { alert('Ошибка выхода: ' + e.message); }
 };
 
 onAuthStateChanged(auth, (user) => {
@@ -242,20 +215,16 @@ onAuthStateChanged(auth, (user) => {
     if (guest) guest.style.display = 'block';
     if (userBox) userBox.style.display = 'none';
   }
-
   renderCart();
 });
 
-// =========================================
-// ОФОРМЛЕНИЕ ЗАКАЗА → FIRESTORE
-// =========================================
+/* ===== ОФОРМЛЕНИЕ ЗАКАЗА ===== */
 window.checkout = async function () {
   if (!currentUser) {
     closeCart();
     openAccount();
     return;
   }
-
   if (cart.length === 0) return;
 
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -274,7 +243,6 @@ window.checkout = async function () {
       total: total,
       createdAt: serverTimestamp()
     });
-
     cart = [];
     saveCart();
     renderCart();

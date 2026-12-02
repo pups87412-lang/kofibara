@@ -17,13 +17,14 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+// НОВЫЙ ПРАВИЛЬНЫЙ КОНФИГ
 const firebaseConfig = {
-  apiKey: "AIzaSyB-f7xWJKcxiNX6dGuWuxqh6c7E",
+  apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
   authDomain: "tokyo-sushi-9220e.firebaseapp.com",
   projectId: "tokyo-sushi-9220e",
   storageBucket: "tokyo-sushi-9220e.firebasestorage.app",
-  messagingSenderId: "4616195753",
-  appId: "1:4616195753:web:cfb5d8c2f78d6a6b8"
+  messagingSenderId: "616191395753",
+  appId: "1:616191395753:web:c7fbd35c82ff287ed6e6b8"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -255,3 +256,4 @@ window.checkout = async function () {
     btn.disabled = false;
   }
 };
+

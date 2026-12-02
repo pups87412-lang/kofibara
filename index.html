@@ -1,148 +1,88 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Суши-бар ТОКИО — Барнаул</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТОКИО — Суши-бар в Барнауле</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Верхняя полоса -->
-  <div class="top-bar">
-    <span>📍 Барнаул, пр. Красноармейский, 36</span>
-    <span>📞 <a href="tel:+73852000000" class="phone">+7 (3852) 00-00-00</a></span>
-  </div>
-
-  <!-- Шапка с меню -->
   <header>
-    <a href="index.html" class="logo">ТОКИО<span>.</span></a>
-    <nav>
-      <ul>
-        <li><a href="about.html">О нас</a></li>
-        <li><a href="menu.html">Меню</a></li>
-        <li><a href="reviews.html">Отзывы</a></li>
-        <li><button onclick="openAccount()" class="account-icon">👤 Аккаунт</button></li>
-        <li><button onclick="openCart()" class="cart-header-btn">Корзина <span id="cartCount" class="cart-count">0</span></button></li>
-      </ul>
-    </nav>
+    <div class="header-inner">
+      <a href="index.html" class="logo">ТОКИ<span>О</span></a>
+      <nav>
+        <a href="index.html" class="active">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="accountBtn">Аккаунт</button>
+        <button class="btn btn-red" id="cartBtn">
+          Корзина <span id="cartCount"></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <!-- Главный экран (Hero) -->
-  <div class="hero">
-    <div class="hero-content animate">
-      <h1>Суши-бар <span>ТОКИО</span></h1>
-      <p>Свежие роллы, суши и азиатские блюда в самом центре Барнаула. Доставка и самовывоз.</p>
-      <div class="btn-group">
-        <a href="menu.html" class="btn btn-primary">Смотреть меню</a>
-        <a href="about.html" class="btn btn-outline">О нас</a>
+  <section class="hero">
+    <h1>Суши-бар <span>ТОКИО</span><br>в Барнауле</h1>
+    <p>Свежие роллы, сеты и любимые хиты — готовим с душой и доставляем быстро.</p>
+    <a href="menu.html" class="btn btn-red" style="display:inline-block;">Смотреть меню</a>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>Свежие продукты</h3>
+      <p>Каждый день закупаем рыбу и овощи у проверенных поставщиков.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Быстрая доставка</h3>
+      <p>Привезём заказ по Барнаулу в течение часа.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Готовим с душой</h3>
+      <p>Каждый ролл собираем вручную — как для себя.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">Хиты продаж</h2>
+  <section class="hits">
+    <div class="hit-card">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="hit-body">
+        <h4>Филадельфия</h4>
+        <div class="price">590 ₽</div>
+        <button class="btn btn-red" onclick="addToCart('Филадельфия', 590)">В корзину</button>
       </div>
     </div>
-  </div>
-
-  <!-- Преимущества -->
-  <section>
-    <h2>Почему мы?</h2>
-    <p class="subtitle">Готовим с душой и только из свежих ингредиентов</p>
-    <div class="menu-grid">
-      <div class="text-block">
-        <h3>🐟 Свежая рыба</h3>
-        <p>Мы привозим рыбу каждое утро, чтобы вы могли насладиться идеальным вкусом.</p>
+    <div class="hit-card">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="hit-body">
+        <h4>Калифорния</h4>
+        <div class="price">520 ₽</div>
+        <button class="btn btn-red" onclick="addToCart('Калифорния', 520)">В корзину</button>
       </div>
-      <div class="text-block">
-        <h3>🚀 Быстрая доставка</h3>
-        <p>Доставим ваш заказ горячим и свежим в течение 60 минут.</p>
-      </div>
-      <div class="text-block">
-        <h3>👨‍🍳 Опытные повара</h3>
-        <p>Наши сушисты имеют опыт работы в лучших ресторанах Японии.</p>
-      </div>
-      <div class="text-block">
-        <h3>💳 Удобная оплата</h3>
-        <p>Принимаем карты, наличные и оплату онлайн через сайт.</p>
+    </div>
+    <div class="hit-card">
+      <div class="img-placeholder">Фото блюда</div>
+      <div class="hit-body">
+        <h4>Сет Токио</h4>
+        <div class="price">1490 ₽</div>
+        <button class="btn btn-red" onclick="addToCart('Сет Токио', 1490)">В корзину</button>
       </div>
     </div>
   </section>
 
-  <!-- Популярные блюда (Заглушка, чтобы было красиво) -->
-  <section style="background: var(--bg-card); border-radius: 24px; margin: 0 24px;">
-    <h2>Хиты продаж</h2>
-    <div class="menu-grid">
-      <div class="menu-card">
-        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600" alt="Филадельфия">
-        <div class="menu-card-content">
-          <h3>Ролл Филадельфия</h3>
-          <div class="price">590 ₽</div>
-        </div>
-      </div>
-      <div class="menu-card">
-        <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600" alt="Калифорния">
-        <div class="menu-card-content">
-          <h3>Ролл Калифорния</h3>
-          <div class="price">450 ₽</div>
-        </div>
-      </div>
-      <div class="menu-card">
-        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600" alt="Сет Токио">
-        <div class="menu-card-content">
-          <h3>Сет «Токио»</h3>
-          <div class="price">1490 ₽</div>
-        </div>
-      </div>
-      <div class="menu-card">
-        <img src="https://images.unsplash.com/photo-1582450871972-ab5ca641643d?w=600" alt="Мисо суп">
-        <div class="menu-card-content">
-          <h3>Мисо суп</h3>
-          <div class="price">250 ₽</div>
-        </div>
-      </div>
-    </div>
-    <div style="text-align: center; margin-top: 40px;">
-      <a href="menu.html" class="btn btn-primary">Всё меню</a>
-    </div>
+  <section class="contacts" id="contacts">
+    <h2>Контакты</h2>
+    <p>Адрес: г. Барнаул, ул. Примерная, 1</p>
+    <p>Телефон: <a href="tel:+79835480494">+7 (983) 548-04-94</a></p>
+    <p>Телефон: <a href="tel:+73852580494">+7 (3852) 58-04-94</a></p>
   </section>
 
-  <!-- Баннер контактов -->
-  <div class="contact-banner">
-    <h2>Ждём вас</h2>
-    <p>📍 пр. Красноармейский, 36</p>
-    <p>📞 +7 (3852) 00-00-00</p>
-    <p>🕒 Ежедневно с 10:00 до 23:00</p>
-  </div>
+  <footer>© ТОКИО Суши-бар · Барнаул</footer>
 
-  <footer>© 2026 Суши-бар ТОКИО · Барнаул</footer>
-
-  <!-- Модалка аккаунта -->
-  <div class="modal-overlay" id="accountModal">
-    <div class="modal">
-      <button class="close-btn" onclick="closeAccount()">×</button>
-      <h2>👤 Аккаунт</h2>
-      <div id="googleLoginBtn">
-        <button onclick="loginWithGoogle()" class="btn btn-primary" style="width:100%;">Войти через Google</button>
-      </div>
-      <div id="userInfo" style="display:none; margin-top:20px; color:var(--white);"></div>
-      <div class="account-section-title">История заказов</div>
-      <div id="accountOrders" style="color:var(--text-muted);"></div>
-    </div>
-  </div>
-
-  <!-- Модалка корзины -->
-  <div class="cart-modal" id="cartModal">
-    <div class="cart-content">
-      <button class="close-btn" onclick="closeCart()">×</button>
-      <h2>🛒 Корзина</h2>
-      <div id="cartItems"></div>
-      <div class="cart-total"><span>Итого:</span> <span id="cartTotal">0 ₽</span></div>
-      <div class="order-form">
-        <input type="text" id="orderName" placeholder="Ваше имя" required>
-        <input type="tel" id="orderPhone" placeholder="Телефон" required>
-        <div class="self-pickup">📍 Самовывоз: пр. Красноармейский, 36</div>
-        <button onclick="placeOrder()" class="btn btn-primary btn-block">Оформить заказ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Подключаем логику -->
-  <script src="cart.js"></script>
+  <script type="module" src="cart.js"></script>
 </body>
 </html>

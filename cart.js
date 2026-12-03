@@ -17,7 +17,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// НОВЫЙ ПРАВИЛЬНЫЙ КОНФИГ
+// ПРАВИЛЬНЫЙ КОНФИГ
 const firebaseConfig = {
   apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
   authDomain: "tokyo-sushi-9220e.firebaseapp.com",
@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   injectAccountModal();
   bindHeaderButtons();
   renderCartCount();
+  bindDishCards(); // Логика модалки блюда
 });
 
 /* ===== МОДАЛКА КОРЗИНЫ ===== */
@@ -98,7 +99,37 @@ function bindHeaderButtons() {
   if (accountBtn) accountBtn.addEventListener('click', openAccount);
 }
 
-/* ===== ОТКРЫТИЕ / ЗАКРЫТИЕ ===== */
+/* ===== ЛОГИКА ОКНА БЛЮДА ===== */
+function bindDishCards() {
+  const cards = document.querySelectorAll('.menu-card');
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const name = card.getAttribute('data-name');
+      const price = parseInt(card.getAttribute('data-price'));
+      const desc = card.getAttribute('data-desc');
+      const comp = card.getAttribute('data-comp');
+
+      document.getElementById('dishTitle').textContent = name;
+      document.getElementById('dishDesc').textContent = desc;
+      document.getElementById('dishComp').textContent = comp;
+      document.getElementById('dishPrice').textContent = price + ' ₽';
+
+      const addBtn = document.getElementById('dishAddBtn');
+      addBtn.onclick = () => {
+        addToCart(name, price);
+        closeDishModal();
+      };
+
+      document.getElementById('dishModal').classList.add('open');
+    });
+  });
+}
+
+window.closeDishModal = function () {
+  document.getElementById('dishModal').classList.remove('open');
+};
+
+/* ===== ОТКРЫТИЕ / ЗАКРЫТИЕ (КОРЗИНА, АККАУНТ) ===== */
 window.openCart = function () {
   renderCart();
   document.getElementById('cartModal').classList.add('open');
@@ -256,4 +287,3 @@ window.checkout = async function () {
     btn.disabled = false;
   }
 };
-

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Доставка — ТОКИО Суши-бар</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">ТОКИ<span>О</span></a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="delivery.html" class="active">Доставка</a>
+        <a href="about.html">О нас</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="accountBtn">Аккаунт</button>
+        <button class="btn btn-red" id="cartBtn">Корзина <span id="cartCount"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <h2 class="section-title" style="margin-top:48px;">Доставка и оплата</h2>
+
+  <div class="contacts" style="margin: 0 24px 70px; max-width: 800px;">
+    <h3 style="color: var(--accent); margin-bottom: 12px;">Условия доставки</h3>
+    <p style="margin-bottom: 16px;">Доставляем по всему Барнаулу ежедневно с 10:00 до 23:00.</p>
+    <p style="margin-bottom: 16px;">Бесплатная доставка при заказе от 1000 ₽. При меньшей сумме — 150 ₽.</p>
+    
+    <h3 style="color: var(--accent); margin-bottom: 12px; margin-top: 24px;">Оплата</h3>
+    <p style="margin-bottom: 8px;">💵 Наличными курьеру</p>
+    <p style="margin-bottom: 8px;">💳 Картой онлайн (по ссылке от менеджера)</p>
+    <p>📱 Переводом по СБП</p>
+  </div>
+
+  <footer>© ТОКИО Суши-бар · Барнаул</footer>
+  <script type="module" src="cart.js"></script>
+</body>
+</html>

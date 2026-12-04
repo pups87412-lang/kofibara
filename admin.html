@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель — ТОКИО</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">ТОКИ<span>О</span> Админ</a>
+      <nav><a href="index.html">На сайт</a></nav>
+    </div>
+  </header>
+
+  <div class="admin-container">
+    <!-- Экран входа -->
+    <div class="admin-login" id="loginScreen">
+      <h2 style="margin-bottom: 20px;">Вход в панель</h2>
+      <input type="password" id="adminPass" class="admin-input" placeholder="Введите код (admin123)" />
+      <button class="btn btn-red" onclick="checkAdminPass()" style="width: 100%;">Войти</button>
+    </div>
+
+    <!-- Экран с заказами -->
+    <div id="ordersScreen" style="display: none;">
+      <h2 class="section-title">Все заказы</h2>
+      <div id="ordersList"></div>
+      <button class="btn btn-outline" onclick="location.reload()" style="margin: 20px auto; display: block;">Выйти</button>
+    </div>
+  </div>
+
+  <script type="module" src="cart.js"></script>
+</body>
+</html>

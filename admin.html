@@ -2,9 +2,27 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Админ-панель — ТОКИО</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .status-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 15px; }
+    .status-new { background: #FEF08A; color: #854D0E; }
+    .status-process { background: #BFDBFE; color: #1E3A8A; }
+    .status-ready { background: #BBF7D0; color: #166534; }
+    .status-cancel { background: #FECACA; color: #991B1B; }
+    
+    .order-card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: var(--shadow); text-align: left; }
+    .order-card h4 { color: var(--accent); margin-bottom: 10px; font-size: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 10px; }
+    .order-card p { font-size: 15px; margin-bottom: 8px; color: var(--text); }
+    .order-card ul { margin-left: 20px; font-size: 15px; color: var(--muted); margin-bottom: 15px; }
+    .order-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    
+    .btn-sm { padding: 8px 15px; font-size: 13px; border-radius: 8px; cursor: pointer; border: none; font-weight: 600; color: #fff; }
+    .btn-process { background: #3B82F6; }
+    .btn-ready { background: #10B981; }
+    .btn-cancel { background: #EF4444; }
+  </style>
 </head>
 <body>
   <header>
@@ -24,12 +42,108 @@
 
     <!-- Экран с заказами -->
     <div id="ordersScreen" style="display: none;">
-      <h2 class="section-title">Все заказы</h2>
+      <h2 class="section-title" style="margin-top: 30px;">Управление заказами</h2>
       <div id="ordersList"></div>
       <button class="btn btn-outline" onclick="location.reload()" style="margin: 20px auto; display: block;">Выйти</button>
     </div>
   </div>
 
-  <script type="module" src="cart.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
+      authDomain: "tokyo-sushi-9220e.firebaseapp.com",
+      projectId: "tokyo-sushi-9220e",
+      storageBucket: "tokyo-sushi-9220e.firebasestorage.app",
+      messagingSenderId: "616191395753",
+      appId: "1:616191395753:web:c7fbd35c82ff287ed6e6b8"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.checkAdminPass = async function() {
+      const pass = document.getElementById('adminPass').value;
+      if (pass === 'admin123') {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('ordersScreen').style.display = 'block';
+        loadOrders();
+      } else {
+        alert('Неверный код!');
+      }
+    };
+
+    async function loadOrders() {
+      const list = document.getElementById('ordersList');
+      list.innerHTML = '<p style="text-align:center;">Загрузка заказов...</p>';
+
+      try {
+        const querySnapshot = await getDocs(collection(db, 'orders'));
+        list.innerHTML = '';
+        
+        if (querySnapshot.empty) {
+          list.innerHTML = '<p style="text-align:center;">Заказов пока нет.</p>';
+          return;
+        }
+
+        const orders = [];
+        querySnapshot.forEach((doc) => { orders.push({ id: doc.id, ...doc.data() }); });
+        // Сортируем: новые сверху
+        orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
+
+        orders.forEach((order, index) => {
+          const date = new Date(order.createdAt.toMillis()).toLocaleString('ru-RU');
+          const itemsHtml = order.items.map(i => `<li>${i.name} — ${i.qty} шт.</li>`).join('');
+          
+          // Определяем статус и класс
+          let statusClass = 'status-new';
+          let statusText = 'Новый';
+          if (order.status === 'В работе') { statusClass = 'status-process'; statusText = 'В работе'; }
+          if (order.status === 'Готов') { statusClass = 'status-ready'; statusText = 'Готов'; }
+          if (order.status === 'Отменен') { statusClass = 'status-cancel'; statusText = 'Отменен'; }
+
+          // Информация о доставке
+          const deliveryInfo = order.deliveryType === 'Доставка' 
+            ? `🚚 <b>Доставка:</b> ${order.address} (+${order.deliveryFee} ₽)` 
+            : `🏃 <b>Самовывоз:</b> ул. Примерная, 1`;
+
+          list.innerHTML += `
+            <div class="order-card">
+              <div class="status-badge ${statusClass}">${statusText}</div>
+              <h4>Заказ №${orders.length - index} — ${order.total} ₽</h4>
+              <p>👤 <b>Клиент:</b> ${order.user.name || 'Гость'}</p>
+              <p>📞 <b>Телефон:</b> ${order.user.phone || 'Не указан'}</p>
+              <p>📧 <b>Email:</b> ${order.user.email || 'Не указан'}</p>
+              <p>🕒 <b>Время:</b> ${date}</p>
+              <p style="margin-top: 10px;">${deliveryInfo}</p>
+              <p style="margin-top: 10px;"><b>Состав:</b></p>
+              <ul>${itemsHtml}</ul>
+              
+              <div class="order-actions">
+                <button class="btn-sm btn-process" onclick="changeStatus('${order.id}', 'В работе')">В работу</button>
+                <button class="btn-sm btn-ready" onclick="changeStatus('${order.id}', 'Готов')">Готов</button>
+                <button class="btn-sm btn-cancel" onclick="changeStatus('${order.id}', 'Отменен')">Отменить</button>
+              </div>
+            </div>
+          `;
+        });
+      } catch (e) {
+        list.innerHTML = `<p style="color:red; text-align:center;">Ошибка загрузки: ${e.message}</p>`;
+      }
+    }
+
+    window.changeStatus = async function(orderId, newStatus) {
+      try {
+        const orderRef = doc(db, 'orders', orderId);
+        await updateDoc(orderRef, { status: newStatus });
+        // Перезагружаем список, чтобы увидеть изменения
+        loadOrders();
+      } catch (e) {
+        alert('Ошибка обновления: ' + e.message);
+      }
+    };
+  </script>
 </body>
 </html>
+

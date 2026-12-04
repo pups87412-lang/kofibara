@@ -294,10 +294,27 @@
 
         // 3. Очищаем корзину и закрываем окно
         cart = []; saveCart(); renderCart(); renderCartCount();
-        alert('Заказ оформлен!'); closeCart();
+      // Вместо alert вызываем красивое окно
+        document.getElementById('successMessage').innerHTML = `
+          <strong>🎉 Спасибо за заказ!</strong><br><br>
+          Мы уже начали его готовить. Ожидайте курьера в течение <strong>60 минут</strong>.<br>
+          Забрать заказ можно по адресу: <strong>ул. Примерная, 1</strong>.<br><br>
+          Если у вас есть вопросы, звоните нам: <strong>+7 (983) 548-04-94</strong>.
+        `;
+        document.getElementById('successModal').classList.add('open');
+        closeCart(); closeCart();
       } catch (e) { alert('Ошибка: ' + e.message); } finally { btn.disabled = false; }
     };
   </script>
+<!-- МОДАЛКА УСПЕШНОГО ЗАКАЗА -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal" style="text-align: center;">
+      <div style="font-size: 50px; margin-bottom: 20px;">✅</div>
+      <h3 style="font-size: 24px; color: var(--accent); margin-bottom: 15px;">Заказ принят!</h3>
+      <p id="successMessage" style="color: var(--text); line-height: 1.7; margin-bottom: 20px; font-size: 16px;"></p>
+      <button class="btn btn-red" onclick="document.getElementById('successModal').classList.remove('open')">Отлично!</button>
+    </div>
+  </div>
 </body>
 </html>
 

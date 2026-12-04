@@ -1,331 +1,228 @@
-console.log("1. Файл cart.js начал загружаться");
+/* ===== БАЗА ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {
-  getFirestore, collection, addDoc, serverTimestamp, getDocs
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-console.log("2. Модули Firebase успешно загружены");
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
-  authDomain: "tokyo-sushi-9220e.firebaseapp.com",
-  projectId: "tokyo-sushi-9220e",
-  storageBucket: "tokyo-sushi-9220e.firebasestorage.app",
-  messagingSenderId: "616191395753",
-  appId: "1:616191395753:web:c7fbd35c82ff287ed6e6b8"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let currentUser = null;
-let cart = JSON.parse(localStorage.getItem('tokyo_cart') || '[]');
-
-// ===== БАЗА БЛЮД =====
-const menuData = [
-  // ... (тут твои 30 блюд, я их не трогаю, они остаются как есть) ...
-  { id: 1, category: 'rolls', name: "Филадельфия", price: 590, emoji: "🍣", desc: "Классический ролл с нежным лососем.", comp: "Рис, нори, лосось, сливочный сыр, огурец." },
-  { id: 2, category: 'rolls', name: "Калифорния", price: 520, emoji: "🍱", desc: "Ролл с крабом и икрой тобико.", comp: "Рис, нори, краб, авокадо, икра тобико, майонез." },
-  { id: 3, category: 'rolls', name: "Дракон", price: 640, emoji: "🐉", desc: "Запеченный ролл с угрем под соусом унаги.", comp: "Рис, нори, угорь, авокадо, соус унаги, кунжут." },
-  { id: 4, category: 'rolls', name: "Запеченный Токио", price: 540, emoji: "🌋", desc: "Горячий ролл под сырной шапкой.", comp: "Рис, нори, лосось, сыр, спайси-соус, кунжут." },
-  { id: 5, category: 'rolls', name: "Канада", price: 560, emoji: "🍁", desc: "Ролл с лососем и угрем.", comp: "Рис, нори, лосось, угорь, сыр, кунжут." },
-  { id: 6, category: 'rolls', name: "Унаги маки", price: 480, emoji: "🍣", desc: "Нежный ролл с копченым угрем.", comp: "Рис, нори, угорь, огурец, соус унаги." },
-  { id: 7, category: 'rolls', name: "Спайси лосось", price: 490, emoji: "🌶️", desc: "Острый ролл для любителей пикантного.", comp: "Рис, нори, лосось, спайси-соус, лук." },
-  { id: 8, category: 'rolls', name: "Овощной", price: 350, emoji: "🥒", desc: "Легкий ролл с хрустящими овощами.", comp: "Рис, нори, огурец, авокадо, болгарский перец, кунжут." },
-  { id: 9, category: 'rolls', name: "Цезарь маки", price: 550, emoji: "🥗", desc: "Необычный ролл со вкусом салата Цезарь.", comp: "Рис, нори, курица, салат айсберг, пармезан, соус." },
-  { id: 10, category: 'rolls', name: "Сет Классик", price: 1200, emoji: "🍙", desc: "Набор из 24 кусочков популярных роллов.", comp: "Филадельфия, Калифорния, Овощной." },
-  { id: 11, category: 'food', name: "Рамен с говядиной", price: 450, emoji: "🍜", desc: "Сытный суп с лапшой и мясом.", comp: "Бульон, лапша рамен, говядина, яйцо, зелёный лук, нори." },
-  { id: 12, category: 'food', name: "Мисо-суп", price: 290, emoji: "🍲", desc: "Традиционный японский суп.", comp: "Бульон даси, паста мисо, тофу, водоросли вакаме, зелёный лук." },
-  { id: 13, category: 'food', name: "Удон с курицей", price: 390, emoji: "🍜", desc: "Пшеничная лапша с курицей.", comp: "Лапша удон, куриное филе, болгарский перец, соус терияки." },
-  { id: 14, category: 'food', name: "Удон с креветкой", price: 430, emoji: "🍤", desc: "Лапша с тигровыми креветками.", comp: "Лапша удон, креветки, шампиньоны, соус терияки." },
-  { id: 15, category: 'food', name: "Рис с терияки", price: 350, emoji: "🍚", desc: "Жареный рис с курицей и соусом.", comp: "Рис, куриное филе, морковь, лук, соус терияки." },
-  { id: 16, category: 'food', name: "Салат Чука", price: 280, emoji: "🥗", desc: "Классический японский салат.", comp: "Водоросли чука, ореховый соус, кунжут." },
-  { id: 17, category: 'food', name: "Том Ям с креветками", price: 550, emoji: "🍲", desc: "Острый тайский суп.", comp: "Кокосовое молоко, креветки, шампиньоны, лемонграсс, чили." },
-  { id: 18, category: 'food', name: "Курица Терияки", price: 420, emoji: "🍗", desc: "Куриное филе в сладком соусе.", comp: "Куриное филе, соус терияки, кунжут, рис." },
-  { id: 19, category: 'food', name: "Картофель фри", price: 150, emoji: "🍟", desc: "Хрустящий картофель.", comp: "Картофель, масло растительное, соль." },
-  { id: 20, category: 'food', name: "Креветки темпура", price: 490, emoji: "🍤", desc: "Креветки в хрустящем кляре.", comp: "Тигровые креветки, кляр темпура, соус." },
-  { id: 21, category: 'drinks', name: "Зелёный чай", price: 150, emoji: "🍵", desc: "Освежающий японский чай.", comp: "Чайные листья сенча, горячая вода." },
-  { id: 22, category: 'drinks', name: "Кола", price: 150, emoji: "🥤", desc: "Классический охлаждающий напиток.", comp: "Газированная вода, сахар, красители, кофеин." },
-  { id: 23, category: 'drinks', name: "Спрайт", price: 150, emoji: "🥤", desc: "Освежающий лимон-лайм.", comp: "Газированная вода, сахар, ароматизаторы." },
-  { id: 24, category: 'drinks', name: "Сок апельсиновый", price: 180, emoji: "🍊", desc: "Свежевыжатый сок.", comp: "Апельсины." },
-  { id: 25, category: 'drinks', name: "Сок яблочный", price: 180, emoji: "🍏", desc: "Натуральный яблочный сок.", comp: "Яблоки." },
-  { id: 26, category: 'drinks', name: "Морс клюквенный", price: 190, emoji: "🍹", desc: "Домашний ягодный морс.", comp: "Клюква, вода, сахар." },
-  { id: 27, category: 'drinks', name: "Вода с лимоном", price: 120, emoji: "💧", desc: "Минеральная вода.", comp: "Вода, лимон." },
-  { id: 28, category: 'drinks', name: "Лимонад Тархун", price: 160, emoji: "🍾", desc: "Газированный напиток со вкусом тархуна.", comp: "Вода, экстракт тархуна, сахар." },
-  { id: 29, category: 'drinks', name: "Молочный коктейль", price: 250, emoji: "🥛", desc: "Нежный ванильный коктейль.", comp: "Молоко, мороженое, сироп." },
-  { id: 30, category: 'drinks', name: "Байкал", price: 150, emoji: "🥤", desc: "Легендарный тонизирующий напиток.", comp: "Вода, экстракты трав, сахар." }
-];
-
-let currentCategory = 'all';
-let currentSort = 'default';
-
-// Ждем полной загрузки страницы (включая картинки и скрипты)
-window.addEventListener('load', () => {
-  console.log("3. Страница загружена, запускаем функции");
-  injectCartModal();
-  injectAccountModal();
-  bindHeaderButtons();
-  renderCartCount();
-  bindBurgerMenu();
-  initMenu();
-});
-
-/* ===== ИНИЦИАЛИЗАЦИЯ И РЕНДЕР МЕНЮ ===== */
-function initMenu() {
-  console.log("4. initMenu запущена");
-  renderMenu();
-
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      currentCategory = e.target.getAttribute('data-filter');
-      renderMenu();
-    });
-  });
-
-  const sortSelect = document.getElementById('sortSelect');
-  if (sortSelect) {
-    sortSelect.addEventListener('change', (e) => {
-      currentSort = e.target.value;
-      renderMenu();
-    });
-  }
+:root {
+  --bg: #F2F6F4;
+  --card: #FFFFFF;
+  --soft: #E0EFE9;
+  --accent: #0F766E;
+  --accent-hover: #0D9488;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --border: #D1E0D9;
+  --shadow: 0 10px 30px rgba(15, 118, 110, .08);
 }
 
-function renderMenu() {
-  console.log("5. renderMenu запущена");
-  const grid = document.getElementById('menuGrid');
+body {
+  font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--text); text-decoration: none; }
+img { max-width: 100%; display: block; }
+.text-center { text-align: center; }
+
+/* ===== ШАПКА ===== */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1180px; margin: 0 auto; padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  position: relative;
+}
+.logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: var(--text); }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 26px; }
+nav a { font-size: 15px; color: var(--muted); font-weight: 500; transition: color .2s; }
+nav a:hover, nav a.active { color: var(--accent); }
+.header-actions { display: flex; gap: 12px; align-items: center; }
+
+.burger-menu {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  font-size: 26px; color: var(--text); padding: 5px;
+}
+
+.btn {
+  border: none; cursor: pointer; padding: 11px 20px; border-radius: 12px;
+  font-size: 14px; font-weight: 600; font-family: inherit; transition: .2s; white-space: nowrap;
+}
+.btn-red { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(15, 118, 110, .25); }
+.btn-red:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== HERO ===== */
+.hero { max-width: 1180px; margin: 0 auto; padding: 80px 24px 60px; text-align: center; }
+.hero h1 { font-size: 48px; line-height: 1.15; font-weight: 800; margin-bottom: 18px; letter-spacing: -0.5px; }
+.hero h1 span { color: var(--accent); }
+.hero p { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 auto 32px; }
+
+/* ===== БАННЕР АКЦИЙ ===== */
+.promo-banner {
+  max-width: 1180px; margin: 0 auto 40px; padding: 30px;
+  background: linear-gradient(135deg, var(--accent) 0%, #14B8A6 100%);
+  border-radius: 20px; color: #fff; text-align: center;
+  box-shadow: 0 15px 30px rgba(15, 118, 110, .2);
+}
+.promo-banner h2 { font-size: 28px; margin-bottom: 8px; }
+.promo-banner p { font-size: 16px; opacity: 0.9; }
+
+/* ===== ПРЕИМУЩЕСТВА ===== */
+.features { max-width: 1180px; margin: 0 auto; padding: 20px 24px 70px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 30px 24px; box-shadow: var(--shadow); transition: transform .2s; text-align: center; }
+.feature-card:hover { transform: translateY(-4px); }
+.feature-card h3 { font-size: 18px; margin-bottom: 8px; color: var(--accent); }
+.feature-card p { color: var(--muted); font-size: 15px; }
+
+/* ===== СЕКЦИИ / КАРТОЧКИ ===== */
+.section-title { max-width: 1180px; margin: 0 auto 26px; padding: 0 24px; font-size: 30px; font-weight: 800; text-align: center; }
+.hits, .menu-grid { max-width: 1180px; margin: 0 auto 70px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.hit-card, .menu-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; cursor: pointer; text-align: center; }
+.hit-card:hover, .menu-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.hit-card .img-placeholder, .menu-card .img-placeholder { height: 160px; background: var(--soft); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 48px; }
+.hit-card .hit-body, .menu-card .menu-body { padding: 18px; }
+.hit-card h4, .menu-card h4 { font-size: 17px; margin-bottom: 4px; }
+.menu-card .desc { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.price { color: var(--accent); font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+.hit-card .btn { width: 100%; }
+
+/* ===== ФИЛЬТРЫ И СОРТИРОВКА МЕНЮ ===== */
+.menu-controls {
+  max-width: 1180px;
+  margin: 0 auto 30px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  color: var(--muted);
+}
+
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.sort-select {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+}
+.sort-select:focus { border-color: var(--accent); }
+
+/* ===== СТРАНИЦЫ ИНФО ===== */
+.info-page {
+  max-width: 800px; margin: 0 auto 70px; padding: 40px;
+  background: var(--card); border-radius: 20px;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  text-align: center;
+}
+.info-page h3 { color: var(--accent); font-size: 24px; margin-bottom: 16px; }
+.info-page p { color: var(--text); font-size: 16px; margin-bottom: 16px; line-height: 1.7; }
+.info-page .btn { margin-top: 20px; }
+
+/* ===== КОНТАКТЫ ===== */
+.contacts { max-width: 800px; margin: 0 auto 70px; padding: 40px; background: var(--card); border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow); text-align: center; }
+.contacts h2 { font-size: 26px; margin-bottom: 16px; }
+.contacts p { color: var(--muted); margin-bottom: 8px; font-size: 16px; }
+.contacts a { color: var(--accent); font-weight: 600; }
+
+/* ===== МОДАЛКИ ===== */
+.modal-overlay, .dish-modal-overlay {
+  position: fixed; inset: 0; background: rgba(31, 41, 55, .5); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; z-index: 500; padding: 20px;
+}
+.modal-overlay.open, .dish-modal-overlay.open { display: flex; }
+.modal, .dish-modal {
+  background: var(--card); border-radius: 20px; padding: 32px 28px; width: 100%; max-width: 440px;
+  position: relative; box-shadow: 0 20px 60px rgba(31, 41, 55, .25); animation: pop .22s ease;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal h3, .dish-modal h3 { font-size: 22px; margin-bottom: 18px; font-weight: 800; }
+.modal-close {
+  position: absolute; top: 16px; right: 18px; background: var(--soft); border: none;
+  width: 32px; height: 32px; border-radius: 50%; color: var(--text); font-size: 20px; cursor: pointer; transition: .2s;
+}
+.modal-close:hover { background: var(--accent); color: #fff; }
+
+/* ===== КОРЗИНА ===== */
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); text-align: left; }
+.cart-item:last-child { border-bottom: none; }
+.cart-item .name { font-size: 15px; font-weight: 600; }
+.cart-item .qty { color: var(--muted); font-size: 13px; }
+.cart-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin: 18px 0; }
+.cart-total .sum { color: var(--accent); }
+.cart-empty { color: var(--muted); text-align: center; padding: 24px 0; }
+
+/* ===== МОДАЛКА БЛЮДА ===== */
+.dish-modal h3 { margin-bottom: 10px; }
+.dish-modal .dish-desc { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+.dish-modal .dish-composition { font-size: 14px; color: var(--text); margin-bottom: 20px; }
+.dish-modal .dish-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.dish-modal .dish-price { font-size: 24px; font-weight: 800; color: var(--accent); }
+
+/* ===== АДМИН-ПАНЕЛЬ ===== */
+.admin-container { max-width: 1000px; margin: 40px auto 70px; padding: 0 24px; }
+.admin-login { max-width: 400px; margin: 0 auto; background: var(--card); padding: 30px; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+.admin-input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 15px; font-size: 16px; text-align: center; }
+.order-card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 15px; margin-bottom: 15px; box-shadow: var(--shadow); text-align: left; }
+.order-card h4 { color: var(--accent); margin-bottom: 10px; }
+.order-card p { font-size: 14px; margin-bottom: 5px; }
+.order-card ul { margin-left: 20px; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+
+/* ===== ПОДВАЛ ===== */
+footer { background: var(--card); border-top: 1px solid var(--border); padding: 28px 24px; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* ===== АДАПТИВ (МОБИЛЬНАЯ ВЕРСИЯ) ===== */
+@media (max-width: 720px) {
+  .hero h1 { font-size: 34px; }
+  .header-inner { padding: 14px 16px; }
   
-  if (!grid) {
-    console.error("ОШИБКА: Элемент с id='menuGrid' не найден в HTML!");
-    return;
-  }
-
-  let filtered = menuData.filter(item => 
-    currentCategory === 'all' || item.category === currentCategory
-  );
-
-  if (currentSort === 'price-asc') {
-    filtered.sort((a, b) => a.price - b.price);
-  } else if (currentSort === 'price-desc') {
-    filtered.sort((a, b) => b.price - a.price);
-  }
-
-  console.log(`6. Отрисовываем ${filtered.length} блюд`);
-
-  grid.innerHTML = filtered.map(item => `
-    <div class="menu-card" data-id="${item.id}">
-      <div class="img-placeholder">${item.emoji}</div>
-      <div class="menu-body">
-        <h4>${item.name}</h4>
-        <p class="desc">${item.desc}</p>
-        <span class="price">${item.price} ₽</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-/* ===== ОСТАЛЬНОЙ КОД БЕЗ ИЗМЕНЕНИЙ (КЛИКИ, КОРЗИНА, АВТОРИЗАЦИЯ) ===== */
-document.addEventListener('click', (e) => {
-  const card = e.target.closest('.menu-card');
-  if (card && !e.target.closest('.dish-add-btn')) {
-    const id = parseInt(card.getAttribute('data-id'));
-    const dish = menuData.find(d => d.id === id);
-    if (dish) {
-      document.getElementById('dishTitle').textContent = dish.name;
-      document.getElementById('dishDesc').textContent = dish.desc;
-      document.getElementById('dishComp').textContent = dish.comp;
-      document.getElementById('dishPrice').textContent = dish.price + ' ₽';
-      document.getElementById('dishAddBtn').onclick = () => {
-        addToCart(dish.name, dish.price);
-        closeDishModal();
-      };
-      document.getElementById('dishModal').classList.add('open');
-    }
-  }
-});
-
-function injectCartModal() {
-  if (document.getElementById('cartModal')) return;
-  const html = `
-  <div class="modal-overlay" id="cartModal">
-    <div class="modal">
-      <button class="modal-close" onclick="closeCart()">×</button>
-      <h3>Корзина</h3>
-      <div id="cartItems"></div>
-      <div class="cart-total" id="cartTotalRow" style="display:none;">
-        <span>Итого:</span><span class="sum" id="cartTotalSum">0 ₽</span>
-      </div>
-      <div id="cartAuthNote" style="color:#6B7280;font-size:14px;margin-bottom:14px;display:none;">Для оформления войдите через Google.</div>
-      <button class="btn btn-red" id="checkoutBtn" onclick="checkout()">Оформить заказ</button>
-    </div>
-  </div>`;
-  document.body.insertAdjacentHTML('beforeend', html);
-}
-
-function injectAccountModal() {
-  if (document.getElementById('accountModal')) return;
-  const html = `
-  <div class="modal-overlay" id="accountModal">
-    <div class="modal">
-      <button class="modal-close" onclick="closeAccount()">×</button>
-      <div id="accountGuest">
-        <h3>Вход</h3>
-        <button class="btn btn-red" onclick="loginWithGoogle()">Войти через Google</button>
-      </div>
-      <div id="accountUser" style="display:none;">
-        <h3>Аккаунт</h3>
-        <p id="accountName" style="margin-bottom:6px;"></p>
-        <p id="accountEmail" style="color:#6B7280;font-size:14px;margin-bottom:18px;"></p>
-        <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
-      </div>
-    </div>
-  </div>`;
-  document.body.insertAdjacentHTML('beforeend', html);
-}
-
-function bindHeaderButtons() {
-  const cartBtn = document.getElementById('cartBtn');
-  const accountBtn = document.getElementById('accountBtn');
-  if (cartBtn) cartBtn.addEventListener('click', openCart);
-  if (accountBtn) accountBtn.addEventListener('click', openAccount);
-}
-
-function bindBurgerMenu() {
-  const burger = document.getElementById('burgerBtn');
-  const nav = document.querySelector('nav');
-  if (burger && nav) burger.addEventListener('click', () => nav.classList.toggle('open'));
-}
-
-window.closeDishModal = () => document.getElementById('dishModal').classList.remove('open');
-window.openCart = () => { renderCart(); document.getElementById('cartModal').classList.add('open'); };
-window.closeCart = () => document.getElementById('cartModal').classList.remove('open');
-window.openAccount = () => document.getElementById('accountModal').classList.add('open');
-window.closeAccount = () => document.getElementById('accountModal').classList.remove('open');
-
-window.addToCart = function (name, price) {
-  const existing = cart.find(i => i.name === name);
-  if (existing) existing.qty += 1;
-  else cart.push({ name, price, qty: 1 });
-  saveCart();
-  renderCartCount();
-  alert(`«${name}» добавлено в корзину`);
-};
-
-function saveCart() { localStorage.setItem('tokyo_cart', JSON.stringify(cart)); }
-function renderCartCount() {
-  const el = document.getElementById('cartCount');
-  if (el) el.textContent = cart.reduce((s, i) => s + i.qty, 0) || '';
-}
-
-function renderCart() {
-  const box = document.getElementById('cartItems');
-  const totalRow = document.getElementById('cartTotalRow');
-  const totalSum = document.getElementById('cartTotalSum');
-  const authNote = document.getElementById('cartAuthNote');
-  const checkoutBtn = document.getElementById('checkoutBtn');
-  if (!box) return;
-
-  if (cart.length === 0) {
-    box.innerHTML = `<p class="cart-empty">Корзина пуста</p>`;
-    totalRow.style.display = 'none'; authNote.style.display = 'none'; checkoutBtn.style.display = 'none';
-    return;
-  }
-
-  box.innerHTML = cart.map((i, idx) => `
-    <div class="cart-item">
-      <div><div class="name">${i.name}</div><div class="qty">${i.qty} × ${i.price} ₽</div></div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span>${i.qty * i.price} ₽</span>
-        <button class="btn btn-outline" style="padding:4px 10px;" onclick="removeFromCart(${idx})">×</button>
-      </div>
-    </div>
-  `).join('');
-
-  totalSum.textContent = cart.reduce((s, i) => s + i.price * i.qty, 0) + ' ₽';
-  totalRow.style.display = 'flex'; checkoutBtn.style.display = 'block';
+  .burger-menu { display: block; }
   
-  if (!currentUser) {
-    authNote.style.display = 'block'; checkoutBtn.textContent = 'Войти для оформления';
-  } else {
-    authNote.style.display = 'none'; checkoutBtn.textContent = 'Оформить заказ';
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--card);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    gap: 15px;
   }
+  nav.open { display: flex; }
 }
 
-window.removeFromCart = (idx) => { cart.splice(idx, 1); saveCart(); renderCart(); renderCartCount(); };
-
-window.loginWithGoogle = async () => {
-  try { await signInWithPopup(auth, new GoogleAuthProvider()); closeAccount(); }
-  catch (e) { alert('Ошибка входа: ' + e.message); }
-};
-
-window.logoutUser = async () => { try { await signOut(auth); } catch (e) { alert(e.message); } };
-
-onAuthStateChanged(auth, (user) => {
-  currentUser = user;
-  const guest = document.getElementById('accountGuest');
-  const userBox = document.getElementById('accountUser');
-  if (user) {
-    if (guest) guest.style.display = 'none';
-    if (userBox) userBox.style.display = 'block';
-    document.getElementById('accountName').textContent = user.displayName || 'Пользователь';
-    document.getElementById('accountEmail').textContent = user.email || '';
-  } else {
-    if (guest) guest.style.display = 'block';
-    if (userBox) userBox.style.display = 'none';
-  }
-  renderCart();
-});
-
-window.checkout = async () => {
-  if (!currentUser) { closeCart(); openAccount(); return; }
-  if (cart.length === 0) return;
-
-  const btn = document.getElementById('checkoutBtn');
-  btn.disabled = true; btn.textContent = 'Отправка...';
-
-  try {
-    await addDoc(collection(db, 'orders'), {
-      user: { uid: currentUser.uid, name: currentUser.displayName || '', email: currentUser.email || '' },
-      items: cart, total: cart.reduce((s, i) => s + i.price * i.qty, 0),
-      status: 'Новый', createdAt: serverTimestamp()
-    });
-    cart = []; saveCart(); renderCart(); renderCartCount();
-    alert('Заказ оформлен!'); closeCart();
-  } catch (e) { alert('Ошибка: ' + e.message); }
-  finally { btn.disabled = false; }
-};
-
-window.checkAdminPass = async () => {
-  if (document.getElementById('adminPass').value === 'admin123') {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('ordersScreen').style.display = 'block';
-    const list = document.getElementById('ordersList');
-    list.innerHTML = '<p style="text-align:center;">Загрузка...</p>';
-    try {
-      const snap = await getDocs(collection(db, 'orders'));
-      list.innerHTML = snap.empty ? '<p style="text-align:center;">Заказов нет.</p>' : '';
-      const orders = [];
-      snap.forEach(d => orders.push(d.data()));
-      orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
-      orders.forEach((o, idx) => {
-        const date = new Date(o.createdAt.toMillis()).toLocaleString('ru-RU');
-        const items = o.items.map(i => `<li>${i.name} — ${i.qty} шт. (${i.price} ₽)</li>`).join('');
-        list.innerHTML += `
-          <div class="order-card">
-            <h4>Заказ №${orders.length - idx} — ${o.total} ₽</h4>
-            <p><strong>Клиент:</strong> ${o.user.name} (${o.user.email})</p>
-            <p><strong>Дата:</strong> ${date}</p>
-            <ul>${items}</ul>
-          </div>`;
-      });
-    } catch (e) { list.innerHTML = `<p style="color:red;">Ошибка: ${e.message}</p>`; }
-  } else { alert('Неверный код!'); }
-};

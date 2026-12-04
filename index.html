@@ -20,9 +20,7 @@
       </nav>
       <div class="header-actions">
         <button class="btn btn-outline" id="accountBtn">Аккаунт</button>
-        <button class="btn btn-red" id="cartBtn">
-          Корзина <span id="cartCount"></span>
-        </button>
+        <button class="btn btn-red" id="cartBtn">Корзина <span id="cartCount"></span></button>
       </div>
     </div>
   </header>
@@ -30,7 +28,13 @@
   <section class="hero">
     <h1>Суши-бар <span>ТОКИО</span><br>в Барнауле</h1>
     <p>Свежие роллы, сеты и любимые хиты — готовим с душой и доставляем быстро.</p>
-    <a href="menu.html" class="btn btn-red" style="display:inline-block;">Смотреть меню</a>
+    <a href="menu.html" class="btn btn-red" style="display:inline-block; font-size: 16px; padding: 14px 30px;">Смотреть меню</a>
+  </section>
+
+  <!-- НОВЫЙ БАННЕР АКЦИИ -->
+  <section class="promo-banner">
+    <h2>🎁 Дарим ролл «Калифорния» в подарок!</h2>
+    <p>При заказе от 1500 ₽. Просто добавьте его в корзину и мы обнулим его стоимость при подтверждении заказа.</p>
   </section>
 
   <section class="features">
@@ -50,37 +54,37 @@
 
   <h2 class="section-title">Хиты продаж</h2>
   <section class="hits">
-    <div class="hit-card">
-      <div class="img-placeholder" style="font-size: 48px;">🍣</div>
+    <div class="hit-card" onclick="window.location.href='menu.html'">
+      <div class="img-placeholder">🍣</div>
       <div class="hit-body">
         <h4>Филадельфия</h4>
         <div class="price">590 ₽</div>
-        <button class="btn btn-red" onclick="addToCart('Филадельфия', 590)">В корзину</button>
+        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Филадельфия', 590)">В корзину</button>
       </div>
     </div>
-    <div class="hit-card">
-      <div class="img-placeholder" style="font-size: 48px;">🍱</div>
+    <div class="hit-card" onclick="window.location.href='menu.html'">
+      <div class="img-placeholder">🍱</div>
       <div class="hit-body">
         <h4>Калифорния</h4>
         <div class="price">520 ₽</div>
-        <button class="btn btn-red" onclick="addToCart('Калифорния', 520)">В корзину</button>
+        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Калифорния', 520)">В корзину</button>
       </div>
     </div>
-    <div class="hit-card">
-      <div class="img-placeholder" style="font-size: 48px;">🍙</div>
+    <div class="hit-card" onclick="window.location.href='menu.html'">
+      <div class="img-placeholder">🍙</div>
       <div class="hit-body">
         <h4>Сет Токио</h4>
         <div class="price">1490 ₽</div>
-        <button class="btn btn-red" onclick="addToCart('Сет Токио', 1490)">В корзину</button>
+        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Сет Токио', 1490)">В корзину</button>
       </div>
     </div>
   </section>
 
   <section class="contacts" id="contacts">
     <h2>Контакты</h2>
-    <p>Адрес: г. Барнаул, ул. Примерная, 1</p>
-    <p>Телефон: <a href="tel:+79835480494">+7 (983) 548-04-94</a></p>
-    <p>Телефон: <a href="tel:+73852580494">+7 (3852) 58-04-94</a></p>
+    <p>г. Барнаул, ул. Примерная, 1</p>
+    <p><a href="tel:+79835480494">+7 (983) 548-04-94</a></p>
+    <p><a href="tel:+73852580494">+7 (3852) 58-04-94</a></p>
   </section>
 
   <footer>© ТОКИО Суши-бар · Барнаул</footer>

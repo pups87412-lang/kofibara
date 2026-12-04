@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ТОКИО — Суши-бар в Барнауле</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style-v2.css" />
 </head>
 <body>
 
@@ -18,10 +18,9 @@
         <a href="about.html">О нас</a>
         <a href="#contacts">Контакты</a>
       </nav>
-   <div class="header-actions">
+      <div class="header-actions">
         <button class="btn btn-outline" id="accountBtn">Аккаунт</button>
         <button class="btn btn-red" id="cartBtn">Корзина <span id="cartCount"></span></button>
-        <!-- Вот эта новая кнопка-бургер -->
         <button class="burger-menu" id="burgerBtn">☰</button>
       </div>
     </div>
@@ -33,10 +32,9 @@
     <a href="menu.html" class="btn btn-red" style="display:inline-block; font-size: 16px; padding: 14px 30px;">Смотреть меню</a>
   </section>
 
-  <!-- НОВЫЙ БАННЕР АКЦИИ -->
   <section class="promo-banner">
     <h2>🎁 Дарим ролл «Калифорния» в подарок!</h2>
-    <p>При заказе от 1500 ₽. Просто добавьте его в корзину и мы обнулим его стоимость при подтверждении заказа.</p>
+    <p>При заказе от 1500 ₽. Просто добавьте его в корзину, и мы обнулим его стоимость при подтверждении.</p>
   </section>
 
   <section class="features">
@@ -91,7 +89,8 @@
 
   <footer>© ТОКИО Суши-бар · Барнаул</footer>
 
-  <script type="module" src="cart.js"></script>
+  <!-- ВОТ ОНА, ЭТА СТРОЧКА. ТЕПЕРЬ ОНА ТУТ ЕСТЬ -->
+  <script type="module" src="cart-v2.js"></script>
 </body>
 </html>
 

@@ -52,6 +52,16 @@
     .fav-item:last-child { border-bottom: none; }
     .heart-icon { cursor: pointer; font-size: 22px; transition: transform 0.2s; position: absolute; top: 15px; right: 15px; z-index: 5; background: rgba(255,255,255,0.7); border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
     .heart-icon:hover { transform: scale(1.1); }
+
+    /* 🔧 ФИКС: предупреждение всегда поверх всех модалок */
+    #warningModal {
+      z-index: 999999 !important;
+    }
+
+    /* 🔧 ФИКС: корзина ниже предупреждения */
+    #cartModal {
+      z-index: 9000 !important;
+    }
   </style>
 </head>
 <body>
@@ -194,8 +204,8 @@
   </div>
 
   <footer>© ТОКИО Суши-бар · Барнаул</footer>
-  
-  <script type="module">
+
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -370,7 +380,15 @@
       const cartBtn = document.getElementById('cartBtn');
       const accountBtn = document.getElementById('accountBtn');
       if (cartBtn) cartBtn.addEventListener('click', openCart);
-      if (accountBtn) accountBtn.addEventListener('click', openAccount);
+      if (accountBtn) {
+        accountBtn.addEventListener('click', () => {
+          if (currentUser) {
+            openAccount();
+          } else {
+            loginWithGoogle();
+          }
+        });
+      }
     }
 
     function bindBurgerMenu() {
@@ -481,6 +499,8 @@
       currentUser = user;
       const guest = document.getElementById('accountGuest');
       const userBox = document.getElementById('accountUser');
+      const accountBtn = document.getElementById('accountBtn');
+
       if (user) {
         if (guest) guest.style.display = 'none';
         if (userBox) userBox.style.display = 'block';
@@ -488,9 +508,13 @@
         document.getElementById('accountEmail').textContent = user.email || '';
         document.getElementById('profileName').textContent = user.displayName || 'Пользователь';
         if(document.getElementById('accountModal').classList.contains('open')) loadOrderHistory();
+        // 🔧 Меняем кнопку на "Аккаунт"
+        if (accountBtn) accountBtn.textContent = 'Аккаунт';
       } else {
         if (guest) guest.style.display = 'block';
         if (userBox) userBox.style.display = 'none';
+        // 🔧 Меняем кнопку на "Вход"
+        if (accountBtn) accountBtn.textContent = 'Вход';
       }
       renderCart();
     });

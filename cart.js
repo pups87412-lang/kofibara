@@ -69,14 +69,14 @@ const menuData = [
 let currentCategory = 'all';
 let currentSort = 'default';
 
-document.addEventListener('DOMContentLoaded', () => {
-  injectCartModal();
-  injectAccountModal();
-  bindHeaderButtons();
-  renderCartCount();
-  bindBurgerMenu();
-  initMenu(); // Инициализация меню
-});
+// Запускаем всё сразу, так как скрипт подключен как module
+injectCartModal();
+injectAccountModal();
+bindHeaderButtons();
+renderCartCount();
+bindBurgerMenu();
+initMenu(); // Инициализация меню
+
 
 /* ===== ИНИЦИАЛИЗАЦИЯ И РЕНДЕР МЕНЮ ===== */
 function initMenu() {

@@ -2,10 +2,10 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg: #F2F6F4;          /* Светлый мятный */
+  --bg: #F2F6F4;
   --card: #FFFFFF;
-  --soft: #E0EFE9;        /* Светло-бирюзовый для плашек */
-  --accent: #0F766E;      /* Глубокий бирюзовый */
+  --soft: #E0EFE9;
+  --accent: #0F766E;
   --accent-hover: #0D9488;
   --text: #1F2937;
   --muted: #6B7280;
@@ -23,7 +23,7 @@ body {
 
 a { color: var(--text); text-decoration: none; }
 img { max-width: 100%; display: block; }
-.text-center { text-align: center; } /* Помощник для центрирования */
+.text-center { text-align: center; }
 
 /* ===== ШАПКА ===== */
 header {
@@ -35,6 +35,7 @@ header {
 .header-inner {
   max-width: 1180px; margin: 0 auto; padding: 16px 24px;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  position: relative; /* Для позиционирования бургер-меню */
 }
 .logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: var(--text); }
 .logo span { color: var(--accent); }
@@ -42,6 +43,13 @@ nav { display: flex; gap: 26px; }
 nav a { font-size: 15px; color: var(--muted); font-weight: 500; transition: color .2s; }
 nav a:hover, nav a.active { color: var(--accent); }
 .header-actions { display: flex; gap: 12px; align-items: center; }
+
+/* Кнопка бургера (скрыта на ПК) */
+.burger-menu {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  font-size: 26px; color: var(--text); padding: 5px;
+}
 
 .btn {
   border: none; cursor: pointer; padding: 11px 20px; border-radius: 12px;
@@ -87,12 +95,12 @@ nav a:hover, nav a.active { color: var(--accent); }
 .price { color: var(--accent); font-weight: 700; font-size: 16px; margin-bottom: 14px; }
 .hit-card .btn { width: 100%; }
 
-/* ===== СТРАНИЦЫ ИНФО (Доставка, О нас) ===== */
+/* ===== СТРАНИЦЫ ИНФО ===== */
 .info-page {
   max-width: 800px; margin: 0 auto 70px; padding: 40px;
   background: var(--card); border-radius: 20px;
   border: 1px solid var(--border); box-shadow: var(--shadow);
-  text-align: center; /* Выравнивание по центру */
+  text-align: center;
 }
 .info-page h3 { color: var(--accent); font-size: 24px; margin-bottom: 16px; }
 .info-page p { color: var(--text); font-size: 16px; margin-bottom: 16px; line-height: 1.7; }
@@ -150,9 +158,29 @@ nav a:hover, nav a.active { color: var(--accent); }
 /* ===== ПОДВАЛ ===== */
 footer { background: var(--card); border-top: 1px solid var(--border); padding: 28px 24px; text-align: center; color: var(--muted); font-size: 14px; }
 
-/* ===== АДАПТИВ ===== */
+/* ===== АДАПТИВ (МОБИЛЬНАЯ ВЕРСИЯ) ===== */
 @media (max-width: 720px) {
-  nav { display: none; }
   .hero h1 { font-size: 34px; }
   .header-inner { padding: 14px 16px; }
+  
+  /* Показываем бургер */
+  .burger-menu { display: block; }
+  
+  /* Прячем обычное меню и делаем выпадающее */
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--card);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    gap: 15px;
+  }
+  
+  /* Класс open показывает меню */
+  nav.open { display: flex; }
 }

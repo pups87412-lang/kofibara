@@ -2,9 +2,30 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Меню — ТОКИО Суши-бар</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Стили для огромной модалки блюда */
+    .dish-modal { max-width: 600px; padding: 0; overflow: hidden; }
+    .dish-hero-img { width: 100%; height: 250px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 120px; border-bottom: 2px solid var(--border); }
+    .dish-content { padding: 30px; }
+    .dish-content h3 { font-size: 28px; margin-bottom: 15px; color: var(--text); }
+    .dish-long-desc { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 25px; background: var(--bg); padding: 15px; border-radius: 12px; border-left: 4px solid var(--accent); }
+    .dish-comp-block { font-size: 15px; margin-bottom: 30px; color: var(--muted); }
+    .dish-comp-block strong { color: var(--text); display: block; margin-bottom: 5px; font-size: 16px; }
+    .dish-bottom-bar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 20px; }
+    
+    /* Стили для корзины */
+    .cart-delivery-block { margin-bottom: 20px; text-align: left; background: var(--bg); padding: 15px; border-radius: 12px; }
+    .cart-delivery-block label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; font-weight: 500; }
+    .cart-delivery-block input[type="radio"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    .cart-input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-family: inherit; font-size: 15px; }
+    .cart-input:focus { outline: none; border-color: var(--accent); }
+    .cart-summary { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 15px; color: var(--muted); }
+    .cart-summary.total { font-size: 20px; font-weight: 800; color: var(--text); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .cart-summary.total span:last-child { color: var(--accent); }
+  </style>
 </head>
 <body>
 
@@ -35,7 +56,6 @@
       <button class="filter-btn" data-filter="food">Горячее</button>
       <button class="filter-btn" data-filter="drinks">Напитки</button>
     </div>
-    
     <select class="sort-select" id="sortSelect">
       <option value="default">По умолчанию</option>
       <option value="price-asc">Сначала дешевле</option>
@@ -48,13 +68,19 @@
   <!-- МОДАЛКА БЛЮДА -->
   <div class="dish-modal-overlay" id="dishModal">
     <div class="dish-modal">
-      <button class="modal-close" onclick="closeDishModal()">×</button>
-      <h3 id="dishTitle">Название</h3>
-      <p class="dish-desc" id="dishDesc">Описание</p>
-      <p class="dish-composition"><strong>Состав:</strong> <span id="dishComp"></span></p>
-      <div class="dish-footer">
-        <span class="dish-price" id="dishPrice">0 ₽</span>
-        <button class="btn btn-red" id="dishAddBtn">В корзину</button>
+      <button class="modal-close" onclick="closeDishModal()" style="z-index: 10; background: rgba(255,255,255,0.8);">×</button>
+      <div class="dish-hero-img" id="dishEmoji">🍣</div>
+      <div class="dish-content">
+        <h3 id="dishTitle">Название</h3>
+        <div class="dish-long-desc" id="dishLongDesc">Подробное описание...</div>
+        <div class="dish-comp-block">
+          <strong>Ингредиенты:</strong>
+          <span id="dishComp"></span>
+        </div>
+        <div class="dish-bottom-bar">
+          <span class="dish-price" id="dishPrice" style="font-size: 28px; font-weight: 800; color: var(--accent);">0 ₽</span>
+          <button class="btn btn-red" id="dishAddBtn" style="font-size: 16px; padding: 12px 30px;">В корзину</button>
+        </div>
       </div>
     </div>
   </div>
@@ -62,10 +88,10 @@
   <!-- МОДАЛКА УСПЕШНОГО ЗАКАЗА -->
   <div class="modal-overlay" id="successModal">
     <div class="modal" style="text-align: center;">
-      <div style="font-size: 50px; margin-bottom: 20px;" id="successIcon">✅</div>
+      <div style="font-size: 50px; margin-bottom: 20px;">✅</div>
       <h3 style="font-size: 24px; color: var(--accent); margin-bottom: 15px;" id="successTitle">Заказ принят!</h3>
       <p id="successMessage" style="color: var(--text); line-height: 1.7; margin-bottom: 20px; font-size: 16px;"></p>
-      <button class="btn btn-red" onclick="closeSuccessModal()">Отлично!</button>
+      <button class="btn btn-red" onclick="document.getElementById('successModal').classList.remove('open')">Отлично!</button>
     </div>
   </div>
 
@@ -87,7 +113,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, collection, addDoc, serverTimestamp, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
@@ -108,41 +134,36 @@
     let cart = JSON.parse(localStorage.getItem('tokyo_cart') || '[]');
 
     const menuData = [
-      // РОЛЛЫ
-      { id: 1, category: 'rolls', name: "Филадельфия классик", price: 690, emoji: "🍣", desc: "Нежнейший лосось, сливочный сыр и свежий огурец.", comp: "Рис, нори, лосось, сыр Филадельфия, огурец." },
-      { id: 2, category: 'rolls', name: "Калифорния с крабом", price: 590, emoji: "🍱", desc: "Хрустящая икра тобико, сочный краб и авокадо.", comp: "Рис, нори, краб, авокадо, икра тобико, майонез." },
-      { id: 3, category: 'rolls', name: "Дракон с угрем", price: 750, emoji: "🐉", desc: "Запеченный угорь с фирменным соусом унаги.", comp: "Рис, нори, угорь, авокадо, соус унаги, кунжут." },
-      { id: 4, category: 'rolls', name: "Запеченный Токио", price: 620, emoji: "🌋", desc: "Горячий ролл под сырно-спайси шапкой.", comp: "Рис, нори, лосось, сыр, спайси-соус, кунжут." },
-      { id: 5, category: 'rolls', name: "Канада с лососем", price: 640, emoji: "🍁", desc: "Двойная порция лосося и угря под сырной корочкой.", comp: "Рис, нори, лосось, угорь, сыр, кунжут." },
-      { id: 6, category: 'rolls', name: "Унаги маки", price: 520, emoji: "🍣", desc: "Копченый угорь, свежий огурец и соус унаги.", comp: "Рис, нори, угорь, огурец, соус унаги." },
-      { id: 7, category: 'rolls', name: "Спайси лосось", price: 550, emoji: "🌶️", desc: "Острый ролл для любителей пикантного.", comp: "Рис, нори, лосось, спайси-соус, лук." },
-      { id: 8, category: 'rolls', name: "Овощной микс", price: 390, emoji: "🥒", desc: "Легкий ролл с хрустящими овощами.", comp: "Рис, нори, огурец, авокадо, болгарский перец, кунжут." },
-      { id: 9, category: 'rolls', name: "Цезарь маки", price: 580, emoji: "🥗", desc: "Необычный ролл со вкусом салата Цезарь.", comp: "Рис, нори, курица, салат айсберг, пармезан, соус." },
-      { id: 10, category: 'rolls', name: "Сет Токио Гранд", price: 1890, emoji: "🍙", desc: "Набор из 40 кусочков лучших роллов.", comp: "Филадельфия, Калифорния, Дракон, Запеченный Токио, Овощной." },
-
-      // ГОРЯЧЕЕ
-      { id: 11, category: 'food', name: "Рамен с говядиной", price: 490, emoji: "🍜", desc: "Насыщенный бульон с говядиной и лапшой.", comp: "Бульон, лапша рамен, говядина, яйцо, зелёный лук, нори." },
-      { id: 12, category: 'food', name: "Мисо-суп", price: 290, emoji: "🍲", desc: "Традиционный японский суп с тофу.", comp: "Бульон даси, паста мисо, тофу, водоросли вакаме, зелёный лук." },
-      { id: 13, category: 'food', name: "Удон с курицей", price: 420, emoji: "🍜", desc: "Пшеничная лапша с куриным филе и овощами.", comp: "Лапша удон, куриное филе, болгарский перец, соус терияки." },
-      { id: 14, category: 'food', name: "Удон с креветкой", price: 470, emoji: "🍤", desc: "Лапша удон с тигровыми креветками.", comp: "Лапша удон, креветки, шампиньоны, соус терияки." },
-      { id: 15, category: 'food', name: "Рис с терияки", price: 380, emoji: "🍚", desc: "Жареный рис с курицей и сладким соусом.", comp: "Рис, куриное филе, морковь, лук, соус терияки." },
-      { id: 16, category: 'food', name: "Салат Чука", price: 320, emoji: "🥗", desc: "Классический японский салат из водорослей.", comp: "Водоросли чука, ореховый соус, кунжут." },
-      { id: 17, category: 'food', name: "Том Ям с креветками", price: 590, emoji: "🍲", desc: "Острый тайский суп на кокосовом молоке.", comp: "Кокосовое молоко, креветки, шампиньоны, лемонграсс, чили." },
-      { id: 18, category: 'food', name: "Курица Терияки", price: 450, emoji: "🍗", desc: "Сочное куриное филе в карамельном соусе.", comp: "Куриное филе, соус терияки, кунжут, рис." },
-      { id: 19, category: 'food', name: "Картофель фри", price: 180, emoji: "🍟", desc: "Хрустящая золотистая картошка.", comp: "Картофель, масло растительное, соль." },
-      { id: 20, category: 'food', name: "Креветки темпура", price: 520, emoji: "🍤", desc: "Тигровые креветки в хрустящем кляре.", comp: "Тигровые креветки, кляр темпура, соус." },
-
-      // НАПИТКИ
-      { id: 21, category: 'drinks', name: "Зелёный чай", price: 150, emoji: "🍵", desc: "Освежающий японский чай.", comp: "Чайные листья сенча, горячая вода." },
-      { id: 22, category: 'drinks', name: "Кола", price: 150, emoji: "🥤", desc: "Классический охлаждающий напиток.", comp: "Газированная вода, сахар, красители." },
-      { id: 23, category: 'drinks', name: "Спрайт", price: 150, emoji: "🥤", desc: "Освежающий лимон-лайм.", comp: "Газированная вода, сахар, ароматизаторы." },
-      { id: 24, category: 'drinks', name: "Сок апельсиновый", price: 180, emoji: "🍊", desc: "Натуральный сок из спелых апельсинов.", comp: "Апельсины." },
-      { id: 25, category: 'drinks', name: "Сок яблочный", price: 180, emoji: "🍏", desc: "Осветленный яблочный сок.", comp: "Яблоки." },
-      { id: 26, category: 'drinks', name: "Морс клюквенный", price: 190, emoji: "🍹", desc: "Домашний напиток из клюквы.", comp: "Клюква, вода, сахар." },
-      { id: 27, category: 'drinks', name: "Вода с лимоном", price: 120, emoji: "💧", desc: "Освежающая минеральная вода.", comp: "Вода, лимон." },
-      { id: 28, category: 'drinks', name: "Лимонад Тархун", price: 160, emoji: "🍾", desc: "Газированный напиток с тархуном.", comp: "Вода, экстракт тархуна, сахар." },
-      { id: 29, category: 'drinks', name: "Молочный коктейль", price: 250, emoji: "🥛", desc: "Нежный ванильный коктейль.", comp: "Молоко, мороженое, сироп." },
-      { id: 30, category: 'drinks', name: "Байкал", price: 150, emoji: "🥤", desc: "Легендарный тонизирующий напиток.", comp: "Вода, экстракты трав, сахар." }
+      { id: 1, category: 'rolls', name: "Филадельфия классик", price: 690, emoji: "🍣", desc: "Нежнейший лосось и сыр.", longDesc: "Наш абсолютный хит! В этом ролле мы используем только охлажденный лосось высшего сорта, который тает во рту. Нежнейший сливочный сыр «Филадельфия» идеально балансирует вкус рыбы, а свежий хрустящий огурец добавляет приятную свежесть. Рис мы варим по традиционному японскому рецепту с добавлением рисового уксуса. Это идеальный выбор для тех, кто ценит классику и безупречное качество.", comp: "Рис, нори, лосось, сыр Филадельфия, огурец." },
+      { id: 2, category: 'rolls', name: "Калифорния с крабом", price: 590, emoji: "🍱", desc: "Краб и икра тобико.", longDesc: "Ролл, который покорил весь мир. Мы готовим его с сочным мясом краба, спелым авокадо и нежным майонезом. Сверху ролл щедро посыпан хрустящей икрой тобико, которая лопается на зубах, создавая невероятную текстуру. Ролл подается в виде «наизнанку», когда рис находится снаружи. Это сытное и очень вкусное блюдо, которое придется по душе и взрослым, и детям.", comp: "Рис, нори, краб, авокадо, икра тобико, майонез." },
+      { id: 3, category: 'rolls', name: "Дракон с угрем", price: 750, emoji: "🐉", desc: "Запеченный угорь.", longDesc: "Запеченный угорь — это деликатес, который нельзя не попробовать. Мы берем нежное филе угря, обжариваем его и поливаем густым, сладковатым соусом унаги. Угорь заворачивается в рис и нори вместе со свежим авокадо. Сверху ролл посыпается кунжутом. Вкус получается насыщенным, слегка копченым и невероятно глубоким. Это выбор настоящих гурманов.", comp: "Рис, нори, угорь, авокадо, соус унаги, кунжут." },
+      { id: 4, category: 'rolls', name: "Запеченный Токио", price: 620, emoji: "🌋", desc: "Горячий ролл под сыром.", longDesc: "Для любителей горячих роллов мы создали это чудо. Внутри — сочный лосось, а сверху — шапка из тянущегося сыра и фирменного спайси-соуса. Мы отправляем ролл в печь, чтобы сыр расплавился и покрылся золотистой корочкой. В сочетании с рисом и нори это дает невероятный вкус. Острый, сырный, нежный — он точно согреет вас в холодный вечер.", comp: "Рис, нори, лосось, сыр, спайси-соус, кунжут." },
+      { id: 5, category: 'rolls', name: "Канада с лососем", price: 640, emoji: "🍁", desc: "Лосось и угорь вместе.", longDesc: "Изысканное сочетание двух видов рыбы. В этом ролле мы объединили нежный лосось и пикантный угорь. Все это завернуто в рис, а сверху покрыто тонким слоем сыра, который запекается до румяной корочки. Вкус получается многогранным: сначала вы чувствуете сливочность сыра, затем — сладость угря и мягкость лосося. Настоящий праздник вкуса.", comp: "Рис, нори, лосось, угорь, сыр, кунжут." },
+      { id: 6, category: 'rolls', name: "Унаги маки", price: 520, emoji: "🍣", desc: "Копченый угорь.", longDesc: "Классический ролл с копченым угрем. Мы используем только качественное филе, которое обладает насыщенным вкусом и ароматом. Для свежести мы добавляем тонкие слайсы огурца. Соус унаги придает роллу сладковатые нотки и красивый глянцевый блеск. Это простой, но очень элегантный ролл для тех, кто любит рыбу.", comp: "Рис, нори, угорь, огурец, соус унаги." },
+      { id: 7, category: 'rolls', name: "Спайси лосось", price: 550, emoji: "🌶️", desc: "Острый и пикантный.", longDesc: "Любите поострее? Тогда этот ролл для вас! Мы берем свежий лосось и смешиваем его со специальным острым соусом спайси и мелко нарезанным луком. Острота чувствуется, но она не перебивает вкус рыбы, а лишь подчеркивает его. Ролл получается сочным и очень пикантным. Отличный выбор, чтобы взбодриться и разнообразить свой ужин.", comp: "Рис, нори, лосось, спайси-соус, лук." },
+      { id: 8, category: 'rolls', name: "Овощной микс", price: 390, emoji: "🥒", desc: "Легкий и хрустящий.", longDesc: "Вегетарианский ролл, который доказывает, что вкусно бывает и без рыбы. Внутри — хрустящий огурец, спелое авокадо и сочный болгарский перец. Все ингредиенты нарезаны тонкой соломкой, чтобы в каждом кусочке чувствовался их свежий вкус. Сверху ролл посыпан кунжутом. Легкий, полезный и очень освежающий.", comp: "Рис, нори, огурец, авокадо, болгарский перец, кунжут." },
+      { id: 9, category: 'rolls', name: "Цезарь маки", price: 580, emoji: "🥗", desc: "Вкус салата Цезарь.", longDesc: "Необычный ролл, который по вкусу напоминает знаменитый салат. Мы завернули сочное куриное филе, свежий салат айсберг и тертый пармезан в рисовую оболочку. Секретный ингредиент — наш фирменный соус «Цезарь», который делает этот ролл невероятно сливочным и насыщенным. Попробуйте, это очень необычно и вкусно!", comp: "Рис, нори, курица, салат айсберг, пармезан, соус." },
+      { id: 10, category: 'rolls', name: "Сет Токио Гранд", price: 1890, emoji: "🍙", desc: "Набор из 40 кусочков.", longDesc: "Огромный сет для большой компании или семейного ужина. В него входят наши лучшие роллы: «Филадельфия классик», «Калифорния», «Дракон», «Запеченный Токио» и «Овощной». Всего 40 кусочков, которые позволят вам попробовать максимум вкусов. Это выгоднее, чем заказывать роллы по отдельности, и идеально подходит для праздника.", comp: "Филадельфия, Калифорния, Дракон, Запеченный Токио, Овощной." },
+      { id: 11, category: 'food', name: "Рамен с говядиной", price: 490, emoji: "🍜", desc: "Насыщенный суп с лапшой.", longDesc: "Сытный и согревающий суп. Мы варим насыщенный бульон на основе говядины несколько часов, чтобы он стал наваристым. Добавляем пшеничную лапшу рамен, тонко нарезанную говядину, сваренное вкрутую яйцо и зелень. Подается с листом нори. Это полноценный обед в одной тарелке, который зарядит вас энергией на весь день.", comp: "Бульон, лапша рамен, говядина, яйцо, зелёный лук, нори." },
+      { id: 12, category: 'food', name: "Мисо-суп", price: 290, emoji: "🍲", desc: "Традиционный японский суп.", longDesc: "Самый популярный суп в Японии. Мы готовим его на бульоне даси с добавлением пасты мисо. Внутри — нежные кубики тофу, полезные водоросли вакаме и свежий зеленый лук. Вкус у супа мягкий, слегка солоноватый и очень пикантный. Отлично подходит для начала трапезы или как дополнение к роллам.", comp: "Бульон даси, паста мисо, тофу, водоросли вакаме, зелёный лук." },
+      { id: 13, category: 'food', name: "Удон с курицей", price: 420, emoji: "🍜", desc: "Лапша с курицей и овощами.", longDesc: "Толстая и мягкая пшеничная лапша удон обжаривается на воке с сочным куриным филе, болгарским перцем и луком. Мы добавляем фирменный соус терияки, который придает блюду сладковатый вкус и карамельный аромат. Это очень сытное и ароматное блюдо, которое понравится любителям азиатской кухни.", comp: "Лапша удон, куриное филе, болгарский перец, соус терияки." },
+      { id: 14, category: 'food', name: "Удон с креветкой", price: 470, emoji: "🍤", desc: "Лапша с креветками.", longDesc: "Вариация нашего популярного удона, но с тигровыми креветками. Креветки мы обжариваем до румяной корочки, чтобы они стали сочными. Вместе с лапшой и шампиньонами они тушатся в соусе терияки. Блюдо получается очень ароматным, с легким сладковатым вкусом и невероятно аппетитным видом.", comp: "Лапша удон, креветки, шампиньоны, соус терияки." },
+      { id: 15, category: 'food', name: "Рис с терияки", price: 380, emoji: "🍚", desc: "Жареный рис с курицей.", longDesc: "Отличная альтернатива роллам. Мы обжариваем рассыпчатый рис с куриным филе, морковью и луком в соусе терияки. Рис получается ароматным, с легкой карамельной ноткой. Блюдо очень сытное и универсальное: оно понравится и взрослым, и детям. Подается с кунжутом.", comp: "Рис, куриное филе, морковь, лук, соус терияки." },
+      { id: 16, category: 'food', name: "Салат Чука", price: 320, emoji: "🥗", desc: "Салат из водорослей.", longDesc: "Классический японский салат. В основе — хрустящие водоросли чука, которые богаты витаминами и микроэлементами. Мы заправляем их нежным ореховым соусом и посыпаем кунжутом. Салат получается освежающим, с легким сладковатым вкусом. Это идеальный вариант для легкого перекуса или как дополнение к сытным роллам.", comp: "Водоросли чука, ореховый соус, кунжут." },
+      { id: 17, category: 'food', name: "Том Ям с креветками", price: 590, emoji: "🍲", desc: "Острый тайский суп.", longDesc: "Для любителей экзотики и остренького. Мы готовим этот суп на кокосовом молоке, добавляя тигровые креветки, шампиньоны, лемонграсс и чили. Суп получается насыщенным, сливочным и в меру острым. Аромат лемонграсса и кокоса создает ощущение, будто вы находитесь на курорте в Таиланде. Очень вкусно и необычно!", comp: "Кокосовое молоко, креветки, шампиньоны, лемонграсс, чили." },
+      { id: 18, category: 'food', name: "Курица Терияки", price: 450, emoji: "🍗", desc: "Курица в соусе терияки.", longDesc: "Сочное куриное филе обжаривается до золотистой корочки и тушится в густом соусе терияки. Соус придает курице глянцевый блеск и сладковатый вкус. Блюдо посыпается кунжутом и подается с порцией рассыпчатого риса. Это простое, но очень вкусное и сытное блюдо, которое точно вам понравится.", comp: "Куриное филе, соус терияки, кунжут, рис." },
+      { id: 19, category: 'food', name: "Картофель фри", price: 180, emoji: "🍟", desc: "Хрустящий картофель.", longDesc: "Классика, которая никогда не надоедает. Мы используем отборный картофель, нарезаем его соломкой и обжариваем во фритюре до хрустящей золотистой корочки. Внутри картофель остается мягким и нежным. Подается с солью. Отлично подходит как перекус или дополнение к основным блюдам.", comp: "Картофель, масло растительное, соль." },
+      { id: 20, category: 'food', name: "Креветки темпура", price: 520, emoji: "🍤", desc: "Креветки в кляре.", longDesc: "Тигровые креветки, обжаренные в воздушном и хрустящем кляре темпура. Кляр мы готовим по особому рецепту, чтобы он был легким и не перебивал вкус самих креветок. Внутри креветки остаются сочными и нежными. Подаются с соусом для обмакивания. Это изысканная закуска, которая украсит любой стол.", comp: "Тигровые креветки, кляр темпура, соус." },
+      { id: 21, category: 'drinks', name: "Зелёный чай", price: 150, emoji: "🍵", desc: "Освежающий японский чай.", longDesc: "Традиционный японский чай сенча. Мы завариваем его из цельных чайных листьев, чтобы вы могли насладиться чистым вкусом и ароматом. Чай обладает легким травянистым вкусом и освежающим эффектом. Идеально дополняет роллы и помогает лучше усвоить пищу. Подается горячим.", comp: "Чайные листья сенча, горячая вода." },
+      { id: 22, category: 'drinks', name: "Кола", price: 150, emoji: "🥤", desc: "Классический охлаждающий напиток.", longDesc: "Ледяная кола — это классика, которая утоляет жажду и поднимает настроение. Мы подаем ее в охлажденном виде, чтобы каждый глоток был максимально освежающим. Отлично сочетается с роллами и горячими блюдами. Объем порции — 0.5 литра.", comp: "Газированная вода, сахар, красители." },
+      { id: 23, category: 'drinks', name: "Спрайт", price: 150, emoji: "🥤", desc: "Освежающий лимон-лайм.", longDesc: "Газированный напиток со вкусом лимона и лайма. Обладает ярким цитрусовым вкусом и освежающим эффектом. Подается охлажденным. Отличный выбор для тех, кто предпочитает более легкие и кисловатые напитки. Объем порции — 0.5 литра.", comp: "Газированная вода, сахар, ароматизаторы." },
+      { id: 24, category: 'drinks', name: "Сок апельсиновый", price: 180, emoji: "🍊", desc: "Натуральный сок.", longDesc: "Натуральный апельсиновый сок из спелых и сочных апельсинов. Мы не добавляем сахар, поэтому сок сохраняет всю пользу и естественную сладость фруктов. В нем много витамина С, который так необходим для иммунитета. Подается охлажденным.", comp: "Апельсины." },
+      { id: 25, category: 'drinks', name: "Сок яблочный", price: 180, emoji: "🍏", desc: "Осветленный яблочный сок.", longDesc: "Натуральный яблочный сок из отборных яблок. Обладает мягким, сладковатым вкусом и приятным ароматом. Хорошо утоляет жажду и подходит для детей и взрослых. Подается охлажденным.", comp: "Яблоки." },
+      { id: 26, category: 'drinks', name: "Морс клюквенный", price: 190, emoji: "🍹", desc: "Домашний морс.", longDesc: "Домашний морс, приготовленный из свежей клюквы. Он обладает ярким, кисло-сладким вкусом и невероятным ароматом. Клюква богата витаминами и антиоксидантами. Морс отлично освежает и тонизирует. Подается охлажденным.", comp: "Клюква, вода, сахар." },
+      { id: 27, category: 'drinks', name: "Вода с лимоном", price: 120, emoji: "💧", desc: "Минеральная вода.", longDesc: "Освежающая минеральная вода с добавлением свежего ломтика лимона. Это самый легкий и полезный напиток, который отлично утоляет жажду и помогает очистить вкусовые рецепторы перед приемом пищи. Подается охлажденным.", comp: "Вода, лимон." },
+      { id: 28, category: 'drinks', name: "Лимонад Тархун", price: 160, emoji: "🍾", desc: "Газированный напиток.", longDesc: "Газированный напиток с ярким вкусом эстрагона (тархуна). Обладает сладковатым, слегка травянистым вкусом, который знаком многим с детства. Освежает и поднимает настроение. Подается охлажденным.", comp: "Вода, экстракт тархуна, сахар." },
+      { id: 29, category: 'drinks', name: "Молочный коктейль", price: 250, emoji: "🥛", desc: "Ванильный коктейль.", longDesc: "Нежный и сливочный молочный коктейль с ванильным вкусом. Мы готовим его из качественного молока и мороженого, взбивая до густой пены. Он получается очень вкусным и сытным. Отличный десерт, который понравится и детям, и взрослым.", comp: "Молоко, мороженое, сироп." },
+      { id: 30, category: 'drinks', name: "Байкал", price: 150, emoji: "🥤", desc: "Легендарный напиток.", longDesc: "Классический тонизирующий газированный напиток. Обладает узнаваемым вкусом с нотками трав и карамели. Бодрит и освежает. Подается охлажденным. Объем порции — 0.5 литра.", comp: "Вода, экстракты трав, сахар." }
     ];
 
     let currentCategory = 'all';
@@ -203,8 +224,9 @@
         const dish = menuData.find(d => d.id === id);
         if (dish) {
           document.getElementById('dishTitle').textContent = dish.name;
-          document.getElementById('dishDesc').textContent = dish.desc;
+          document.getElementById('dishLongDesc').textContent = dish.longDesc;
           document.getElementById('dishComp').textContent = dish.comp;
+          document.getElementById('dishEmoji').textContent = dish.emoji;
           document.getElementById('dishPrice').textContent = dish.price + ' ₽';
           document.getElementById('dishAddBtn').onclick = () => { addToCart(dish.name, dish.price); closeDishModal(); };
           document.getElementById('dishModal').classList.add('open');
@@ -214,17 +236,32 @@
 
     function injectCartModal() {
       if (document.getElementById('cartModal')) return;
-      const html = `<div class="modal-overlay" id="cartModal"><div class="modal"><button class="modal-close" onclick="closeCart()">×</button><h3>Корзина</h3><div id="cartItems"></div><div class="cart-total" id="cartTotalRow" style="display:none;"><span>Итого:</span><span class="sum" id="cartTotalSum">0 ₽</span></div>
-      
-      <!-- БЛОК ВЫБОРА СПОСОБА ПОЛУЧЕНИЯ -->
-      <div id="deliveryOptions" style="display:none; margin-bottom:20px; text-align:left;">
-        <p style="font-weight:600; margin-bottom:8px;">Как получите заказ?</p>
-        <label style="display:block; margin-bottom:8px; cursor:pointer;"><input type="radio" name="delivery" value="delivery" checked onchange="toggleAddressInput()"> Доставка курьером</label>
-        <label style="display:block; margin-bottom:8px; cursor:pointer;"><input type="radio" name="delivery" value="pickup" onchange="toggleAddressInput()"> Самовывоз (ул. Примерная, 1)</label>
-        <input type="text" id="addressInput" placeholder="Введите адрес доставки (улица, дом, кв.)" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; margin-top:8px;">
-      </div>
+      const html = `
+      <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+          <button class="modal-close" onclick="closeCart()">×</button>
+          <h3>Корзина</h3>
+          <div id="cartItems"></div>
+          
+          <div id="deliveryOptions" class="cart-delivery-block" style="display:none;">
+            <p style="font-weight:600; margin-bottom:10px;">Способ получения:</p>
+            <label><input type="radio" name="delivery" value="delivery" checked onchange="updateCartTotals()"> Доставка курьером</label>
+            <label><input type="radio" name="delivery" value="pickup" onchange="updateCartTotals()"> Самовывоз (ул. Примерная, 1)</label>
+            
+            <input type="tel" id="phoneInput" class="cart-input" placeholder="Ваш телефон (обязательно)" style="margin-top:10px;">
+            <input type="text" id="addressInput" class="cart-input" placeholder="Адрес доставки (улица, дом, кв.)">
+          </div>
 
-      <div id="cartAuthNote" style="color:#6B7280;font-size:14px;margin-bottom:14px;display:none;">Для оформления войдите через Google.</div><button class="btn btn-red" id="checkoutBtn" onclick="checkout()">Оформить заказ</button></div></div>`;
+          <div id="cartSummary" style="display:none; margin-bottom:20px;">
+            <div class="cart-summary"><span>Сумма товаров:</span><span id="subTotal">0 ₽</span></div>
+            <div class="cart-summary" id="deliveryFeeRow"><span>Доставка:</span><span id="deliveryFee">0 ₽</span></div>
+            <div class="cart-summary total"><span>Итого:</span><span id="cartTotalSum">0 ₽</span></div>
+          </div>
+
+          <div id="cartAuthNote" style="color:#6B7280;font-size:14px;margin-bottom:14px;display:none;">Для оформления войдите через Google.</div>
+          <button class="btn btn-red" id="checkoutBtn" onclick="checkout()">Оформить заказ</button>
+        </div>
+      </div>`;
       document.body.insertAdjacentHTML('beforeend', html);
     }
 
@@ -252,48 +289,56 @@
     window.closeCart = () => document.getElementById('cartModal').classList.remove('open');
     window.openAccount = () => document.getElementById('accountModal').classList.add('open');
     window.closeAccount = () => document.getElementById('accountModal').classList.remove('open');
-    
-    window.closeSuccessModal = () => document.getElementById('successModal').classList.remove('open');
     window.closeAddedModal = () => document.getElementById('addedModal').classList.remove('open');
-
-    window.toggleAddressInput = function() {
-      const isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
-      document.getElementById('addressInput').style.display = isDelivery ? 'block' : 'none';
-    };
 
     window.addToCart = function (name, price) {
       const existing = cart.find(i => i.name === name);
       if (existing) existing.qty += 1; else cart.push({ name, price, qty: 1 });
       saveCart(); renderCartCount(); 
-      
-      // Вызываем красивое окно вместо alert
-      document.getElementById('addedMessage').textContent = `«${name}» теперь в вашей корзине.`;
+      document.getElementById('addedMessage').textContent = `«${name}» теперь в корзине.`;
       document.getElementById('addedModal').classList.add('open');
     };
 
     function saveCart() { localStorage.setItem('tokyo_cart', JSON.stringify(cart)); }
-    function renderCartCount() {
-      const el = document.getElementById('cartCount');
-      if (el) el.textContent = cart.reduce((s, i) => s + i.qty, 0) || '';
-    }
+    function renderCartCount() { document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0) || ''; }
+
+    window.updateCartTotals = function() {
+      if (!cart.length) return;
+      const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
+      
+      let deliveryFee = 0;
+      if (isDelivery && subTotal < 1000) deliveryFee = 150;
+      
+      document.getElementById('subTotal').textContent = subTotal + ' ₽';
+      document.getElementById('deliveryFee').textContent = deliveryFee > 0 ? deliveryFee + ' ₽' : 'Бесплатно';
+      
+      const finalTotal = subTotal + deliveryFee;
+      document.getElementById('cartTotalSum').textContent = finalTotal + ' ₽';
+      
+      document.getElementById('addressInput').style.display = isDelivery ? 'block' : 'none';
+    };
 
     function renderCart() {
       const box = document.getElementById('cartItems');
-      const totalRow = document.getElementById('cartTotalRow');
-      const totalSum = document.getElementById('cartTotalSum');
-      const authNote = document.getElementById('cartAuthNote');
-      const checkoutBtn = document.getElementById('checkoutBtn');
       const deliveryOptions = document.getElementById('deliveryOptions');
-      
+      const summary = document.getElementById('cartSummary');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const authNote = document.getElementById('cartAuthNote');
       if (!box) return;
+      
       if (cart.length === 0) {
         box.innerHTML = `<p class="cart-empty">Корзина пуста</p>`;
-        totalRow.style.display = 'none'; authNote.style.display = 'none'; checkoutBtn.style.display = 'none'; deliveryOptions.style.display = 'none';
+        deliveryOptions.style.display = 'none'; summary.style.display = 'none'; checkoutBtn.style.display = 'none';
         return;
       }
+      
       box.innerHTML = cart.map((i, idx) => `<div class="cart-item"><div><div class="name">${i.name}</div><div class="qty">${i.qty} × ${i.price} ₽</div></div><div style="display:flex;align-items:center;gap:10px;"><span>${i.qty * i.price} ₽</span><button class="btn btn-outline" style="padding:4px 10px;" onclick="removeFromCart(${idx})">×</button></div></div>`).join('');
-      totalSum.textContent = cart.reduce((s, i) => s + i.price * i.qty, 0) + ' ₽';
-      totalRow.style.display = 'flex'; checkoutBtn.style.display = 'block'; deliveryOptions.style.display = 'block';
+      
+      deliveryOptions.style.display = 'block'; 
+      summary.style.display = 'block'; 
+      checkoutBtn.style.display = 'block';
+      updateCartTotals();
       
       if (!currentUser) { authNote.style.display = 'block'; checkoutBtn.textContent = 'Войти для оформления'; } 
       else { authNote.style.display = 'none'; checkoutBtn.textContent = 'Оформить заказ'; }
@@ -324,44 +369,36 @@
       if (cart.length === 0) return;
 
       const isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
-      const address = document.getElementById('addressInput').value;
+      const phone = document.getElementById('phoneInput').value.trim();
+      const address = document.getElementById('addressInput').value.trim();
 
-      if (isDelivery && !address.trim()) {
-        alert('Пожалуйста, укажите адрес доставки!');
-        return;
-      }
+      if (!phone) { alert('Пожалуйста, укажите номер телефона!'); return; }
+      if (isDelivery && !address) { alert('Пожалуйста, укажите адрес доставки!'); return; }
+
+      const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const deliveryFee = (isDelivery && subTotal < 1000) ? 150 : 0;
+      const finalTotal = subTotal + deliveryFee;
 
       const btn = document.getElementById('checkoutBtn');
       btn.disabled = true; btn.textContent = 'Отправка...';
 
       try {
-        const orderData = {
-          user: { uid: currentUser.uid, name: currentUser.displayName || '', email: currentUser.email || '' },
-          items: cart, 
-          total: cart.reduce((s, i) => s + i.price * i.qty, 0), 
-          status: 'Новый',
-          deliveryType: isDelivery ? 'Доставка' : 'Самовывоз',
-          address: isDelivery ? address : 'ул. Примерная, 1',
+        await addDoc(collection(db, 'orders'), {
+          user: { uid: currentUser.uid, name: currentUser.displayName || '', email: currentUser.email || '', phone: phone },
+          items: cart, total: finalTotal, deliveryFee: deliveryFee, 
+          status: 'Новый', deliveryType: isDelivery ? 'Доставка' : 'Самовывоз', address: isDelivery ? address : 'ул. Примерная, 1',
           createdAt: serverTimestamp()
-        };
+        });
 
-        await addDoc(collection(db, 'orders'), orderData);
-
-        // Уведомление в Telegram
-        const tgText = `🔥 <b>Новый заказ!</b>%0A%0A👤 <b>Клиент:</b> ${currentUser.displayName || 'Пользователь'}%0A📞 <b>Почта:</b> ${currentUser.email}%0A%0A🚚 <b>Тип:</b> ${orderData.deliveryType}%0A📍 <b>Адрес:</b> ${orderData.address}%0A%0A📦 <b>Состав:</b>%0A${cart.map(i => `- ${i.name} (${i.qty} шт.)`).join('%0A')}%0A%0A💰 <b>Итого:</b> ${orderData.total} ₽`;
+        const tgText = `🔥 <b>Новый заказ!</b>%0A%0A👤 <b>Клиент:</b> ${currentUser.displayName || 'Гость'}%0A📞 <b>Телефон:</b> ${phone}%0A🚚 <b>Тип:</b> ${isDelivery ? 'Доставка' : 'Самовывоз'}%0A📍 <b>Адрес:</b> ${isDelivery ? address : 'Заберут из бара'}%0A%0A📦 <b>Состав:</b>%0A${cart.map(i => `- ${i.name} (${i.qty} шт.)`).join('%0A')}%0A%0A💰 <b>Итого:</b> ${finalTotal} ₽`;
 
         fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${tgText}&parse_mode=HTML`).catch(err => console.log(err));
 
-        // Показываем красивое окно успеха
-        const successTitle = document.getElementById('successTitle');
-        const successMsg = document.getElementById('successMessage');
-        
+        document.getElementById('successTitle').textContent = 'Заказ принят!';
         if (isDelivery) {
-          successTitle.textContent = 'Заказ принят!';
-          successMsg.innerHTML = `Мы уже начали готовить ваш заказ.<br>Ожидайте курьера в течение <strong>60 минут</strong> по адресу:<br><strong>${address}</strong>.<br><br>Спасибо, что выбрали ТОКИО!`;
+          document.getElementById('successMessage').innerHTML = `Мы уже готовим ваш заказ.<br>Курьер привезет его в течение <strong>60 минут</strong> по адресу:<br><strong>${address}</strong>.<br><br>Ожидайте звонка на номер <strong>${phone}</strong>.`;
         } else {
-          successTitle.textContent = 'Заказ готовится!';
-          successMsg.innerHTML = `Ваш заказ будет готов через <strong>20-30 минут</strong>.<br>Забрать его можно по адресу:<br><strong>ул. Примерная, 1</strong>.<br><br>Спасибо, что выбрали ТОКИО!`;
+          document.getElementById('successMessage').innerHTML = `Ваш заказ будет готов через <strong>20-30 минут</strong>.<br>Забрать его можно по адресу:<br><strong>ул. Примерная, 1</strong>.<br><br>Мы позвоним вам на номер <strong>${phone}</strong>, когда всё будет готово.`;
         }
         
         document.getElementById('successModal').classList.add('open');

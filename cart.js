@@ -286,4 +286,50 @@ window.checkout = async function () {
   } finally {
     btn.disabled = false;
   }
+};/* ===== ЛОГИКА АДМИН-ПАНЕЛИ ===== */
+import { getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+window.checkAdminPass = async function() {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === 'admin123') {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('ordersScreen').style.display = 'block';
+    
+    const list = document.getElementById('ordersList');
+    list.innerHTML = '<p style="text-align:center;">Загрузка заказов...</p>';
+
+    try {
+      const querySnapshot = await getDocs(collection(db, 'orders'));
+      list.innerHTML = '';
+      
+      if (querySnapshot.empty) {
+        list.innerHTML = '<p style="text-align:center;">Заказов пока нет.</p>';
+        return;
+      }
+
+      // Сортируем заказы (новые сверху)
+      const orders = [];
+      querySnapshot.forEach((doc) => orders.push(doc.data()));
+      orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
+
+      orders.forEach((order, index) => {
+        const date = new Date(order.createdAt.toMillis()).toLocaleString('ru-RU');
+        const itemsHtml = order.items.map(i => `<li>${i.name} — ${i.qty} шт. (${i.price} ₽)</li>`).join('');
+        
+        list.innerHTML += `
+          <div class="order-card">
+            <h4>Заказ №${orders.length - index} — ${order.total} ₽</h4>
+            <p><strong>Клиент:</strong> ${order.user.name} (${order.user.email})</p>
+            <p><strong>Дата:</strong> ${date}</p>
+            <p><strong>Состав:</strong></p>
+            <ul>${itemsHtml}</ul>
+          </div>
+        `;
+      });
+    } catch (e) {
+      list.innerHTML = `<p style="color:red; text-align:center;">Ошибка загрузки: ${e.message}</p>`;
+    }
+  } else {
+    alert('Неверный код!');
+  }
 };

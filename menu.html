@@ -364,6 +364,27 @@
     }
 
     window.removeFromCart = (idx) => { cart.splice(idx, 1); saveCart(); renderCart(); renderCartCount(); };
+    // Увеличить количество
+    window.increaseQty = function(idx) {
+      cart[idx].qty += 1;
+      saveCart(); // сохраняем в память
+      renderCart(); // перерисовываем корзину
+      renderCartCount(); // обновляем счетчик в шапке
+    };
+
+    // Уменьшить количество
+    window.decreaseQty = function(idx) {
+      if (cart[idx].qty > 1) {
+        cart[idx].qty -= 1;
+      } else {
+        // Если осталась 1 штука, то при нажатии на минус удаляем товар
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+      renderCartCount();
+    };
+
     window.loginWithGoogle = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); closeAccount(); } catch (e) { alert('Ошибка входа: ' + e.message); } };
     window.logoutUser = async () => { try { await signOut(auth); } catch (e) { alert(e.message); } };
 

@@ -14,7 +14,8 @@ import {
   getFirestore,
   collection,
   addDoc,
-  serverTimestamp
+  serverTimestamp,
+  getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // ПРАВИЛЬНЫЙ КОНФИГ
@@ -39,8 +40,20 @@ document.addEventListener('DOMContentLoaded', () => {
   injectAccountModal();
   bindHeaderButtons();
   renderCartCount();
-  bindDishCards(); // Логика модалки блюда
+  bindDishCards();
+  bindBurgerMenu(); // Подключаем мобильное меню
 });
+
+/* ===== МОБИЛЬНОЕ МЕНЮ (БУРГЕР) ===== */
+function bindBurgerMenu() {
+  const burger = document.getElementById('burgerBtn');
+  const nav = document.querySelector('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+  }
+}
 
 /* ===== МОДАЛКА КОРЗИНЫ ===== */
 function injectCartModal() {
@@ -55,7 +68,7 @@ function injectCartModal() {
         <span>Итого:</span>
         <span class="sum" id="cartTotalSum">0 ₽</span>
       </div>
-      <div id="cartAuthNote" style="color:#8C8078;font-size:14px;margin-bottom:14px;display:none;">
+      <div id="cartAuthNote" style="color:#6B7280;font-size:14px;margin-bottom:14px;display:none;">
         Для оформления заказа войдите через Google.
       </div>
       <button class="btn btn-red" id="checkoutBtn" onclick="checkout()">Оформить заказ</button>
@@ -73,7 +86,7 @@ function injectAccountModal() {
       <button class="modal-close" onclick="closeAccount()">×</button>
       <div id="accountGuest">
         <h3>Вход</h3>
-        <p style="color:#8C8078;font-size:14px;margin-bottom:18px;">
+        <p style="color:#6B7280;font-size:14px;margin-bottom:18px;">
           Войдите через Google, чтобы оформлять заказы.
         </p>
         <button class="btn btn-red" onclick="loginWithGoogle()">
@@ -83,7 +96,7 @@ function injectAccountModal() {
       <div id="accountUser" style="display:none;">
         <h3>Аккаунт</h3>
         <p id="accountName" style="margin-bottom:6px;font-size:17px;font-weight:700;"></p>
-        <p id="accountEmail" style="color:#8C8078;font-size:14px;margin-bottom:18px;"></p>
+        <p id="accountEmail" style="color:#6B7280;font-size:14px;margin-bottom:18px;"></p>
         <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
       </div>
     </div>
@@ -129,7 +142,7 @@ window.closeDishModal = function () {
   document.getElementById('dishModal').classList.remove('open');
 };
 
-/* ===== ОТКРЫТИЕ / ЗАКРЫТИЕ (КОРЗИНА, АККАУНТ) ===== */
+/* ===== ОТКРЫТИЕ / ЗАКРЫТИЕ ===== */
 window.openCart = function () {
   renderCart();
   document.getElementById('cartModal').classList.add('open');
@@ -273,6 +286,7 @@ window.checkout = async function () {
       },
       items: cart,
       total: total,
+      status: 'Новый', // Добавили статус для будущего шага
       createdAt: serverTimestamp()
     });
     cart = [];
@@ -286,9 +300,9 @@ window.checkout = async function () {
   } finally {
     btn.disabled = false;
   }
-};/* ===== ЛОГИКА АДМИН-ПАНЕЛИ ===== */
-import { getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+};
 
+/* ===== ЛОГИКА АДМИН-ПАНЕЛИ ===== */
 window.checkAdminPass = async function() {
   const pass = document.getElementById('adminPass').value;
   if (pass === 'admin123') {
@@ -307,7 +321,6 @@ window.checkAdminPass = async function() {
         return;
       }
 
-      // Сортируем заказы (новые сверху)
       const orders = [];
       querySnapshot.forEach((doc) => orders.push(doc.data()));
       orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());

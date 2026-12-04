@@ -43,8 +43,10 @@
     </select>
   </div>
 
+  <!-- Сетка меню (заполняется через JS) -->
   <div class="menu-grid" id="menuGrid"></div>
 
+  <!-- МОДАЛКА БЛЮДА -->
   <div class="dish-modal-overlay" id="dishModal">
     <div class="dish-modal">
       <button class="modal-close" onclick="closeDishModal()">×</button>
@@ -61,10 +63,9 @@
   <footer>© ТОКИО Суши-бар · Барнаул</footer>
   
   <script type="module">
-    // Конфиг Firebase
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, collection, addDoc, serverTimestamp, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, serverTimestamp, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
@@ -78,45 +79,49 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // ВАШИ ДАННЫЕ ДЛЯ TELEGRAM
+    const TELEGRAM_TOKEN = "9033430404:AAFwmnKacVdlEK6aNaCw_6HynZtWMH5geZY";
+    const TELEGRAM_CHAT_ID = "8077487780";
+
     let currentUser = null;
     let cart = JSON.parse(localStorage.getItem('tokyo_cart') || '[]');
 
-    // НОВАЯ, РАСШИРЕННАЯ БАЗА БЛЮД С ПОДРОБНЫМИ ОПИСАНИЯМИ
+    // РАСШИРЕННАЯ БАЗА БЛЮД
     const menuData = [
       // РОЛЛЫ
-      { id: 1, category: 'rolls', name: "Филадельфия классик", price: 690, emoji: "🍣", desc: "Нежнейший лосось, сливочный сыр и свежий огурец в идеальном балансе.", comp: "Рис, нори, лосось, сливочный сыр (Филадельфия), огурец." },
-      { id: 2, category: 'rolls', name: "Калифорния с крабом", price: 590, emoji: "🍱", desc: "Хрустящая икра тобико, сочный краб и спелое авокадо.", comp: "Рис, нори, краб, авокадо, икра тобико, майонез." },
-      { id: 3, category: 'rolls', name: "Дракон с угрем", price: 750, emoji: "🐉", desc: "Запеченный угорь, политый фирменным соусом унаги.", comp: "Рис, нори, угорь, авокадо, соус унаги, кунжут." },
-      { id: 4, category: 'rolls', name: "Запеченный Токио", price: 620, emoji: "🌋", desc: "Горячий ролл под сырно-спайси шапкой, который тает во рту.", comp: "Рис, нори, лосось, сыр, спайси-соус, кунжут." },
+      { id: 1, category: 'rolls', name: "Филадельфия классик", price: 690, emoji: "🍣", desc: "Нежнейший лосось, сливочный сыр и свежий огурец.", comp: "Рис, нори, лосось, сыр Филадельфия, огурец." },
+      { id: 2, category: 'rolls', name: "Калифорния с крабом", price: 590, emoji: "🍱", desc: "Хрустящая икра тобико, сочный краб и авокадо.", comp: "Рис, нори, краб, авокадо, икра тобико, майонез." },
+      { id: 3, category: 'rolls', name: "Дракон с угрем", price: 750, emoji: "🐉", desc: "Запеченный угорь с фирменным соусом унаги.", comp: "Рис, нори, угорь, авокадо, соус унаги, кунжут." },
+      { id: 4, category: 'rolls', name: "Запеченный Токио", price: 620, emoji: "🌋", desc: "Горячий ролл под сырно-спайси шапкой.", comp: "Рис, нори, лосось, сыр, спайси-соус, кунжут." },
       { id: 5, category: 'rolls', name: "Канада с лососем", price: 640, emoji: "🍁", desc: "Двойная порция лосося и угря под сырной корочкой.", comp: "Рис, нори, лосось, угорь, сыр, кунжут." },
       { id: 6, category: 'rolls', name: "Унаги маки", price: 520, emoji: "🍣", desc: "Копченый угорь, свежий огурец и соус унаги.", comp: "Рис, нори, угорь, огурец, соус унаги." },
-      { id: 7, category: 'rolls', name: "Спайси лосось", price: 550, emoji: "🌶️", desc: "Острый ролл для любителей пикантных ощущений.", comp: "Рис, нори, лосось, спайси-соус, лук." },
-      { id: 8, category: 'rolls', name: "Овощной микс", price: 390, emoji: "🥒", desc: "Легкий ролл с хрустящими овощами и кунжутом.", comp: "Рис, нори, огурец, авокадо, болгарский перец, кунжут." },
-      { id: 9, category: 'rolls', name: "Цезарь маки", price: 580, emoji: "🥗", desc: "Необычный ролл со вкусом салата Цезарь и пармезаном.", comp: "Рис, нори, курица, салат айсберг, пармезан, соус." },
-      { id: 10, category: 'rolls', name: "Сет Токио Гранд", price: 1890, emoji: "🍙", desc: "Огромный набор из 40 кусочков лучших роллов для компании.", comp: "Филадельфия, Калифорния, Дракон, Запеченный Токио, Овощной." },
+      { id: 7, category: 'rolls', name: "Спайси лосось", price: 550, emoji: "🌶️", desc: "Острый ролл для любителей пикантного.", comp: "Рис, нори, лосось, спайси-соус, лук." },
+      { id: 8, category: 'rolls', name: "Овощной микс", price: 390, emoji: "🥒", desc: "Легкий ролл с хрустящими овощами.", comp: "Рис, нори, огурец, авокадо, болгарский перец, кунжут." },
+      { id: 9, category: 'rolls', name: "Цезарь маки", price: 580, emoji: "🥗", desc: "Необычный ролл со вкусом салата Цезарь.", comp: "Рис, нори, курица, салат айсберг, пармезан, соус." },
+      { id: 10, category: 'rolls', name: "Сет Токио Гранд", price: 1890, emoji: "🍙", desc: "Набор из 40 кусочков лучших роллов.", comp: "Филадельфия, Калифорния, Дракон, Запеченный Токио, Овощной." },
 
       // ГОРЯЧЕЕ
-      { id: 11, category: 'food', name: "Рамен с говядиной", price: 490, emoji: "🍜", desc: "Насыщенный бульон с нежной говядиной и пшеничной лапшой.", comp: "Бульон, лапша рамен, говядина, яйцо, зелёный лук, нори." },
-      { id: 12, category: 'food', name: "Мисо-суп", price: 290, emoji: "🍲", desc: "Традиционный японский суп с пастой мисо и тофу.", comp: "Бульон даси, паста мисо, тофу, водоросли вакаме, зелёный лук." },
-      { id: 13, category: 'food', name: "Удон с курицей", price: 420, emoji: "🍜", desc: "Толстая пшеничная лапша с куриным филе и овощами.", comp: "Лапша удон, куриное филе, болгарский перец, соус терияки." },
-      { id: 14, category: 'food', name: "Удон с креветкой", price: 470, emoji: "🍤", desc: "Лапша удон с тигровыми креветками и грибами.", comp: "Лапша удон, креветки, шампиньоны, соус терияки." },
-      { id: 15, category: 'food', name: "Рис с терияки", price: 380, emoji: "🍚", desc: "Жареный рис с курицей, морковью и сладким соусом.", comp: "Рис, куриное филе, морковь, лук, соус терияки." },
-      { id: 16, category: 'food', name: "Салат Чука", price: 320, emoji: "🥗", desc: "Классический японский салат из водорослей с ореховым соусом.", comp: "Водоросли чука, ореховый соус, кунжут." },
+      { id: 11, category: 'food', name: "Рамен с говядиной", price: 490, emoji: "🍜", desc: "Насыщенный бульон с говядиной и лапшой.", comp: "Бульон, лапша рамен, говядина, яйцо, зелёный лук, нори." },
+      { id: 12, category: 'food', name: "Мисо-суп", price: 290, emoji: "🍲", desc: "Традиционный японский суп с тофу.", comp: "Бульон даси, паста мисо, тофу, водоросли вакаме, зелёный лук." },
+      { id: 13, category: 'food', name: "Удон с курицей", price: 420, emoji: "🍜", desc: "Пшеничная лапша с куриным филе и овощами.", comp: "Лапша удон, куриное филе, болгарский перец, соус терияки." },
+      { id: 14, category: 'food', name: "Удон с креветкой", price: 470, emoji: "🍤", desc: "Лапша удон с тигровыми креветками.", comp: "Лапша удон, креветки, шампиньоны, соус терияки." },
+      { id: 15, category: 'food', name: "Рис с терияки", price: 380, emoji: "🍚", desc: "Жареный рис с курицей и сладким соусом.", comp: "Рис, куриное филе, морковь, лук, соус терияки." },
+      { id: 16, category: 'food', name: "Салат Чука", price: 320, emoji: "🥗", desc: "Классический японский салат из водорослей.", comp: "Водоросли чука, ореховый соус, кунжут." },
       { id: 17, category: 'food', name: "Том Ям с креветками", price: 590, emoji: "🍲", desc: "Острый тайский суп на кокосовом молоке.", comp: "Кокосовое молоко, креветки, шампиньоны, лемонграсс, чили." },
-      { id: 18, category: 'food', name: "Курица Терияки", price: 450, emoji: "🍗", desc: "Сочное куриное филе в карамельном соусе с кунжутом.", comp: "Куриное филе, соус терияки, кунжут, рис." },
+      { id: 18, category: 'food', name: "Курица Терияки", price: 450, emoji: "🍗", desc: "Сочное куриное филе в карамельном соусе.", comp: "Куриное филе, соус терияки, кунжут, рис." },
       { id: 19, category: 'food', name: "Картофель фри", price: 180, emoji: "🍟", desc: "Хрустящая золотистая картошка.", comp: "Картофель, масло растительное, соль." },
-      { id: 20, category: 'food', name: "Креветки темпура", price: 520, emoji: "🍤", desc: "Тигровые креветки в воздушном хрустящем кляре.", comp: "Тигровые креветки, кляр темпура, соус." },
+      { id: 20, category: 'food', name: "Креветки темпура", price: 520, emoji: "🍤", desc: "Тигровые креветки в хрустящем кляре.", comp: "Тигровые креветки, кляр темпура, соус." },
 
       // НАПИТКИ
-      { id: 21, category: 'drinks', name: "Зелёный чай", price: 150, emoji: "🍵", desc: "Освежающий японский чай сенча.", comp: "Чайные листья сенча, горячая вода." },
-      { id: 22, category: 'drinks', name: "Кола", price: 150, emoji: "🥤", desc: "Классический охлаждающий напиток.", comp: "Газированная вода, сахар, красители, кофеин." },
-      { id: 23, category: 'drinks', name: "Спрайт", price: 150, emoji: "🥤", desc: "Освежающий вкус лимона и лайма.", comp: "Газированная вода, сахар, ароматизаторы." },
+      { id: 21, category: 'drinks', name: "Зелёный чай", price: 150, emoji: "🍵", desc: "Освежающий японский чай.", comp: "Чайные листья сенча, горячая вода." },
+      { id: 22, category: 'drinks', name: "Кола", price: 150, emoji: "🥤", desc: "Классический охлаждающий напиток.", comp: "Газированная вода, сахар, красители." },
+      { id: 23, category: 'drinks', name: "Спрайт", price: 150, emoji: "🥤", desc: "Освежающий лимон-лайм.", comp: "Газированная вода, сахар, ароматизаторы." },
       { id: 24, category: 'drinks', name: "Сок апельсиновый", price: 180, emoji: "🍊", desc: "Натуральный сок из спелых апельсинов.", comp: "Апельсины." },
       { id: 25, category: 'drinks', name: "Сок яблочный", price: 180, emoji: "🍏", desc: "Осветленный яблочный сок.", comp: "Яблоки." },
-      { id: 26, category: 'drinks', name: "Морс клюквенный", price: 190, emoji: "🍹", desc: "Домашний напиток из спелой клюквы.", comp: "Клюква, вода, сахар." },
+      { id: 26, category: 'drinks', name: "Морс клюквенный", price: 190, emoji: "🍹", desc: "Домашний напиток из клюквы.", comp: "Клюква, вода, сахар." },
       { id: 27, category: 'drinks', name: "Вода с лимоном", price: 120, emoji: "💧", desc: "Освежающая минеральная вода.", comp: "Вода, лимон." },
-      { id: 28, category: 'drinks', name: "Лимонад Тархун", price: 160, emoji: "🍾", desc: "Газированный напиток со вкусом эстрагона.", comp: "Вода, экстракт тархуна, сахар." },
-      { id: 29, category: 'drinks', name: "Молочный коктейль", price: 250, emoji: "🥛", desc: "Нежный ванильный коктейль на основе мороженого.", comp: "Молоко, мороженое, сироп." },
+      { id: 28, category: 'drinks', name: "Лимонад Тархун", price: 160, emoji: "🍾", desc: "Газированный напиток с тархуном.", comp: "Вода, экстракт тархуна, сахар." },
+      { id: 29, category: 'drinks', name: "Молочный коктейль", price: 250, emoji: "🥛", desc: "Нежный ванильный коктейль.", comp: "Молоко, мороженое, сироп." },
       { id: 30, category: 'drinks', name: "Байкал", price: 150, emoji: "🥤", desc: "Легендарный тонизирующий напиток.", comp: "Вода, экстракты трав, сахар." }
     ];
 
@@ -187,7 +192,6 @@
       }
     });
 
-    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (КОРЗИНА, АККАУНТ, АДМИНКА) - ОСТАЛЬНОЙ КОД
     function injectCartModal() {
       if (document.getElementById('cartModal')) return;
       const html = `<div class="modal-overlay" id="cartModal"><div class="modal"><button class="modal-close" onclick="closeCart()">×</button><h3>Корзина</h3><div id="cartItems"></div><div class="cart-total" id="cartTotalRow" style="display:none;"><span>Итого:</span><span class="sum" id="cartTotalSum">0 ₽</span></div><div id="cartAuthNote" style="color:#6B7280;font-size:14px;margin-bottom:14px;display:none;">Для оформления войдите через Google.</div><button class="btn btn-red" id="checkoutBtn" onclick="checkout()">Оформить заказ</button></div></div>`;
@@ -276,10 +280,19 @@
       const btn = document.getElementById('checkoutBtn');
       btn.disabled = true; btn.textContent = 'Отправка...';
       try {
+        // 1. Сохраняем в базу Firebase
         await addDoc(collection(db, 'orders'), {
           user: { uid: currentUser.uid, name: currentUser.displayName || '', email: currentUser.email || '' },
           items: cart, total: cart.reduce((s, i) => s + i.price * i.qty, 0), status: 'Новый', createdAt: serverTimestamp()
         });
+
+        // 2. Отправляем уведомление в Telegram
+        const tgText = `🔥 <b>Новый заказ!</b>%0A%0A👤 <b>Клиент:</b> ${currentUser.displayName || 'Пользователь'}%0A📞 <b>Почта:</b> ${currentUser.email}%0A%0A📦 <b>Состав:</b>%0A${cart.map(i => `- ${i.name} (${i.qty} шт.)`).join('%0A')}%0A%0A💰 <b>Итого:</b> ${cart.reduce((s, i) => s + i.price * i.qty, 0)} ₽`;
+
+        fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${tgText}&parse_mode=HTML`)
+          .catch(err => console.log('Ошибка Telegram:', err));
+
+        // 3. Очищаем корзину и закрываем окно
         cart = []; saveCart(); renderCart(); renderCartCount();
         alert('Заказ оформлен!'); closeCart();
       } catch (e) { alert('Ошибка: ' + e.message); } finally { btn.disabled = false; }
@@ -287,4 +300,5 @@
   </script>
 </body>
 </html>
+
 

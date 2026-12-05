@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ТОКИО — Суши-бар в Барнауле</title>
   <link rel="stylesheet" href="style-v2.css" />
 </head>
@@ -30,11 +30,6 @@
     <h1>Суши-бар <span>ТОКИО</span><br>в Барнауле</h1>
     <p>Свежие роллы, сеты и любимые хиты — готовим с душой и доставляем быстро.</p>
     <a href="menu.html" class="btn btn-red" style="display:inline-block; font-size: 16px; padding: 14px 30px;">Смотреть меню</a>
-  </section>
-
-  <section class="promo-banner">
-    <h2>🎁 Дарим ролл «Калифорния» в подарок!</h2>
-    <p>При заказе от 1500 ₽. Просто добавьте его в корзину, и мы обнулим его стоимость при подтверждении.</p>
   </section>
 
   <section class="features">
@@ -89,7 +84,215 @@
 
   <footer>© ТОКИО Суши-бар · Барнаул</footer>
 
-  <!-- ВОТ ОНА, ЭТА СТРОЧКА. ТЕПЕРЬ ОНА ТУТ ЕСТЬ -->
+  <!-- МОДАЛКА АККАУНТА -->
+  <div class="modal-overlay" id="accountModal">
+    <div class="modal" style="max-width: 500px;">
+      <button class="modal-close" onclick="closeAccount()">×</button>
+
+      <!-- Экран для гостя -->
+      <div id="accountGuest">
+        <h3>Вход в личный кабинет</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Войдите, чтобы видеть историю заказов и избранное.</p>
+        <button class="btn btn-red" onclick="loginWithGoogle()" style="width: 100%;">Войти через Google</button>
+      </div>
+
+      <!-- Экран для авторизованного -->
+      <div id="accountUser" style="display:none;">
+        <div style="margin-bottom: 20px;">
+          <h3 id="accountName" style="margin-bottom: 4px;">Имя</h3>
+          <p id="accountEmail" style="color: var(--muted); font-size: 14px;"></p>
+        </div>
+
+        <div class="account-tabs">
+          <button class="account-tab active" onclick="switchTab('history', event)">Мои заказы</button>
+          <button class="account-tab" onclick="switchTab('favorites', event)">Избранное</button>
+          <button class="account-tab" onclick="switchTab('profile', event)">Профиль</button>
+        </div>
+
+        <div id="tab-history" class="tab-content active">
+          <div id="ordersHistoryList">
+            <p style="text-align:center; color:var(--muted);">Загрузка...</p>
+          </div>
+        </div>
+
+        <div id="tab-favorites" class="tab-content">
+          <div id="favoritesList">
+            <p style="text-align:center; color:var(--muted);">Нет избранных блюд</p>
+          </div>
+        </div>
+
+        <div id="tab-profile" class="tab-content">
+          <p style="margin-bottom: 20px;">Вы вошли как <strong id="profileName"></strong>.</p>
+          <button class="btn btn-outline" onclick="logoutUser()" style="width: 100%;">Выйти из аккаунта</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- СКРИПТ АВТОРИЗАЦИИ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
+      authDomain: "tokyo-sushi-9220e.firebaseapp.com",
+      projectId: "tokyo-sushi-9220e",
+      storageBucket: "tokyo-sushi-9220e.firebasestorage.app",
+      messagingSenderId: "616191395753",
+      appId: "1:616191395753:web:c7fbd35c82ff287ed6e6b8"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let favorites = JSON.parse(localStorage.getItem('tokyo_favs') || '[]');
+
+    const menuData = [
+      { id: 1, name: "Филадельфия классик", price: 690, emoji: "🍣" },
+      { id: 2, name: "Калифорния с крабом", price: 590, emoji: "🍱" },
+      { id: 3, name: "Дракон с угрем", price: 750, emoji: "🐉" },
+      { id: 4, name: "Запеченный Токио", price: 620, emoji: "🌋" },
+      { id: 5, name: "Канада с лососем", price: 640, emoji: "🍁" },
+      { id: 6, name: "Унаги маки", price: 520, emoji: "🍣" },
+      { id: 7, name: "Спайси лосось", price: 550, emoji: "🌶️" },
+      { id: 8, name: "Овощной микс", price: 390, emoji: "🥒" },
+      { id: 9, name: "Цезарь маки", price: 580, emoji: "🥗" },
+      { id: 10, name: "Сет Токио Гранд", price: 1890, emoji: "🍙" },
+      { id: 11, name: "Рамен с говядиной", price: 490, emoji: "🍜" },
+      { id: 12, name: "Мисо-суп", price: 290, emoji: "🍲" },
+      { id: 13, name: "Удон с курицей", price: 420, emoji: "🍜" },
+      { id: 14, name: "Удон с креветкой", price: 470, emoji: "🍤" },
+      { id: 15, name: "Рис с терияки", price: 380, emoji: "🍚" },
+      { id: 16, name: "Салат Чука", price: 320, emoji: "🥗" },
+      { id: 17, name: "Том Ям с креветками", price: 590, emoji: "🍲" },
+      { id: 18, name: "Курица Терияки", price: 450, emoji: "🍗" },
+      { id: 19, name: "Картофель фри", price: 180, emoji: "🍟" },
+      { id: 20, name: "Креветки темпура", price: 520, emoji: "🍤" },
+      { id: 21, name: "Зелёный чай", price: 150, emoji: "🍵" },
+      { id: 22, name: "Кола", price: 150, emoji: "🥤" },
+      { id: 23, name: "Спрайт", price: 150, emoji: "🥤" },
+      { id: 24, name: "Сок апельсиновый", price: 180, emoji: "🍊" },
+      { id: 25, name: "Сок яблочный", price: 180, emoji: "🍏" },
+      { id: 26, name: "Морс клюквенный", price: 190, emoji: "🍹" },
+      { id: 27, name: "Вода с лимоном", price: 120, emoji: "💧" },
+      { id: 28, name: "Лимонад Тархун", price: 160, emoji: "🍾" },
+      { id: 29, name: "Молочный коктейль", price: 250, emoji: "🥛" },
+      { id: 30, name: "Байкал", price: 150, emoji: "🥤" }
+    ];
+
+    const accountBtn = document.getElementById('accountBtn');
+    if (accountBtn) {
+      accountBtn.addEventListener('click', () => {
+        if (currentUser) openAccount();
+        else loginWithGoogle();
+      });
+    }
+
+    window.openAccount = () => {
+      document.getElementById('accountModal').classList.add('open');
+      if (currentUser) {
+        switchTab('history', { target: document.querySelector('.account-tab') });
+        loadOrderHistory();
+      }
+    };
+    window.closeAccount = () => document.getElementById('accountModal').classList.remove('open');
+
+    window.switchTab = function(tabName, evt) {
+      document.querySelectorAll('.account-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      if (evt && evt.target) evt.target.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+      if (tabName === 'favorites') renderFavorites();
+    };
+
+    window.loginWithGoogle = async () => {
+      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+      catch (e) { alert('Ошибка входа: ' + e.message); }
+    };
+    window.logoutUser = async () => {
+      try { await signOut(auth); closeAccount(); }
+      catch (e) { alert(e.message); }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const guest = document.getElementById('accountGuest');
+      const userBox = document.getElementById('accountUser');
+
+      if (user) {
+        if (guest) guest.style.display = 'none';
+        if (userBox) userBox.style.display = 'block';
+        document.getElementById('accountName').textContent = user.displayName || 'Пользователь';
+        document.getElementById('accountEmail').textContent = user.email || '';
+        document.getElementById('profileName').textContent = user.displayName || 'Пользователь';
+        if (accountBtn) accountBtn.textContent = 'Аккаунт';
+        if (document.getElementById('accountModal').classList.contains('open')) loadOrderHistory();
+      } else {
+        if (guest) guest.style.display = 'block';
+        if (userBox) userBox.style.display = 'none';
+        if (accountBtn) accountBtn.textContent = 'Вход';
+      }
+    });
+
+    async function loadOrderHistory() {
+      const list = document.getElementById('ordersHistoryList');
+      if (!currentUser || !list) return;
+      list.innerHTML = '<p style="text-align:center; color:var(--muted);">Загрузка заказов...</p>';
+      try {
+        const q = query(collection(db, "orders"), where("user.email", "==", currentUser.email));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          list.innerHTML = '<p style="text-align:center; color:var(--muted);">У вас пока нет заказов.</p>';
+          return;
+        }
+        const orders = [];
+        snap.forEach(doc => orders.push(doc.data()));
+        orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
+
+        list.innerHTML = orders.map(order => {
+          let stClass = 'status-new', stText = 'Новый';
+          if (order.status === 'В работе') { stClass = 'status-process'; stText = 'Готовится'; }
+          if (order.status === 'Готов') { stClass = 'status-ready'; stText = 'Готов'; }
+          if (order.status === 'Отменен') { stClass = 'status-cancel'; stText = 'Отменен'; }
+          return `
+            <div class="history-card">
+              <h4>Заказ на ${order.total} ₽</h4>
+              <div class="history-status ${stClass}">${stText}</div>
+              <p style="font-size: 13px; color: var(--muted);">${order.items.map(i => i.name).join(', ')}</p>
+            </div>`;
+        }).join('');
+      } catch (e) {
+        list.innerHTML = `<p style="color:red; text-align:center;">Ошибка: ${e.message}</p>`;
+      }
+    }
+
+    function renderFavorites() {
+      const list = document.getElementById('favoritesList');
+      if (!list) return;
+      if (favorites.length === 0) {
+        list.innerHTML = '<p style="text-align:center; color:var(--muted);">Вы еще не добавили блюда в избранное.</p>';
+        return;
+      }
+      list.innerHTML = favorites.map(id => {
+        const dish = menuData.find(d => d.id === id);
+        if (!dish) return '';
+        return `
+          <div class="fav-item">
+            <div>
+              <span style="font-size: 20px; margin-right: 10px;">${dish.emoji}</span>
+              <strong>${dish.name}</strong>
+              <div style="font-size: 13px; color: var(--muted);">${dish.price} ₽</div>
+            </div>
+            <a href="menu.html" class="btn btn-red" style="padding: 5px 10px; font-size: 12px;">В меню</a>
+          </div>`;
+      }).join('');
+    }
+  </script>
+
+  <!-- ТВОЙ РАБОЧИЙ СКРИПТ КОРЗИНЫ (не трогаем) -->
   <script type="module" src="cart-v2.js"></script>
 </body>
 </html>

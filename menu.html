@@ -720,8 +720,42 @@
           createdAt: serverTimestamp()
         });
 
-        const tgText = `🔥 <b>Новый заказ!</b>%0A%0A👤 <b>Клиент:</b> ${currentUser.displayName || 'Гость'}%0A📞 <b>Телефон:</b> ${phone}%0A🚚 <b>Тип:</b> ${isDelivery ? 'Доставка' : 'Самовывоз'}%0A📍 <b>Адрес:</b> ${isDelivery ? address : 'Заберут из бара'}%0A%0A📦 <b>Состав:</b>%0A${cart.map(i => `- ${i.isGift ? '🎁 ' : ''}${i.name} (${i.qty} шт.)${i.isGift ? ' — подарок' : ''}`).join('%0A')}%0A%0A💰 <b>Итого:</b> ${finalTotal} ₽`;
-        fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${tgText}&parse_mode=HTML`).catch(err => console.log(err));
+       // ===== ОТПРАВКА В TELEGRAM (POST, надёжный вариант) =====
+const tgText = `🔥 <b>Новый заказ!</b>
+
+👤 <b>Клиент:</b> ${currentUser.displayName || 'Гость'}
+📞 <b>Телефон:</b> ${phone}
+🚚 <b>Тип:</b> ${isDelivery ? 'Доставка' : 'Самовывоз'}
+📍 <b>Адрес:</b> ${isDelivery ? address : 'Заберут из бара'}
+
+📦 <b>Состав:</b>
+${cart.map(i => `- ${i.isGift ? '🎁 ' : ''}${i.name} (${i.qty} шт.)${i.isGift ? ' — подарок' : ''}`).join('\n')}
+
+💰 <b>Итого:</b> ${finalTotal} ₽`;
+
+fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    chat_id: TELEGRAM_CHAT_ID,
+    text: tgText,
+    parse_mode: 'HTML'
+  })
+})
+.then(res => res.json())
+.then(data => {
+  if (!data.ok) {
+    console.error('❌ Telegram error:', data);
+    alert('Ошибка Telegram: ' + data.description);
+  } else {
+    console.log('✅ Telegram: сообщение отправлено');
+  }
+})
+.catch(err => {
+  console.error('❌ Fetch error:', err);
+  alert('Ошибка сети при отправке в Telegram: ' + err.message);
+});
+// ===== КОНЕЦ ОТПРАВКИ =====
 
         document.getElementById('successTitle').textContent = 'Заказ принят!';
         if (isDelivery) {

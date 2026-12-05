@@ -6,51 +6,272 @@
   <title>Админ-панель — ТОКИО</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .status-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 15px; }
+    :root {
+      --admin-bg: #F2F6F4;
+      --admin-card: #ffffff;
+      --admin-border: #E5E7EB;
+      --admin-accent: #0F766E;
+      --admin-accent-light: #D1FAE5;
+      --admin-text: #1F2937;
+      --admin-muted: #6B7280;
+      --admin-shadow: 0 4px 20px rgba(15,118,110,0.08);
+      --admin-danger: #EF4444;
+      --admin-warn: #F59E0B;
+      --admin-ok: #10B981;
+      --admin-info: #3B82F6;
+    }
+    body.dark {
+      --admin-bg: #0F172A;
+      --admin-card: #1E293B;
+      --admin-border: #334155;
+      --admin-text: #F1F5F9;
+      --admin-muted: #94A3B8;
+      --admin-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--admin-bg); color: var(--admin-text); transition: background 0.3s, color 0.3s; margin: 0; font-family: 'Segoe UI', Inter, sans-serif; }
+
+    /* ===== ЛОГИН ===== */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0F766E 0%, #0D9488 50%, #14B8A6 100%);
+      padding: 20px;
+    }
+    .login-box {
+      background: var(--admin-card); border-radius: 24px; padding: 48px 40px;
+      max-width: 420px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+    .login-box .logo-big { font-size: 42px; font-weight: 800; color: var(--admin-accent); margin-bottom: 8px; letter-spacing: 2px; }
+    .login-box .logo-big span { color: #14B8A6; }
+    .login-box h2 { font-size: 20px; color: var(--admin-text); margin-bottom: 6px; font-weight: 600; }
+    .login-box p { font-size: 14px; color: var(--admin-muted); margin-bottom: 28px; }
+    .login-input {
+      width: 100%; padding: 14px 16px; border: 2px solid var(--admin-border);
+      border-radius: 12px; font-size: 16px; margin-bottom: 14px; font-family: inherit;
+      background: var(--admin-bg); color: var(--admin-text); transition: border 0.2s;
+    }
+    .login-input:focus { outline: none; border-color: var(--admin-accent); }
+    .login-btn {
+      width: 100%; padding: 14px; background: linear-gradient(135deg, #0F766E, #0D9488);
+      color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(15,118,110,0.3);
+    }
+    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(15,118,110,0.4); }
+    .login-error { color: var(--admin-danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    /* ===== ШАПКА АДМИНКИ ===== */
+    .admin-header {
+      background: var(--admin-card); border-bottom: 1px solid var(--admin-border);
+      padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; box-shadow: var(--admin-shadow);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .admin-header .logo { font-size: 22px; font-weight: 800; color: var(--admin-accent); text-decoration: none; }
+    .admin-header .logo span { color: #14B8A6; }
+    .admin-header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .icon-btn {
+      background: var(--admin-bg); border: 1px solid var(--admin-border); color: var(--admin-text);
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 18px;
+      display: flex; align-items: center; justify-content: center; transition: 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--admin-accent); color: var(--admin-accent); }
+
+    /* ===== СТАТИСТИКА ===== */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px; padding: 24px 24px 0; max-width: 1400px; margin: 0 auto;
+    }
+    .stat-card {
+      background: var(--admin-card); border: 1px solid var(--admin-border);
+      border-radius: 16px; padding: 20px; box-shadow: var(--admin-shadow);
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-card .stat-label { font-size: 13px; color: var(--admin-muted); margin-bottom: 8px; }
+    .stat-card .stat-value { font-size: 26px; font-weight: 800; color: var(--admin-accent); }
+    .stat-card .stat-icon { font-size: 28px; margin-bottom: 8px; }
+
+    /* ===== ПАНЕЛЬ ФИЛЬТРОВ ===== */
+    .filters-bar {
+      max-width: 1400px; margin: 24px auto 0; padding: 0 24px;
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 12px 16px; border: 1px solid var(--admin-border);
+      border-radius: 12px; font-size: 15px; background: var(--admin-card); color: var(--admin-text);
+      font-family: inherit;
+    }
+    .search-input:focus { outline: none; border-color: var(--admin-accent); }
+    .filter-select {
+      padding: 12px 16px; border: 1px solid var(--admin-border); border-radius: 12px;
+      font-size: 15px; background: var(--admin-card); color: var(--admin-text);
+      font-family: inherit; cursor: pointer;
+    }
+    .filter-btn {
+      padding: 10px 18px; border: 1px solid var(--admin-border); border-radius: 20px;
+      background: var(--admin-card); color: var(--admin-text); cursor: pointer;
+      font-size: 14px; font-weight: 600; transition: 0.2s;
+    }
+    .filter-btn.active { background: var(--admin-accent); color: #fff; border-color: var(--admin-accent); }
+    .filter-btn:hover { border-color: var(--admin-accent); }
+
+    /* ===== СПИСОК ЗАКАЗОВ ===== */
+    .orders-wrap { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .order-card {
+      background: var(--admin-card); border: 1px solid var(--admin-border);
+      border-radius: 18px; padding: 24px; margin-bottom: 18px;
+      box-shadow: var(--admin-shadow); transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .order-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(15,118,110,0.12); }
+    .order-card.has-gift { border-left: 4px solid var(--admin-warn); }
+    .order-card.has-gift::after {
+      content: "🎁"; position: absolute; top: 16px; right: 20px; font-size: 28px; opacity: 0.6;
+    }
+    .order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .order-num { font-size: 18px; font-weight: 800; color: var(--admin-accent); }
+    .order-time { font-size: 13px; color: var(--admin-muted); }
+    .status-badge { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
     .status-new { background: #FEF08A; color: #854D0E; }
     .status-process { background: #BFDBFE; color: #1E3A8A; }
     .status-ready { background: #BBF7D0; color: #166534; }
     .status-cancel { background: #FECACA; color: #991B1B; }
-    
-    .order-card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: var(--shadow); text-align: left; }
-    .order-card h4 { color: var(--accent); margin-bottom: 10px; font-size: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 10px; }
-    .order-card p { font-size: 15px; margin-bottom: 8px; color: var(--text); }
-    .order-card ul { margin-left: 20px; font-size: 15px; color: var(--muted); margin-bottom: 15px; }
-    .order-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
-    
-    .btn-sm { padding: 8px 15px; font-size: 13px; border-radius: 8px; cursor: pointer; border: none; font-weight: 600; color: #fff; }
-    .btn-process { background: #3B82F6; }
-    .btn-ready { background: #10B981; }
-    .btn-cancel { background: #EF4444; }
+
+    .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .order-grid { grid-template-columns: 1fr; } }
+    .order-info p { font-size: 14px; margin-bottom: 6px; color: var(--admin-text); }
+    .order-info p strong { color: var(--admin-muted); font-weight: 600; }
+    .order-items-list { margin: 10px 0 0; padding-left: 20px; font-size: 14px; color: var(--admin-text); }
+    .order-items-list li { margin-bottom: 4px; }
+    .gift-tag { background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+
+    .order-total { font-size: 20px; font-weight: 800; color: var(--admin-accent); margin: 12px 0; }
+    .order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--admin-border); }
+    .btn-sm {
+      padding: 9px 16px; font-size: 13px; border-radius: 10px; cursor: pointer;
+      border: none; font-weight: 700; color: #fff; transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-sm:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-process { background: var(--admin-info); }
+    .btn-ready { background: var(--admin-ok); }
+    .btn-cancel { background: var(--admin-danger); }
+    .btn-print { background: var(--admin-muted); }
+    .btn-delete { background: #6B7280; }
+    .btn-sm:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--admin-muted); }
+    .empty-state .empty-emoji { font-size: 64px; margin-bottom: 16px; }
+    .empty-state h3 { font-size: 20px; margin-bottom: 8px; color: var(--admin-text); }
+
+    /* ===== УВЕДОМЛЕНИЯ ===== */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--admin-accent); color: #fff;
+      padding: 14px 22px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 9999;
+      transform: translateY(100px); opacity: 0; transition: 0.3s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.error { background: var(--admin-danger); }
+
+    /* ===== ПЕЧАТЬ ===== */
+    @media print {
+      body { background: #fff; }
+      .admin-header, .filters-bar, .stats-grid, .order-actions, .toast { display: none !important; }
+      .order-card { box-shadow: none; border: 1px solid #000; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo">ТОКИ<span>О</span> Админ</a>
-      <nav><a href="index.html">На сайт</a></nav>
-    </div>
-  </header>
 
-  <div class="admin-container">
-    <!-- Экран входа -->
-    <div class="admin-login" id="loginScreen">
-      <h2 style="margin-bottom: 20px;">Вход в панель</h2>
-      <input type="password" id="adminPass" class="admin-input" placeholder="Введите код (admin123)" />
-      <button class="btn btn-red" onclick="checkAdminPass()" style="width: 100%;">Войти</button>
-    </div>
-
-    <!-- Экран с заказами -->
-    <div id="ordersScreen" style="display: none;">
-      <h2 class="section-title" style="margin-top: 30px;">Управление заказами</h2>
-      <div id="ordersList"></div>
-      <button class="btn btn-outline" onclick="location.reload()" style="margin: 20px auto; display: block;">Выйти</button>
+  <!-- ===== ЭКРАН ВХОДА ===== -->
+  <div class="login-wrap" id="loginScreen">
+    <div class="login-box">
+      <div class="logo-big">ТОКИ<span>О</span></div>
+      <h2>Админ-панель</h2>
+      <p>Введите код доступа для входа</p>
+      <input type="password" id="adminPass" class="login-input" placeholder="Код доступа" autocomplete="off" />
+      <button class="login-btn" onclick="checkAdminPass()">Войти</button>
+      <div class="login-error" id="loginError"></div>
     </div>
   </div>
 
+  <!-- ===== АДМИН-ПАНЕЛЬ ===== -->
+  <div id="adminScreen" style="display:none;">
+    <header class="admin-header">
+      <a href="index.html" class="logo">ТОКИ<span>О</span> Админ</a>
+      <div class="admin-header-actions">
+        <button class="icon-btn" id="themeToggle" title="Тёмная тема">🌙</button>
+        <button class="icon-btn" id="refreshBtn" title="Обновить">🔄</button>
+        <button class="icon-btn" id="exportBtn" title="Экспорт CSV">📤</button>
+        <button class="icon-btn" id="logoutBtn" title="Выйти">🚪</button>
+      </div>
+    </header>
+
+    <!-- Статистика -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-label">Заказов сегодня</div>
+        <div class="stat-value" id="statToday">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-label">Выручка сегодня</div>
+        <div class="stat-value" id="statRevenue">0 ₽</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-label">Средний чек</div>
+        <div class="stat-value" id="statAvg">0 ₽</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-label">В работе</div>
+        <div class="stat-value" id="statProcess">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎁</div>
+        <div class="stat-label">С подарком</div>
+        <div class="stat-value" id="statGifts">0</div>
+      </div>
+    </div>
+
+    <!-- Фильтры -->
+    <div class="filters-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по телефону, имени, составу..." />
+      <select class="filter-select" id="statusFilter">
+        <option value="all">Все статусы</option>
+        <option value="Новый">Новые</option>
+        <option value="В работе">В работе</option>
+        <option value="Готов">Готовые</option>
+        <option value="Отменен">Отменённые</option>
+      </select>
+      <select class="filter-select" id="dateFilter">
+        <option value="all">Все время</option>
+        <option value="today">Сегодня</option>
+        <option value="week">За неделю</option>
+        <option value="month">За месяц</option>
+      </select>
+      <select class="filter-select" id="sortFilter">
+        <option value="new">Сначала новые</option>
+        <option value="old">Сначала старые</option>
+        <option value="price-desc">По сумме ↓</option>
+        <option value="price-asc">По сумме ↑</option>
+      </select>
+    </div>
+
+    <!-- Список заказов -->
+    <div class="orders-wrap" id="ordersList"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDtvlIH7Fo6-ZZI6xaaDiu7UexqnH6cDfE",
@@ -63,87 +284,272 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    window.checkAdminPass = async function() {
-      const pass = document.getElementById('adminPass').value;
+    let allOrders = [];
+    let autoRefreshTimer = null;
+
+    // ===== ВХОД =====
+    window.checkAdminPass = function() {
+      const pass = document.getElementById('adminPass').value.trim();
       if (pass === 'admin123') {
         document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('ordersScreen').style.display = 'block';
-        loadOrders();
+        document.getElementById('adminScreen').style.display = 'block';
+        initAdmin();
       } else {
-        alert('Неверный код!');
+        document.getElementById('loginError').textContent = 'Неверный код доступа';
+        document.getElementById('adminPass').value = '';
       }
     };
 
+    document.getElementById('adminPass').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') checkAdminPass();
+    });
+
+    // ===== ИНИЦИАЛИЗАЦИЯ =====
+    function initAdmin() {
+      loadOrders();
+      bindControls();
+      autoRefreshTimer = setInterval(loadOrders, 30000);
+    }
+
+    function bindControls() {
+      document.getElementById('refreshBtn').addEventListener('click', () => {
+        loadOrders();
+        showToast('Обновлено');
+      });
+      document.getElementById('exportBtn').addEventListener('click', exportCSV);
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        clearInterval(autoRefreshTimer);
+        location.reload();
+      });
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        document.getElementById('themeToggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+      });
+      document.getElementById('searchInput').addEventListener('input', renderOrders);
+      document.getElementById('statusFilter').addEventListener('change', renderOrders);
+      document.getElementById('dateFilter').addEventListener('change', renderOrders);
+      document.getElementById('sortFilter').addEventListener('change', renderOrders);
+    }
+
+    // ===== ЗАГРУЗКА =====
     async function loadOrders() {
-      const list = document.getElementById('ordersList');
-      list.innerHTML = '<p style="text-align:center;">Загрузка заказов...</p>';
-
       try {
-        const querySnapshot = await getDocs(collection(db, 'orders'));
-        list.innerHTML = '';
-        
-        if (querySnapshot.empty) {
-          list.innerHTML = '<p style="text-align:center;">Заказов пока нет.</p>';
-          return;
-        }
-
-        const orders = [];
-        querySnapshot.forEach((doc) => { orders.push({ id: doc.id, ...doc.data() }); });
-        // Сортируем: новые сверху
-        orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
-
-        orders.forEach((order, index) => {
-          const date = new Date(order.createdAt.toMillis()).toLocaleString('ru-RU');
-          const itemsHtml = order.items.map(i => `<li>${i.name} — ${i.qty} шт.</li>`).join('');
-          
-          // Определяем статус и класс
-          let statusClass = 'status-new';
-          let statusText = 'Новый';
-          if (order.status === 'В работе') { statusClass = 'status-process'; statusText = 'В работе'; }
-          if (order.status === 'Готов') { statusClass = 'status-ready'; statusText = 'Готов'; }
-          if (order.status === 'Отменен') { statusClass = 'status-cancel'; statusText = 'Отменен'; }
-
-          // Информация о доставке
-          const deliveryInfo = order.deliveryType === 'Доставка' 
-            ? `🚚 <b>Доставка:</b> ${order.address} (+${order.deliveryFee} ₽)` 
-            : `🏃 <b>Самовывоз:</b> ул. Примерная, 1`;
-
-          list.innerHTML += `
-            <div class="order-card">
-              <div class="status-badge ${statusClass}">${statusText}</div>
-              <h4>Заказ №${orders.length - index} — ${order.total} ₽</h4>
-              <p>👤 <b>Клиент:</b> ${order.user.name || 'Гость'}</p>
-              <p>📞 <b>Телефон:</b> ${order.user.phone || 'Не указан'}</p>
-              <p>📧 <b>Email:</b> ${order.user.email || 'Не указан'}</p>
-              <p>🕒 <b>Время:</b> ${date}</p>
-              <p style="margin-top: 10px;">${deliveryInfo}</p>
-              <p style="margin-top: 10px;"><b>Состав:</b></p>
-              <ul>${itemsHtml}</ul>
-              
-              <div class="order-actions">
-                <button class="btn-sm btn-process" onclick="changeStatus('${order.id}', 'В работе')">В работу</button>
-                <button class="btn-sm btn-ready" onclick="changeStatus('${order.id}', 'Готов')">Готов</button>
-                <button class="btn-sm btn-cancel" onclick="changeStatus('${order.id}', 'Отменен')">Отменить</button>
-              </div>
-            </div>
-          `;
-        });
+        const snap = await getDocs(collection(db, 'orders'));
+        allOrders = [];
+        snap.forEach(d => allOrders.push({ id: d.id, ...d.data() }));
+        allOrders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
+        renderStats();
+        renderOrders();
       } catch (e) {
-        list.innerHTML = `<p style="color:red; text-align:center;">Ошибка загрузки: ${e.message}</p>`;
+        document.getElementById('ordersList').innerHTML = `<div class="empty-state"><div class="empty-emoji">⚠️</div><h3>Ошибка загрузки</h3><p>${e.message}</p></div>`;
       }
     }
 
+    // ===== СТАТИСТИКА =====
+    function renderStats() {
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const todayOrders = allOrders.filter(o => o.createdAt.toMillis() >= todayStart);
+      const revenue = todayOrders.filter(o => o.status !== 'Отменен').reduce((s, o) => s + (o.total || 0), 0);
+      const avg = todayOrders.length ? Math.round(revenue / todayOrders.length) : 0;
+      const process = allOrders.filter(o => o.status === 'В работе').length;
+      const gifts = allOrders.filter(o => o.items && o.items.some(i => i.isGift)).length;
+
+      document.getElementById('statToday').textContent = todayOrders.length;
+      document.getElementById('statRevenue').textContent = revenue + ' ₽';
+      document.getElementById('statAvg').textContent = avg + ' ₽';
+      document.getElementById('statProcess').textContent = process;
+      document.getElementById('statGifts').textContent = gifts;
+    }
+
+    // ===== ФИЛЬТРАЦИЯ И РЕНДЕР =====
+    function getFilteredOrders() {
+      let list = [...allOrders];
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const dateF = document.getElementById('dateFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+
+      if (search) {
+        list = list.filter(o => {
+          const haystack = [
+            o.user?.name, o.user?.phone, o.user?.email, o.address,
+            ...(o.items || []).map(i => i.name)
+          ].filter(Boolean).join(' ').toLowerCase();
+          return haystack.includes(search);
+        });
+      }
+      if (status !== 'all') list = list.filter(o => o.status === status);
+      if (dateF !== 'all') {
+        const now = new Date();
+        let start;
+        if (dateF === 'today') start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        if (dateF === 'week') start = now.getTime() - 7 * 24 * 60 * 60 * 1000;
+        if (dateF === 'month') start = now.getTime() - 30 * 24 * 60 * 60 * 1000;
+        list = list.filter(o => o.createdAt.toMillis() >= start);
+      }
+      if (sort === 'old') list.sort((a, b) => a.createdAt.toMillis() - b.createdAt.toMillis());
+      if (sort === 'price-desc') list.sort((a, b) => (b.total || 0) - (a.total || 0));
+      if (sort === 'price-asc') list.sort((a, b) => (a.total || 0) - (b.total || 0));
+
+      return list;
+    }
+
+    function renderOrders() {
+      const list = getFilteredOrders();
+      const box = document.getElementById('ordersList');
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="empty-state"><div class="empty-emoji">🍣</div><h3>Заказов не найдено</h3><p>Попробуйте изменить фильтры или поиск</p></div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(order => {
+        const date = new Date(order.createdAt.toMillis()).toLocaleString('ru-RU', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        const hasGift = order.items && order.items.some(i => i.isGift);
+
+        let statusClass = 'status-new', statusText = 'Новый';
+        if (order.status === 'В работе') { statusClass = 'status-process'; statusText = 'В работе'; }
+        if (order.status === 'Готов') { statusClass = 'status-ready'; statusText = 'Готов'; }
+        if (order.status === 'Отменен') { statusClass = 'status-cancel'; statusText = 'Отменен'; }
+
+        const itemsHtml = (order.items || []).map(i =>
+          `<li>${i.isGift ? '🎁 ' : ''}${i.name} — ${i.qty} шт.${i.isGift ? ' <span class="gift-tag">подарок</span>' : ''}</li>`
+        ).join('');
+
+        const deliveryInfo = order.deliveryType === 'Доставка'
+          ? `🚚 <strong>Доставка:</strong> ${order.address || '—'}${order.deliveryFee ? ` (+${order.deliveryFee} ₽)` : ''}`
+          : `🏃 <strong>Самовывоз:</strong> ул. Примерная, 1`;
+
+        const orderNum = allOrders.length - allOrders.indexOf(order);
+
+        return `
+          <div class="order-card ${hasGift ? 'has-gift' : ''}">
+            <div class="order-top">
+              <div>
+                <div class="order-num">Заказ №${orderNum} — ${order.total || 0} ₽</div>
+                <div class="order-time">🕒 ${date}</div>
+              </div>
+              <div class="status-badge ${statusClass}">${statusText}</div>
+            </div>
+            <div class="order-grid">
+              <div class="order-info">
+                <p><strong>👤 Клиент:</strong> ${order.user?.name || 'Гость'}</p>
+                <p><strong>📞 Телефон:</strong> ${order.user?.phone || 'Не указан'}</p>
+                <p><strong>📧 Email:</strong> ${order.user?.email || 'Не указан'}</p>
+                <p>${deliveryInfo}</p>
+              </div>
+              <div class="order-info">
+                <p><strong>📦 Состав:</strong></p>
+                <ul class="order-items-list">${itemsHtml}</ul>
+              </div>
+            </div>
+            <div class="order-actions">
+              <button class="btn-sm btn-process" onclick="changeStatus('${order.id}', 'В работе')" ${order.status === 'В работе' ? 'disabled' : ''}>▶ В работу</button>
+              <button class="btn-sm btn-ready" onclick="changeStatus('${order.id}', 'Готов')" ${order.status === 'Готов' ? 'disabled' : ''}>✓ Готов</button>
+              <button class="btn-sm btn-cancel" onclick="changeStatus('${order.id}', 'Отменен')" ${order.status === 'Отменен' ? 'disabled' : ''}>✕ Отменить</button>
+              <button class="btn-sm btn-print" onclick="printOrder('${order.id}')">🖨️ Печать</button>
+              <button class="btn-sm btn-delete" onclick="deleteOrder('${order.id}')">🗑️ Удалить</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ===== СМЕНА СТАТУСА (без внешних уведомлений) =====
     window.changeStatus = async function(orderId, newStatus) {
       try {
-        const orderRef = doc(db, 'orders', orderId);
-        await updateDoc(orderRef, { status: newStatus });
-        // Перезагружаем список, чтобы увидеть изменения
-        loadOrders();
+        await updateDoc(doc(db, 'orders', orderId), { status: newStatus });
+        const order = allOrders.find(o => o.id === orderId);
+        if (order) order.status = newStatus;
+        renderStats();
+        renderOrders();
+        showToast(`Статус изменён: ${newStatus}`);
       } catch (e) {
-        alert('Ошибка обновления: ' + e.message);
+        showToast('Ошибка: ' + e.message, true);
       }
     };
+
+    // ===== УДАЛЕНИЕ =====
+    window.deleteOrder = async function(orderId) {
+      if (!confirm('Удалить заказ безвозвратно?')) return;
+      try {
+        await deleteDoc(doc(db, 'orders', orderId));
+        allOrders = allOrders.filter(o => o.id !== orderId);
+        renderStats();
+        renderOrders();
+        showToast('Заказ удалён');
+      } catch (e) {
+        showToast('Ошибка: ' + e.message, true);
+      }
+    };
+
+    // ===== ПЕЧАТЬ =====
+    window.printOrder = function(orderId) {
+      const order = allOrders.find(o => o.id === orderId);
+      if (!order) return;
+      const win = window.open('', '_blank');
+      const items = (order.items || []).map(i => `<tr><td>${i.isGift ? '🎁 ' : ''}${i.name}</td><td>${i.qty} шт.</td><td>${i.isGift ? '0 ₽' : (i.price * i.qty) + ' ₽'}</td></tr>`).join('');
+      win.document.write(`
+        <html><head><title>Заказ</title><style>
+          body { font-family: Arial, sans-serif; padding: 20px; }
+          h1 { font-size: 20px; } table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+          td, th { border: 1px solid #ddd; padding: 8px; text-align: left; }
+          .total { font-size: 18px; font-weight: bold; }
+        </style></head><body>
+          <h1>ТОКИО — Заказ</h1>
+          <p><b>Клиент:</b> ${order.user?.name || 'Гость'}<br>
+          <b>Телефон:</b> ${order.user?.phone || '—'}<br>
+          <b>Тип:</b> ${order.deliveryType || '—'}<br>
+          <b>Адрес:</b> ${order.address || '—'}</p>
+          <table><tr><th>Блюдо</th><th>Кол-во</th><th>Цена</th></tr>${items}</table>
+          <p class="total">Итого: ${order.total} ₽</p>
+        </body></html>
+      `);
+      win.document.close();
+      win.print();
+    };
+
+    // ===== ЭКСПОРТ CSV =====
+    function exportCSV() {
+      const list = getFilteredOrders();
+      if (list.length === 0) { showToast('Нет заказов для экспорта', true); return; }
+      const rows = [['№', 'Дата', 'Клиент', 'Телефон', 'Email', 'Тип', 'Адрес', 'Состав', 'Сумма', 'Статус']];
+      list.forEach((o, i) => {
+        rows.push([
+          i + 1,
+          new Date(o.createdAt.toMillis()).toLocaleString('ru-RU'),
+          o.user?.name || 'Гость',
+          o.user?.phone || '',
+          o.user?.email || '',
+          o.deliveryType || '',
+          o.address || '',
+          (o.items || []).map(it => `${it.name} x${it.qty}`).join('; '),
+          o.total || 0,
+          o.status || ''
+        ]);
+      });
+      const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tokyo-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV экспортирован');
+    }
+
+    // ===== TOAST =====
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.toggle('error', isError);
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
   </script>
 </body>
 </html>
-

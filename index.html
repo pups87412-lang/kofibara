@@ -5,6 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ТОКИО — Суши-бар в Барнауле</title>
   <link rel="stylesheet" href="style-v2.css" />
+  <style>
+    /* 🎁 Большой баннер «Калифорния в подарок» */
+    .gift-banner-big {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      padding: 32px 36px;
+      background: linear-gradient(135deg, #ffffff 0%, #F2F6F4 100%);
+      border: 2px solid #0F766E;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 28px rgba(15,118,110,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .gift-banner-big::before {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(15,118,110,0.10), transparent 70%);
+      border-radius: 50%;
+    }
+    .gift-banner-big .gb-emoji {
+      font-size: 64px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .gift-banner-big .gb-text { flex: 1; min-width: 240px; position: relative; }
+    .gift-banner-big .gb-text h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: #0F766E;
+      line-height: 1.25;
+    }
+    .gift-banner-big .gb-text p {
+      margin: 0;
+      font-size: 15px;
+      color: #4B5563;
+      line-height: 1.6;
+    }
+    .gift-banner-big .gb-text p strong { color: #0F766E; }
+    .gift-banner-big .gb-btn {
+      background: linear-gradient(135deg, #0F766E, #0D9488);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(15,118,110,0.25);
+      position: relative;
+    }
+    .gift-banner-big .gb-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(15,118,110,0.35);
+    }
+    @media (max-width: 720px) {
+      .gift-banner-big { padding: 24px 20px; gap: 16px; }
+      .gift-banner-big .gb-emoji { font-size: 48px; }
+      .gift-banner-big .gb-text h2 { font-size: 20px; }
+      .gift-banner-big .gb-btn { width: 100%; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
@@ -32,6 +102,16 @@
     <a href="menu.html" class="btn btn-red" style="display:inline-block; font-size: 16px; padding: 14px 30px;">Смотреть меню</a>
   </section>
 
+  <!-- 🎁 БОЛЬШОЙ БАННЕР -->
+  <div class="gift-banner-big">
+    <div class="gb-emoji">🎁</div>
+    <div class="gb-text">
+      <h2>Дарим ролл «Калифорния»!</h2>
+      <p>При заказе от <strong>1500 ₽</strong> — ролл Калифорния с крабом бесплатно. Добавьте его в корзину в меню, и он станет подарком.</p>
+    </div>
+    <a href="menu.html" class="gb-btn">Выбрать роллы →</a>
+  </div>
+
   <section class="features">
     <div class="feature-card">
       <h3>Свежие продукты</h3>
@@ -53,24 +133,24 @@
       <div class="img-placeholder">🍣</div>
       <div class="hit-body">
         <h4>Филадельфия</h4>
-        <div class="price">590 ₽</div>
-        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Филадельфия', 590)">В корзину</button>
+        <div class="price">690 ₽</div>
+        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Филадельфия классик', 690)">В корзину</button>
       </div>
     </div>
     <div class="hit-card" onclick="window.location.href='menu.html'">
       <div class="img-placeholder">🍱</div>
       <div class="hit-body">
         <h4>Калифорния</h4>
-        <div class="price">520 ₽</div>
-        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Калифорния', 520)">В корзину</button>
+        <div class="price">590 ₽</div>
+        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Калифорния с крабом', 590)">В корзину</button>
       </div>
     </div>
     <div class="hit-card" onclick="window.location.href='menu.html'">
       <div class="img-placeholder">🍙</div>
       <div class="hit-body">
-        <h4>Сет Токио</h4>
-        <div class="price">1490 ₽</div>
-        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Сет Токио', 1490)">В корзину</button>
+        <h4>Сет Токио Гранд</h4>
+        <div class="price">1890 ₽</div>
+        <button class="btn btn-red" onclick="event.stopPropagation(); addToCart('Сет Токио Гранд', 1890)">В корзину</button>
       </div>
     </div>
   </section>
@@ -89,14 +169,12 @@
     <div class="modal" style="max-width: 500px;">
       <button class="modal-close" onclick="closeAccount()">×</button>
 
-      <!-- Экран для гостя -->
       <div id="accountGuest">
         <h3>Вход в личный кабинет</h3>
         <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Войдите, чтобы видеть историю заказов и избранное.</p>
         <button class="btn btn-red" onclick="loginWithGoogle()" style="width: 100%;">Войти через Google</button>
       </div>
 
-      <!-- Экран для авторизованного -->
       <div id="accountUser" style="display:none;">
         <div style="margin-bottom: 20px;">
           <h3 id="accountName" style="margin-bottom: 4px;">Имя</h3>
@@ -292,8 +370,6 @@
     }
   </script>
 
-  <!-- ТВОЙ РАБОЧИЙ СКРИПТ КОРЗИНЫ (не трогаем) -->
   <script type="module" src="cart-v2.js"></script>
 </body>
 </html>
-

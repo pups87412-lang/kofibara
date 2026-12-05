@@ -14,7 +14,7 @@
     .dish-long-desc { font-size: 16px; color: var(--text); line-height: 1.7; margin-bottom: 25px; background: var(--bg); padding: 15px; border-radius: 12px; border-left: 4px solid var(--accent); }
     .dish-comp-block { font-size: 15px; margin-bottom: 30px; color: var(--muted); }
     .dish-comp-block strong { color: var(--text); display: block; margin-bottom: 5px; font-size: 16px; }
-    .dish-bottom-bar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 20px; }
+    .dish-bottom-bar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 20px; gap: 12px; flex-wrap: wrap; }
     
     /* Стили для корзины */
     .cart-delivery-block { margin-bottom: 20px; text-align: left; background: var(--bg); padding: 15px; border-radius: 12px; }
@@ -29,6 +29,24 @@
     /* Стили для кнопок + и - */
     .qty-btn { background: var(--card); border: 1px solid var(--border); width: 30px; height: 30px; border-radius: 8px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); font-weight: bold; }
     .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Стили для счётчика в модалке блюда */
+    .dish-qty-block { display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 6px; border-radius: 10px; }
+    .dish-qty-block .qty-btn { width: 36px; height: 36px; font-size: 20px; }
+    .dish-qty-value { font-weight: 800; font-size: 18px; min-width: 30px; text-align: center; color: var(--text); }
+
+    /* Стили для счётчика в карточке меню */
+    .card-qty-block { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .card-qty-block .qty-btn { width: 28px; height: 28px; font-size: 16px; }
+    .card-qty-value { font-weight: 700; font-size: 15px; min-width: 22px; text-align: center; color: var(--text); }
+    .card-qty-total { font-weight: 700; font-size: 15px; color: var(--accent); margin-left: auto; }
+
+    /* Стили для подарка */
+    .gift-badge { display: inline-block; background: #FEF08A; color: #854D0E; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-left: 6px; }
+    .gift-hint { font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center; width: 100%; }
+    .gift-hint strong { color: var(--accent); }
+    .btn-gift { background: linear-gradient(135deg, #F59E0B, #D97706); color: #fff; border: none; }
+    .btn-gift:disabled { opacity: 0.5; cursor: not-allowed; background: #9CA3AF; }
 
     /* Стили для аккаунта (вкладки) */
     .account-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
@@ -54,14 +72,9 @@
     .heart-icon:hover { transform: scale(1.1); }
 
     /* 🔧 ФИКС: предупреждение всегда поверх всех модалок */
-    #warningModal {
-      z-index: 999999 !important;
-    }
-
+    #warningModal { z-index: 999999 !important; }
     /* 🔧 ФИКС: корзина ниже предупреждения */
-    #cartModal {
-      z-index: 9000 !important;
-    }
+    #cartModal { z-index: 9000 !important; }
   </style>
 </head>
 <body>
@@ -115,8 +128,13 @@
           <span id="dishComp"></span>
         </div>
         <div class="dish-bottom-bar">
-          <span class="dish-price" id="dishPrice" style="font-size: 28px; font-weight: 800; color: var(--accent);">0 ₽</span>
-          <button class="btn btn-red" id="dishAddBtn" style="font-size: 16px; padding: 12px 30px;">В корзину</button>
+          <div class="dish-qty-block">
+            <button class="qty-btn" onclick="changeDishQty(-1)">−</button>
+            <span class="dish-qty-value" id="dishQtyValue">1</span>
+            <button class="qty-btn" onclick="changeDishQty(1)">+</button>
+          </div>
+          <button class="btn btn-red" id="dishAddBtn" style="font-size: 16px; padding: 12px 24px;">Добавить · 0 ₽</button>
+          <div class="gift-hint" id="giftHint" style="display:none;"></div>
         </div>
       </div>
     </div>
@@ -127,14 +145,12 @@
     <div class="modal" style="max-width: 500px;">
       <button class="modal-close" onclick="closeAccount()">×</button>
       
-      <!-- Экран для гостя -->
       <div id="accountGuest">
         <h3>Вход в личный кабинет</h3>
         <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Войдите, чтобы видеть историю заказов и избранное.</p>
         <button class="btn btn-red" onclick="loginWithGoogle()" style="width: 100%;">Войти через Google</button>
       </div>
 
-      <!-- Экран для авторизованного -->
       <div id="accountUser" style="display:none;">
         <div style="margin-bottom: 20px;">
           <h3 id="accountName" style="margin-bottom: 4px;">Имя</h3>
@@ -147,21 +163,18 @@
           <button class="account-tab" onclick="switchTab('profile')">Профиль</button>
         </div>
 
-        <!-- Вкладка: История заказов -->
         <div id="tab-history" class="tab-content active">
           <div id="ordersHistoryList">
             <p style="text-align:center; color:var(--muted);">Загрузка...</p>
           </div>
         </div>
 
-        <!-- Вкладка: Избранное -->
         <div id="tab-favorites" class="tab-content">
           <div id="favoritesList">
             <p style="text-align:center; color:var(--muted);">Нет избранных блюд</p>
           </div>
         </div>
 
-        <!-- Вкладка: Профиль -->
         <div id="tab-profile" class="tab-content">
           <p style="margin-bottom: 20px;">Вы вошли как <strong id="profileName"></strong>.</p>
           <button class="btn btn-outline" onclick="logoutUser()" style="width: 100%;">Выйти из аккаунта</button>
@@ -204,8 +217,7 @@
   </div>
 
   <footer>© ТОКИО Суши-бар · Барнаул</footer>
-
-<script type="module">
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -225,13 +237,18 @@
     const TELEGRAM_TOKEN = "9033430404:AAFwmnKacVdlEK6aNaCw_6HynZtWMH5geZY";
     const TELEGRAM_CHAT_ID = "8077487780";
 
+    const GIFT_THRESHOLD = 1500;   // порог для подарка
+    const GIFT_DISH_ID = 2;        // id Калифорнии в menuData
+
     let currentUser = null;
     let cart = JSON.parse(localStorage.getItem('tokyo_cart') || '[]');
     let favorites = JSON.parse(localStorage.getItem('tokyo_favs') || '[]');
+    let dishQty = 1;
+    let currentDish = null;
 
     const menuData = [
       { id: 1, category: 'rolls', name: "Филадельфия классик", price: 690, emoji: "🍣", desc: "Нежнейший лосось и сыр.", longDesc: "Наш абсолютный хит! В этом ролле мы используем только охлажденный лосось высшего сорта, который тает во рту. Нежнейший сливочный сыр «Филадельфия» идеально балансирует вкус рыбы, а свежий хрустящий огурец добавляет приятную свежесть. Рис мы варим по традиционному японскому рецепту с добавлением рисового уксуса. Это идеальный выбор для тех, кто ценит классику и безупречное качество.", comp: "Рис, нори, лосось, сыр Филадельфия, огурец." },
-      { id: 2, category: 'rolls', name: "Калифорния с крабом", price: 590, emoji: "🍱", desc: "Краб и икра тобико.", longDesc: "Ролл, который покорил весь мир. Мы готовим его с сочным мясом краба, спелым авокадо и нежным майонезом. Сверху ролл щедро посыпан хрустящей икрой тобико, которая лопается на зубах, создавая невероятную текстуру. Ролл подается в виде «наизнанку», когда рис находится снаружи. Это сытное и очень вкусное блюдо, которое придется по душе и взрослым, и детям.", comp: "Рис, нори, краб, авокадо, икра тобико, майонез." },
+      { id: 2, category: 'rolls', name: "Калифорния с крабом", price: 590, emoji: "🍱", desc: "Краб и икра тобико.", isGift: true, longDesc: "Ролл, который покорил весь мир. Мы готовим его с сочным мясом краба, спелым авокадо и нежным майонезом. Сверху ролл щедро посыпан хрустящей икрой тобико, которая лопается на зубах, создавая невероятную текстуру. Ролл подается в виде «наизнанку», когда рис находится снаружи. Это сытное и очень вкусное блюдо, которое придется по душе и взрослым, и детям.", comp: "Рис, нори, краб, авокадо, икра тобико, майонез." },
       { id: 3, category: 'rolls', name: "Дракон с угрем", price: 750, emoji: "🐉", desc: "Запеченный угорь.", longDesc: "Запеченный угорь — это деликатес, который нельзя не попробовать. Мы берем нежное филе угря, обжариваем его и поливаем густым, сладковатым соусом унаги. Угорь заворачивается в рис и нори вместе со свежим авокадо. Сверху ролл посыпается кунжутом. Вкус получается насыщенным, слегка копченым и невероятно глубоким. Это выбор настоящих гурманов.", comp: "Рис, нори, угорь, авокадо, соус унаги, кунжут." },
       { id: 4, category: 'rolls', name: "Запеченный Токио", price: 620, emoji: "🌋", desc: "Горячий ролл под сыром.", longDesc: "Для любителей горячих роллов мы создали это чудо. Внутри — сочный лосось, а сверху — шапка из тянущегося сыра и фирменного спайси-соуса. Мы отправляем ролл в печь, чтобы сыр расплавился и покрылся золотистой корочкой. В сочетании с рисом и нори это дает невероятный вкус. Острый, сырный, нежный — он точно согреет вас в холодный вечер.", comp: "Рис, нори, лосось, сыр, спайси-соус, кунжут." },
       { id: 5, category: 'rolls', name: "Канада с лососем", price: 640, emoji: "🍁", desc: "Лосось и угорь вместе.", longDesc: "Изысканное сочетание двух видов рыбы. В этом ролле мы объединили нежный лосось и пикантный угорь. Все это завернуто в рис, а сверху покрыто тонким слоем сыра, который запекается до румяной корочки. Вкус получается многогранным: сначала вы чувствуете сливочность сыра, затем — сладость угря и мягкость лосося. Настоящий праздник вкуса.", comp: "Рис, нори, лосось, угорь, сыр, кунжут." },
@@ -265,12 +282,26 @@
     let currentCategory = 'all';
     let currentSort = 'default';
 
+    // ===== ВСПОМОГАТЕЛЬНЫЕ =====
+    function getCartSubtotal() {
+      return cart.reduce((s, i) => s + (i.isGift ? 0 : i.price) * i.qty, 0);
+    }
+    function getGiftInCart() {
+      return cart.find(i => i.isGift);
+    }
+    function canGetGift() {
+      return getCartSubtotal() >= GIFT_THRESHOLD;
+    }
+
+    // ===== ИНИЦИАЛИЗАЦИЯ =====
     window.addEventListener('load', () => {
       injectCartModal();
       bindHeaderButtons();
       renderCartCount();
       bindBurgerMenu();
       initMenu();
+      // проверка подарка при загрузке
+      validateGiftOnChange();
     });
 
     function initMenu() {
@@ -293,6 +324,7 @@
       }
     }
 
+    // ===== РЕНДЕР МЕНЮ =====
     function renderMenu() {
       const grid = document.getElementById('menuGrid');
       if (!grid) return;
@@ -302,49 +334,192 @@
       
       grid.innerHTML = filtered.map(item => {
         const isFav = favorites.includes(item.id);
+        const inCart = cart.find(i => i.name === item.name);
+        const isGift = !!item.isGift;
+        const giftDisabled = isGift && !canGetGift();
+
+        // Блок внизу карточки
+        let bottomHTML = '';
+        if (isGift) {
+          if (inCart) {
+            bottomHTML = `<div class="card-qty-block">
+              <button class="qty-btn" onclick="event.stopPropagation(); decreaseQty(${cart.indexOf(inCart)})">−</button>
+              <span class="card-qty-value">${inCart.qty}</span>
+              <button class="qty-btn" onclick="event.stopPropagation(); increaseQty(${cart.indexOf(inCart)})">+</button>
+              <span class="card-qty-total">🎁 0 ₽</span>
+            </div>`;
+          } else if (giftDisabled) {
+            const need = GIFT_THRESHOLD - getCartSubtotal();
+            bottomHTML = `<div class="gift-hint">Добавьте ещё на <strong>${need} ₽</strong> — и ролл в подарок</div>`;
+          } else {
+            bottomHTML = `<button class="btn btn-gift" style="width:100%; margin-top:8px;" onclick="event.stopPropagation(); addGiftToCart()">🎁 В подарок</button>`;
+          }
+        } else {
+          if (inCart) {
+            const idx = cart.indexOf(inCart);
+            bottomHTML = `<div class="card-qty-block">
+              <button class="qty-btn" onclick="event.stopPropagation(); decreaseQty(${idx})">−</button>
+              <span class="card-qty-value">${inCart.qty}</span>
+              <button class="qty-btn" onclick="event.stopPropagation(); increaseQty(${idx})">+</button>
+              <span class="card-qty-total">${inCart.qty * inCart.price} ₽</span>
+            </div>`;
+          } else {
+            bottomHTML = `<button class="btn btn-red" style="width:100%; margin-top:8px;" onclick="event.stopPropagation(); openDish(${item.id})">В корзину</button>`;
+          }
+        }
+
         return `
         <div class="menu-card" style="position: relative;" data-id="${item.id}">
           <div class="heart-icon" onclick="event.stopPropagation(); toggleFavorite(${item.id})">${isFav ? '❤️' : '🤍'}</div>
           <div class="img-placeholder">${item.emoji}</div>
           <div class="menu-body">
-            <h4>${item.name}</h4>
+            <h4>${item.name}${isGift ? ' <span class="gift-badge">🎁</span>' : ''}</h4>
             <p class="desc">${item.desc}</p>
             <span class="price">${item.price} ₽</span>
+            ${bottomHTML}
           </div>
         </div>
       `}).join('');
     }
 
-    window.toggleFavorite = function(id) {
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(fId => fId !== id);
-      } else {
-        favorites.push(id);
-      }
-      localStorage.setItem('tokyo_favs', JSON.stringify(favorites));
-      renderMenu(); 
-      if (document.getElementById('accountModal').classList.contains('open') && currentUser) {
-        renderFavorites();
-      }
+    // ===== ОТКРЫТИЕ МОДАЛКИ БЛЮДА =====
+    window.openDish = function(id) {
+      const dish = menuData.find(d => d.id === id);
+      if (!dish) return;
+      currentDish = dish;
+      dishQty = 1;
+      document.getElementById('dishTitle').textContent = dish.name;
+      document.getElementById('dishLongDesc').textContent = dish.longDesc;
+      document.getElementById('dishComp').textContent = dish.comp;
+      document.getElementById('dishEmoji').textContent = dish.emoji;
+      document.getElementById('dishQtyValue').textContent = '1';
+      updateDishModalUI();
+      document.getElementById('dishModal').classList.add('open');
     };
 
-    document.addEventListener('click', (e) => {
-      const card = e.target.closest('.menu-card');
-      if (card && !e.target.closest('.dish-add-btn') && !e.target.closest('.heart-icon')) {
-        const id = parseInt(card.getAttribute('data-id'));
-        const dish = menuData.find(d => d.id === id);
-        if (dish) {
-          document.getElementById('dishTitle').textContent = dish.name;
-          document.getElementById('dishLongDesc').textContent = dish.longDesc;
-          document.getElementById('dishComp').textContent = dish.comp;
-          document.getElementById('dishEmoji').textContent = dish.emoji;
-          document.getElementById('dishPrice').textContent = dish.price + ' ₽';
-          document.getElementById('dishAddBtn').onclick = () => { addToCart(dish.name, dish.price); closeDishModal(); };
-          document.getElementById('dishModal').classList.add('open');
-        }
-      }
-    });
+    window.changeDishQty = function(delta) {
+      if (!currentDish) return;
+      dishQty = Math.max(1, dishQty + delta);
+      document.getElementById('dishQtyValue').textContent = dishQty;
+      updateDishModalUI();
+    };
 
+    function updateDishModalUI() {
+      if (!currentDish) return;
+      const priceEl = document.getElementById('dishPrice');
+      const addBtn = document.getElementById('dishAddBtn');
+      const hintEl = document.getElementById('giftHint');
+      const qtyBlock = document.querySelector('.dish-qty-block');
+
+      // Для подарка
+      if (currentDish.isGift) {
+        qtyBlock.style.display = 'none';
+        priceEl.textContent = '0 ₽';
+        priceEl.style.textDecoration = 'line-through';
+        const priceOld = document.createElement('span');
+        // показываем старую цену зачёркнутой + 0
+        priceEl.innerHTML = `<span style="text-decoration: line-through; color: var(--muted); font-size: 18px; margin-right: 8px;">${currentDish.price} ₽</span>0 ₽`;
+        addBtn.classList.add('btn-gift');
+        addBtn.classList.remove('btn-red');
+        hintEl.style.display = 'block';
+
+        if (canGetGift()) {
+          addBtn.disabled = false;
+          addBtn.textContent = '🎁 Добавить в подарок';
+          hintEl.innerHTML = `Заказ от <strong>${GIFT_THRESHOLD} ₽</strong> — ролл бесплатно. Условие выполнено!`;
+        } else {
+          const need = GIFT_THRESHOLD - getCartSubtotal();
+          addBtn.disabled = true;
+          addBtn.textContent = `Добавьте ещё на ${need} ₽`;
+          hintEl.innerHTML = `Ролл <strong>Калифорния</strong> — в подарок при заказе от <strong>${GIFT_THRESHOLD} ₽</strong>.`;
+        }
+        addBtn.onclick = () => { addGiftToCart(); closeDishModal(); };
+      } else {
+        // Обычное блюдо
+        qtyBlock.style.display = 'flex';
+        priceEl.style.textDecoration = 'none';
+        priceEl.textContent = (currentDish.price * dishQty) + ' ₽';
+        addBtn.disabled = false;
+        addBtn.classList.remove('btn-gift');
+        addBtn.classList.add('btn-red');
+        addBtn.textContent = `Добавить · ${currentDish.price * dishQty} ₽`;
+        hintEl.style.display = 'none';
+        addBtn.onclick = () => {
+          addToCartQty(currentDish.name, currentDish.price, dishQty);
+          closeDishModal();
+        };
+      }
+    }
+
+    // ===== ДОБАВЛЕНИЕ В КОРЗИНУ =====
+    window.addToCartQty = function(name, price, qty) {
+      const existing = cart.find(i => i.name === name && !i.isGift);
+      if (existing) existing.qty += qty;
+      else cart.push({ name, price, qty });
+      saveCart(); renderCartCount(); renderMenu();
+      document.getElementById('addedMessage').textContent = `«${name}» × ${qty} — в корзине.`;
+      document.getElementById('addedModal').classList.add('open');
+      validateGiftOnChange();
+    };
+
+    // Старая функция (для избранного и главной) — добавляет 1 шт.
+    window.addToCart = function(name, price) {
+      addToCartQty(name, price, 1);
+    };
+
+    // Подарок
+    window.addGiftToCart = function() {
+      if (!canGetGift()) return;
+      if (getGiftInCart()) return;
+      const dish = menuData.find(d => d.id === GIFT_DISH_ID);
+      cart.push({ name: dish.name, price: 0, qty: 1, isGift: true });
+      saveCart(); renderCartCount(); renderMenu();
+      document.getElementById('addedMessage').textContent = `🎁 «${dish.name}» — ваш подарок!`;
+      document.getElementById('addedModal').classList.add('open');
+    };
+
+    // Удалить подарок если сумма упала ниже порога
+    function validateGiftOnChange() {
+      const gift = getGiftInCart();
+      if (!gift) return;
+      if (!canGetGift()) {
+        cart = cart.filter(i => !i.isGift);
+        saveCart(); renderCartCount(); renderMenu();
+        // тихо, без модалки — просто уведомление
+        document.getElementById('addedMessage').textContent = `Сумма заказа упала ниже ${GIFT_THRESHOLD} ₽ — подарок убран из корзины.`;
+        document.getElementById('addedModal').classList.add('open');
+      }
+    }
+
+    // ===== ИЗМЕНЕНИЕ КОЛИЧЕСТВА =====
+    window.increaseQty = function(idx) {
+      if (!cart[idx]) return;
+      cart[idx].qty += 1;
+      saveCart(); renderCart(); renderCartCount(); renderMenu();
+      validateGiftOnChange();
+    };
+    window.decreaseQty = function(idx) {
+      if (!cart[idx]) return;
+      if (cart[idx].qty > 1) cart[idx].qty -= 1;
+      else cart.splice(idx, 1);
+      saveCart(); renderCart(); renderCartCount(); renderMenu();
+      validateGiftOnChange();
+    };
+    window.removeFromCart = function(idx) {
+      cart.splice(idx, 1);
+      saveCart(); renderCart(); renderCartCount(); renderMenu();
+      validateGiftOnChange();
+    };
+
+    window.toggleFavorite = function(id) {
+      if (favorites.includes(id)) favorites = favorites.filter(fId => fId !== id);
+      else favorites.push(id);
+      localStorage.setItem('tokyo_favs', JSON.stringify(favorites));
+      renderMenu();
+      if (document.getElementById('accountModal').classList.contains('open') && currentUser) renderFavorites();
+    };
+
+    // ===== КОРЗИНА =====
     function injectCartModal() {
       if (document.getElementById('cartModal')) return;
       const html = `
@@ -382,11 +557,8 @@
       if (cartBtn) cartBtn.addEventListener('click', openCart);
       if (accountBtn) {
         accountBtn.addEventListener('click', () => {
-          if (currentUser) {
-            openAccount();
-          } else {
-            loginWithGoogle();
-          }
+          if (currentUser) openAccount();
+          else loginWithGoogle();
         });
       }
     }
@@ -404,36 +576,16 @@
 
     window.openAccount = () => {
       document.getElementById('accountModal').classList.add('open');
-      if (currentUser) {
-        switchTab('history');
-        loadOrderHistory();
-      }
+      if (currentUser) { switchTab('history'); loadOrderHistory(); }
     };
     window.closeAccount = () => document.getElementById('accountModal').classList.remove('open');
 
     window.switchTab = function(tabName) {
       document.querySelectorAll('.account-tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      
       event.target.classList.add('active');
       document.getElementById('tab-' + tabName).classList.add('active');
-
       if (tabName === 'favorites') renderFavorites();
-    };
-
-    window.addToCart = function (name, price) {
-      const existing = cart.find(i => i.name === name);
-      if (existing) existing.qty += 1; else cart.push({ name, price, qty: 1 });
-      saveCart(); renderCartCount(); 
-      document.getElementById('addedMessage').textContent = `«${name}» теперь в корзине.`;
-      document.getElementById('addedModal').classList.add('open');
-    };
-
-    window.increaseQty = function(idx) { cart[idx].qty += 1; saveCart(); renderCart(); renderCartCount(); };
-    window.decreaseQty = function(idx) {
-      if (cart[idx].qty > 1) cart[idx].qty -= 1;
-      else cart.splice(idx, 1);
-      saveCart(); renderCart(); renderCartCount();
     };
 
     function saveCart() { localStorage.setItem('tokyo_cart', JSON.stringify(cart)); }
@@ -441,7 +593,7 @@
 
     window.updateCartTotals = function() {
       if (!cart.length) return;
-      const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const subTotal = getCartSubtotal();
       const isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
       let deliveryFee = 0;
       if (isDelivery && subTotal < 1000) deliveryFee = 150;
@@ -469,14 +621,14 @@
       box.innerHTML = cart.map((i, idx) => `
         <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border);">
           <div>
-            <div class="name" style="font-weight: 600;">${i.name}</div>
-            <div class="qty" style="color: var(--muted); font-size: 13px;">${i.price} ₽</div>
+            <div class="name" style="font-weight: 600;">${i.isGift ? '🎁 ' : ''}${i.name}${i.isGift ? ' <span class="gift-badge">подарок</span>' : ''}</div>
+            <div class="qty" style="color: var(--muted); font-size: 13px;">${i.isGift ? 'Бесплатно' : i.price + ' ₽'}</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <button class="qty-btn" onclick="decreaseQty(${idx})">−</button>
             <span style="font-weight: 700; width: 20px; text-align: center;">${i.qty}</span>
             <button class="qty-btn" onclick="increaseQty(${idx})">+</button>
-            <span style="font-weight: 700; min-width: 50px; text-align: right; margin-left: 10px;">${i.qty * i.price} ₽</span>
+            <span style="font-weight: 700; min-width: 50px; text-align: right; margin-left: 10px;">${i.isGift ? '0 ₽' : (i.qty * i.price) + ' ₽'}</span>
             <button class="qty-btn" style="color: #E63946; border-color: #E63946; margin-left: 5px;" onclick="removeFromCart(${idx})">×</button>
           </div>
         </div>
@@ -491,7 +643,6 @@
       else { authNote.style.display = 'none'; checkoutBtn.textContent = 'Оформить заказ'; }
     }
 
-    window.removeFromCart = (idx) => { cart.splice(idx, 1); saveCart(); renderCart(); renderCartCount(); };
     window.loginWithGoogle = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { alert('Ошибка входа: ' + e.message); } };
     window.logoutUser = async () => { try { await signOut(auth); closeAccount(); } catch (e) { alert(e.message); } };
 
@@ -507,13 +658,11 @@
         document.getElementById('accountName').textContent = user.displayName || 'Пользователь';
         document.getElementById('accountEmail').textContent = user.email || '';
         document.getElementById('profileName').textContent = user.displayName || 'Пользователь';
-        if(document.getElementById('accountModal').classList.contains('open')) loadOrderHistory();
-        // 🔧 Меняем кнопку на "Аккаунт"
+        if (document.getElementById('accountModal').classList.contains('open')) loadOrderHistory();
         if (accountBtn) accountBtn.textContent = 'Аккаунт';
       } else {
         if (guest) guest.style.display = 'block';
         if (userBox) userBox.style.display = 'none';
-        // 🔧 Меняем кнопку на "Вход"
         if (accountBtn) accountBtn.textContent = 'Вход';
       }
       renderCart();
@@ -523,37 +672,29 @@
       const list = document.getElementById('ordersHistoryList');
       if (!currentUser) return;
       list.innerHTML = '<p style="text-align:center; color:var(--muted);">Загрузка заказов...</p>';
-      
       try {
         const q = query(collection(db, "orders"), where("user.email", "==", currentUser.email));
-        const querySnapshot = await getDocs(q);
-        
-        if (querySnapshot.empty) {
+        const snap = await getDocs(q);
+        if (snap.empty) {
           list.innerHTML = '<p style="text-align:center; color:var(--muted);">У вас пока нет заказов.</p>';
           return;
         }
-
-        let html = '';
         const orders = [];
-        querySnapshot.forEach(doc => orders.push(doc.data()));
+        snap.forEach(doc => orders.push(doc.data()));
         orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
 
-        orders.forEach(order => {
-          let stClass = 'status-new';
-          let stText = 'Новый';
+        list.innerHTML = orders.map(order => {
+          let stClass = 'status-new', stText = 'Новый';
           if (order.status === 'В работе') { stClass = 'status-process'; stText = 'Готовится'; }
           if (order.status === 'Готов') { stClass = 'status-ready'; stText = 'Готов'; }
           if (order.status === 'Отменен') { stClass = 'status-cancel'; stText = 'Отменен'; }
-
-          html += `
+          return `
             <div class="history-card">
               <h4>Заказ на ${order.total} ₽</h4>
               <div class="history-status ${stClass}">${stText}</div>
-              <p style="font-size: 13px; color: var(--muted);">${order.items.map(i => i.name).join(', ')}</p>
-            </div>
-          `;
-        });
-        list.innerHTML = html;
+              <p style="font-size: 13px; color: var(--muted);">${order.items.map(i => (i.isGift ? '🎁 ' : '') + i.name).join(', ')}</p>
+            </div>`;
+        }).join('');
       } catch (e) {
         list.innerHTML = `<p style="color:red; text-align:center;">Ошибка: ${e.message}</p>`;
       }
@@ -565,7 +706,6 @@
         list.innerHTML = '<p style="text-align:center; color:var(--muted);">Вы еще не добавили блюда в избранное.</p>';
         return;
       }
-      
       let html = '';
       favorites.forEach(id => {
         const dish = menuData.find(d => d.id === id);
@@ -593,18 +733,18 @@
       const phone = document.getElementById('phoneInput').value.trim();
       const address = document.getElementById('addressInput').value.trim();
 
-      if (!phone) { 
+      if (!phone) {
         document.getElementById('warningMessage').textContent = 'Пожалуйста, укажите ваш номер телефона. Мы должны знать, куда звонить!';
         document.getElementById('warningModal').classList.add('open');
-        return; 
+        return;
       }
-      if (isDelivery && !address) { 
+      if (isDelivery && !address) {
         document.getElementById('warningMessage').textContent = 'Пожалуйста, укажите адрес доставки, чтобы курьер знал, куда везти заказ.';
         document.getElementById('warningModal').classList.add('open');
-        return; 
+        return;
       }
 
-      const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const subTotal = getCartSubtotal();
       const deliveryFee = (isDelivery && subTotal < 1000) ? 150 : 0;
       const finalTotal = subTotal + deliveryFee;
 
@@ -614,12 +754,12 @@
       try {
         await addDoc(collection(db, 'orders'), {
           user: { uid: currentUser.uid, name: currentUser.displayName || '', email: currentUser.email || '', phone: phone },
-          items: cart, total: finalTotal, deliveryFee: deliveryFee, 
+          items: cart, total: finalTotal, deliveryFee: deliveryFee,
           status: 'Новый', deliveryType: isDelivery ? 'Доставка' : 'Самовывоз', address: isDelivery ? address : 'ул. Примерная, 1',
           createdAt: serverTimestamp()
         });
 
-        const tgText = `🔥 <b>Новый заказ!</b>%0A%0A👤 <b>Клиент:</b> ${currentUser.displayName || 'Гость'}%0A📞 <b>Телефон:</b> ${phone}%0A🚚 <b>Тип:</b> ${isDelivery ? 'Доставка' : 'Самовывоз'}%0A📍 <b>Адрес:</b> ${isDelivery ? address : 'Заберут из бара'}%0A%0A📦 <b>Состав:</b>%0A${cart.map(i => `- ${i.name} (${i.qty} шт.)`).join('%0A')}%0A%0A💰 <b>Итого:</b> ${finalTotal} ₽`;
+        const tgText = `🔥 <b>Новый заказ!</b>%0A%0A👤 <b>Клиент:</b> ${currentUser.displayName || 'Гость'}%0A📞 <b>Телефон:</b> ${phone}%0A🚚 <b>Тип:</b> ${isDelivery ? 'Доставка' : 'Самовывоз'}%0A📍 <b>Адрес:</b> ${isDelivery ? address : 'Заберут из бара'}%0A%0A📦 <b>Состав:</b>%0A${cart.map(i => `- ${i.isGift ? '🎁 ' : ''}${i.name} (${i.qty} шт.)${i.isGift ? ' — подарок' : ''}`).join('%0A')}%0A%0A💰 <b>Итого:</b> ${finalTotal} ₽`;
         fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${tgText}&parse_mode=HTML`).catch(err => console.log(err));
 
         document.getElementById('successTitle').textContent = 'Заказ принят!';
@@ -631,16 +771,10 @@
         
         document.getElementById('successModal').classList.add('open');
         closeCart();
-        cart = []; saveCart(); renderCart(); renderCartCount();
+        cart = []; saveCart(); renderCart(); renderCartCount(); renderMenu();
         loadOrderHistory();
       } catch (e) { alert('Ошибка: ' + e.message); } finally { btn.disabled = false; }
     };
   </script>
 </body>
 </html>
-
-
-
-
-
-

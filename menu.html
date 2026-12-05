@@ -63,23 +63,43 @@
     .heart-icon { cursor: pointer; font-size: 22px; transition: transform 0.2s; position: absolute; top: 15px; right: 15px; z-index: 5; background: rgba(255,255,255,0.7); border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
     .heart-icon:hover { transform: scale(1.1); }
 
-    /* 🎁 Баннер-вывеска */
-    .gift-banner {
-      max-width: 1200px; margin: 24px auto 0; padding: 20px 24px;
-      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
-      border: 2px dashed #F59E0B; border-radius: 16px;
-      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-      box-shadow: 0 4px 14px rgba(245,158,11,0.15);
-    }
-    .gift-banner .gb-emoji { font-size: 40px; line-height: 1; }
-    .gift-banner .gb-text { flex: 1; min-width: 220px; }
-    .gift-banner .gb-text h3 { margin: 0 0 4px; font-size: 20px; color: #92400E; }
-    .gift-banner .gb-text p { margin: 0; font-size: 14px; color: #78350F; }
-    .gift-banner .gb-btn {
-      background: linear-gradient(135deg, #F59E0B, #D97706); color: #fff;
-      border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700;
-      cursor: pointer; font-size: 14px;
-    }
+   /* 🎁 Баннер-вывеска — под новую палитру */
+.gift-banner {
+  max-width: 1200px; margin: 24px auto 0; padding: 24px 28px;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.gift-banner::before {
+  content: "";
+  position: absolute; top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(244,114,182,0.15), transparent 70%);
+  border-radius: 50%;
+}
+.gift-banner .gb-emoji { font-size: 48px; line-height: 1; }
+.gift-banner .gb-text { flex: 1; min-width: 220px; position: relative; }
+.gift-banner .gb-text h3 { margin: 0 0 6px; font-size: 22px; color: var(--accent-dark); }
+.gift-banner .gb-text p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
+.gift-banner .gb-text p strong { color: var(--accent-pink); }
+.gift-banner .gb-btn {
+  background: var(--gradient-main); color: #fff;
+  border: none; padding: 12px 22px; border-radius: 10px; font-weight: 700;
+  cursor: pointer; font-size: 14px;
+  box-shadow: 0 4px 12px rgba(45,212,191,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+.gift-banner .gb-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(45,212,191,0.4); }
+@media (max-width: 720px) {
+  .gift-banner { padding: 18px 16px; gap: 12px; }
+  .gift-banner .gb-emoji { font-size: 36px; }
+  .gift-banner .gb-text h3 { font-size: 18px; }
+  .gift-banner .gb-btn { width: 100%; }
+}
     .gift-banner .gb-btn:hover { filter: brightness(1.05); }
 
     #warningModal { z-index: 999999 !important; }

@@ -374,3 +374,17 @@ nav {
   margin-right: 0 !important;
   flex-shrink: 0 !important;
 }
+/* ===== ЛОГОТИП — ЧУТЬ ПРАВЕЕ ===== */
+@media (min-width: 721px) {
+  .header-inner {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}

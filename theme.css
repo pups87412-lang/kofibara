@@ -1,18 +1,18 @@
 /* ============================================
-   КофиБара — ПРЕМИУМ «Ночной синий»
-   Тёмно-синий • Серебро • Белый
+   КофиБара — ПРЕМИУМ «Нежный кофе»
+   Мягкий шоколад • Латте • Крем • Корица
    ============================================ */
 
 :root {
-  /* Основные — серебро */
-  --accent: #C0C0C0;
-  --accent-dark: #A0A0A0;
-  --accent-light: #E0E0E0;
-  --accent-soft: #1A2A40;
+  /* Основные — нежный кофе */
+  --accent: #C49A6C;           /* латте (кнопки, акценты) */
+  --accent-dark: #A67B5B;      /* тёмный латте (hover) */
+  --accent-light: #E0C4A8;     /* крем-брюле (градиенты) */
+  --accent-soft: #3D2A1E;      /* мягкий шоколад (фоны блоков) */
 
-  /* Вторичные — синий */
-  --accent-blue: #3B82F6;
-  --accent-blue-dark: #1E40AF;
+  /* Вторичные — корица */
+  --accent-blue: #A67B5B;
+  --accent-blue-dark: #8B6547;
 
   /* Акцент — вишня */
   --accent-pink: #8B2626;
@@ -24,24 +24,24 @@
   --accent-yellow-dark: #A67C00;
   --accent-yellow-soft: #2A2418;
 
-  /* Фоны и текст */
-  --bg: #0A1628;
-  --card: #132238;
-  --text: #E8EEF5;
-  --muted: #8A9BB5;
-  --border: #1E3A5F;
-  --soft: #0F1E30;
+  /* Фоны и текст — мягкие кофейные */
+  --bg: #2A1A12;               /* тёплый шоколад (фон) */
+  --card: #3D2A1E;             /* мягкий шоколад (карточки) */
+  --text: #F5E6D3;             /* кремовый (текст) */
+  --muted: #C4A882;            /* латте (вторичный текст) */
+  --border: #4D3828;           /* тёмный шоколад (границы) */
+  --soft: #35241A;             /* мягкий фон */
 
   /* Тени */
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.5);
 
-  /* Градиенты */
-  --gradient-main: linear-gradient(135deg, #E0E0E0 0%, #C0C0C0 50%, #A0A0A0 100%);
+  /* Градиенты — нежные кофейные */
+  --gradient-main: linear-gradient(135deg, #E0C4A8 0%, #C49A6C 50%, #A67B5B 100%);
   --gradient-pink: linear-gradient(135deg, #8B2626 0%, #5C1818 100%);
-  --gradient-soft: linear-gradient(135deg, #132238 0%, #0A1628 100%);
-  --gradient-dark: linear-gradient(135deg, #0A1628 0%, #061020 100%);
-  --gradient-gold: linear-gradient(135deg, #E0E0E0 0%, #C0C0C0 100%);
+  --gradient-soft: linear-gradient(135deg, #3D2A1E 0%, #2A1A12 100%);
+  --gradient-dark: linear-gradient(135deg, #2A1A12 0%, #1A0F0A 100%);
+  --gradient-gold: linear-gradient(135deg, #E0C4A8 0%, #C49A6C 100%);
 
-  --accent-old: #C0C0C0;
+  --accent-old: #C49A6C;
 }

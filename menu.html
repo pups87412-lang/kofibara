@@ -591,6 +591,10 @@
       const burger = document.getElementById('burgerBtn');
       const nav = document.querySelector('nav');
       if (burger && nav) burger.addEventListener('click', () => nav.classList.toggle('open'));
+      if (window.innerWidth <= 720) {
+        if (burger) burger.style.display = 'block';
+        if (nav) nav.classList.remove('open');
+      }
     }
 
     window.closeDishModal = () => document.getElementById('dishModal').classList.remove('open');

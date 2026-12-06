@@ -145,11 +145,17 @@ nav a.active { color: var(--accent-dark); }
 
 /* ===== МОДАЛКИ ===== */
 .modal-overlay, .dish-modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(74,46,26,0.6);
-  backdrop-filter: blur(8px);
-  display: none; align-items: center; justify-content: center;
-  padding: 20px; z-index: 5000;
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 46, 26, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 5000;
+  animation: fadeIn 0.3s ease;
 }
 .modal-overlay.open, .dish-modal-overlay.open { display: flex; }
 

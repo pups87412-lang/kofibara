@@ -41,13 +41,83 @@
     .daily-coffee { max-width: 1200px; margin: 0 auto 80px; padding: 0 40px; }
     .daily-card { background: var(--card); border: 1px solid var(--accent); border-radius: 28px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; box-shadow: var(--shadow-strong); position: relative; overflow: hidden; transition: transform 0.4s ease; }
     .daily-card:hover { transform: translateY(-6px); }
-    @media (max-width: 720px) { .daily-card { grid-template-columns: 1fr; padding: 32px 24px; } }
-    .daily-card::before { content: "★"; position: absolute; top: -20px; right: 20px; font-size: 200px; color: rgba(240,178,122,0.08); line-height: 1; }
-    .daily-label { display: inline-block; padding: 6px 16px; background: var(--accent-soft); color: var(--accent-dark); border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
-    .daily-card h2 { font-size: 36px; margin-bottom: 16px; color: var(--text); font-family: 'Playfair Display', Georgia, serif; }
-    .daily-card p { font-size: 17px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
-    .daily-price { font-size: 42px; font-weight: 800; color: var(--accent-dark); margin-bottom: 24px; font-family: 'Playfair Display', Georgia, serif; }
-    .daily-visual { font-size: 200px; text-align: center; line-height: 1; }
+    /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+    @media (max-width: 720px) {
+      .header-inner { 
+        flex-wrap: nowrap; 
+        padding: 14px 16px; 
+        gap: 12px;
+      }
+      
+      /* Прячем обычную навигацию */
+      nav { 
+        display: none; 
+        position: absolute; 
+        top: 100%; 
+        left: 0; 
+        right: 0; 
+        background: var(--card); 
+        flex-direction: column; 
+        padding: 20px; 
+        border-bottom: 1px solid var(--border); 
+        box-shadow: 0 10px 30px rgba(74,46,26,0.2); 
+        gap: 10px; 
+        z-index: 999; 
+        animation: slideDown 0.35s ease;
+        transform: none;
+      }
+      
+      /* Показываем при клике на бургер */
+      nav.open { 
+        display: flex; 
+      }
+      
+      nav a { 
+        padding: 14px 18px; 
+        border-radius: 12px; 
+        font-size: 16px; 
+        background: var(--bg); 
+        transition: 0.2s;
+        width: 100%;
+        text-align: left;
+      }
+      
+      nav a:hover { 
+        background: var(--accent-soft); 
+        color: var(--accent-dark); 
+      }
+      
+      /* Показываем бургер */
+      .burger-menu { 
+        display: block; 
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 28px;
+        cursor: pointer;
+        padding: 5px;
+        margin-left: auto;
+      }
+      
+      .header-actions { 
+        gap: 8px; 
+        margin-left: 0;
+      }
+      
+      .header-actions .btn { 
+        padding: 8px 14px; 
+        font-size: 13px; 
+      }
+      
+      .logo {
+        font-size: 22px !important;
+      }
+    }
+    
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* ===== СЕКЦИИ ===== */
     .section { max-width: 1200px; margin: 0 auto; padding: 100px 40px; }

@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Админ-панель — ТОКИО</title>
   <link rel="stylesheet" href="theme.css" />
-<link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
   <style>
-  :root {
-  --admin-bg: var(--bg);
-  --admin-card: var(--card);
-  --admin-border: var(--border);
-  --admin-accent: var(--accent-dark);
-  --admin-accent-light: var(--accent-soft);
-  --admin-text: var(--text);
-  --admin-muted: var(--muted);
-  --admin-shadow: var(--shadow);
-  --admin-danger: #EF4444;
-  --admin-warn: var(--accent-yellow);
-  --admin-ok: var(--accent);
-  --admin-info: var(--accent-blue);
-}
+    :root {
+      --admin-bg: var(--bg);
+      --admin-card: var(--card);
+      --admin-border: var(--border);
+      --admin-accent: var(--accent-dark);
+      --admin-accent-light: var(--accent-soft);
+      --admin-text: var(--text);
+      --admin-muted: var(--muted);
+      --admin-shadow: var(--shadow);
+      --admin-danger: #EF4444;
+      --admin-warn: var(--accent-yellow);
+      --admin-ok: var(--accent);
+      --admin-info: var(--accent-blue);
+    }
     body.dark {
       --admin-bg: #0F172A;
       --admin-card: #1E293B;
@@ -35,16 +35,16 @@
     /* ===== ЛОГИН ===== */
     .login-wrap {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #0F766E 0%, #0D9488 50%, #14B8A6 100%);
+      background: var(--gradient-main);
       padding: 20px;
     }
     .login-box {
       background: var(--admin-card); border-radius: 24px; padding: 48px 40px;
-      max-width: 420px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      max-width: 420px; width: 100%; box-shadow: 0 20px 60px rgba(19, 78, 74, 0.25);
       text-align: center;
     }
     .login-box .logo-big { font-size: 42px; font-weight: 800; color: var(--admin-accent); margin-bottom: 8px; letter-spacing: 2px; }
-    .login-box .logo-big span { color: #14B8A6; }
+    .login-box .logo-big span { color: var(--accent-pink); }
     .login-box h2 { font-size: 20px; color: var(--admin-text); margin-bottom: 6px; font-weight: 600; }
     .login-box p { font-size: 14px; color: var(--admin-muted); margin-bottom: 28px; }
     .login-input {
@@ -54,12 +54,12 @@
     }
     .login-input:focus { outline: none; border-color: var(--admin-accent); }
     .login-btn {
-      width: 100%; padding: 14px; background: linear-gradient(135deg, #0F766E, #0D9488);
+      width: 100%; padding: 14px; background: var(--gradient-main);
       color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700;
       cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
-      box-shadow: 0 4px 14px rgba(15,118,110,0.3);
+      box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
     }
-    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(15,118,110,0.4); }
+    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45, 212, 191, 0.4); }
     .login-error { color: var(--admin-danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
 
     /* ===== ШАПКА АДМИНКИ ===== */
@@ -70,7 +70,7 @@
       position: sticky; top: 0; z-index: 100;
     }
     .admin-header .logo { font-size: 22px; font-weight: 800; color: var(--admin-accent); text-decoration: none; }
-    .admin-header .logo span { color: #14B8A6; }
+    .admin-header .logo span { color: var(--accent-pink); }
     .admin-header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .icon-btn {
       background: var(--admin-bg); border: 1px solid var(--admin-border); color: var(--admin-text);
@@ -115,7 +115,7 @@
       background: var(--admin-card); color: var(--admin-text); cursor: pointer;
       font-size: 14px; font-weight: 600; transition: 0.2s;
     }
-    .filter-btn.active { background: var(--admin-accent); color: #fff; border-color: var(--admin-accent); }
+    .filter-btn.active { background: var(--gradient-main); color: #fff; border-color: transparent; }
     .filter-btn:hover { border-color: var(--admin-accent); }
 
     /* ===== СПИСОК ЗАКАЗОВ ===== */
@@ -126,7 +126,7 @@
       box-shadow: var(--admin-shadow); transition: transform 0.2s, box-shadow 0.2s;
       position: relative; overflow: hidden;
     }
-    .order-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(15,118,110,0.12); }
+    .order-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-strong); }
     .order-card.has-gift { border-left: 4px solid var(--admin-warn); }
     .order-card.has-gift::after {
       content: "🎁"; position: absolute; top: 16px; right: 20px; font-size: 28px; opacity: 0.6;
@@ -135,10 +135,10 @@
     .order-num { font-size: 18px; font-weight: 800; color: var(--admin-accent); }
     .order-time { font-size: 13px; color: var(--admin-muted); }
     .status-badge { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
-    .status-new { background: #FEF08A; color: #854D0E; }
-    .status-process { background: #BFDBFE; color: #1E3A8A; }
-    .status-ready { background: #BBF7D0; color: #166534; }
-    .status-cancel { background: #FECACA; color: #991B1B; }
+    .status-new { background: var(--accent-yellow-soft); color: var(--accent-yellow-dark); }
+    .status-process { background: #DBEAFE; color: #1E3A8A; }
+    .status-ready { background: var(--accent-soft); color: var(--accent-dark); }
+    .status-cancel { background: #FEE2E2; color: #991B1B; }
 
     .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
     @media (max-width: 720px) { .order-grid { grid-template-columns: 1fr; } }
@@ -146,7 +146,7 @@
     .order-info p strong { color: var(--admin-muted); font-weight: 600; }
     .order-items-list { margin: 10px 0 0; padding-left: 20px; font-size: 14px; color: var(--admin-text); }
     .order-items-list li { margin-bottom: 4px; }
-    .gift-tag { background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+    .gift-tag { background: var(--accent-yellow-soft); color: var(--accent-yellow-dark); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
 
     .order-total { font-size: 20px; font-weight: 800; color: var(--admin-accent); margin: 12px 0; }
     .order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--admin-border); }
@@ -459,7 +459,7 @@
       }).join('');
     }
 
-    // ===== СМЕНА СТАТУСА (без внешних уведомлений) =====
+    // ===== СМЕНА СТАТУСА =====
     window.changeStatus = async function(orderId, newStatus) {
       try {
         await updateDoc(doc(db, 'orders', orderId), { status: newStatus });

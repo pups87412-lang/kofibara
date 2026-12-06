@@ -1,47 +1,48 @@
 /* ============================================
-   КофиБара — ПРЕМИУМ светлая палитра
-   Изумруд • Золото • Слоновая кость
+   КофиБара — ПРЕМИУМ тёмная палитра
+   Глубокий изумруд • Золото • Слоновая кость
    ============================================ */
 
 :root {
-  /* Основные — изумруд */
-  --accent: #1B4332;           /* глубокий изумруд (кнопки) */
-  --accent-dark: #081C15;      /* тёмный лес (hover) */
-  --accent-light: #52B788;     /* шалфей (градиенты) */
-  --accent-soft: #F1F8F4;      /* мятный крем (фоны блоков) */
+  /* === Основные — золото === */
+  --accent: #D4AF37;           /* золото (кнопки, акценты) */
+  --accent-dark: #B8860B;      /* тёмное золото (hover) */
+  --accent-light: #F0D77B;     /* светлое золото (градиенты) */
+  --accent-soft: #1A3A2E;      /* тёмно-изумрудный (фоны блоков) */
 
-  /* Вторичные — шалфей */
-  --accent-blue: #52B788;
-  --accent-blue-dark: #2D6A4F;
+  /* === Вторичные — изумруд === */
+  --accent-blue: #2D6A4F;      /* изумруд */
+  --accent-blue-dark: #1B4332; /* тёмный изумруд */
 
-  /* Акцент — вишня (десерты) */
+  /* === Акцент — вишня (десерты) === */
   --accent-pink: #8B2626;
   --accent-pink-dark: #5C1818;
-  --accent-pink-soft: #F5E6E6;
+  --accent-pink-soft: #2A1A1A;
 
-  /* Золото */
-  --accent-yellow: #C9A227;
+  /* === Жёлтый — мёд === */
+  --accent-yellow: #D4A017;
   --accent-yellow-dark: #A67C00;
-  --accent-yellow-soft: #FDF8E8;
+  --accent-yellow-soft: #2A2418;
 
-  /* Фоны и текст */
-  --bg: #FAF8F3;               /* слоновая кость */
-  --card: #FFFFFF;             /* карточки */
-  --text: #1B2E26;             /* тёмно-зелёный */
-  --muted: #6B7F75;            /* серо-зелёный */
-  --border: #E8E0D5;           /* бежевая граница */
-  --soft: #F1F8F4;             /* мягкий фон */
+  /* === Фоны и текст === */
+  --bg: #0B1F17;               /* ГЛУБОКИЙ ТЁМНО-ИЗУМРУДНЫЙ (фон страницы) */
+  --card: #132A1F;             /* тёмная карточка (чуть светлее фона) */
+  --text: #F5F0E8;             /* кремовый (текст) */
+  --muted: #A89F91;            /* серо-кремовый (вторичный текст) */
+  --border: #1E3A2E;           /* тёмно-изумрудная граница */
+  --soft: #0F2A1E;             /* мягкий тёмный фон */
 
-  /* Тени */
-  --shadow: 0 4px 20px rgba(27, 67, 50, 0.08);
-  --shadow-strong: 0 8px 30px rgba(27, 67, 50, 0.15);
+  /* === Тени === */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.6);
 
-  /* Градиенты */
-  --gradient-main: linear-gradient(135deg, #52B788 0%, #1B4332 50%, #081C15 100%);
+  /* === Градиенты === */
+  --gradient-main: linear-gradient(135deg, #F0D77B 0%, #D4AF37 50%, #B8860B 100%);
   --gradient-pink: linear-gradient(135deg, #8B2626 0%, #5C1818 100%);
-  --gradient-soft: linear-gradient(135deg, #FAF8F3 0%, #F1F8F4 50%, #E8E0D5 100%);
-  --gradient-dark: linear-gradient(135deg, #1B4332 0%, #081C15 100%);
-  --gradient-gold: linear-gradient(135deg, #E8C547 0%, #C9A227 100%);
+  --gradient-soft: linear-gradient(135deg, #132A1F 0%, #0B1F17 100%);
+  --gradient-dark: linear-gradient(135deg, #0B1F17 0%, #061410 100%);
+  --gradient-gold: linear-gradient(135deg, #F0D77B 0%, #D4AF37 100%);
 
-  --accent-old: #1B4332;
+  /* === Старые имена — для совместимости === */
+  --accent-old: #D4AF37;
 }

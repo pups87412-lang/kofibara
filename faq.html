@@ -39,17 +39,19 @@
   </style>
 </head>
 <body>
-  <header style="background: rgba(10,22,40,0.85); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000;">
-    <div class="header-inner" style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
-      <a href="index.html" class="logo" style="font-size: 24px; font-weight: 800; letter-spacing: 4px; color: var(--text); text-decoration: none;">Кофи<span style="color: var(--accent);">Бара</span></a>
-      <nav style="display: flex; gap: 30px;">
-        <a href="index.html" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Главная</a>
-        <a href="menu.html" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Меню</a>
-        <a href="guide.html" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Гид</a>
-        <a href="faq.html" style="color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 500;">FAQ</a>
-        <a href="index.html#contacts" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Контакты</a>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Кофи<span>Бара</span></a>
+      <nav id="mainNav">
+        <a href="menu.html">Меню</a>
+        <a href="guide.html">Гид</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#contacts">Контакты</a>
       </nav>
-      <button class="burger-menu" id="burgerBtn" style="display: none; background: none; border: none; color: var(--text); font-size: 28px; cursor: pointer;">☰</button>
+      <div class="header-actions">
+        <button class="burger-menu" id="burgerBtn">☰</button>
+      </div>
     </div>
   </header>
 

@@ -260,3 +260,90 @@ footer {
   .modal, .dish-modal { padding: 24px 20px; }
   .contacts { padding: 28px 20px; }
 }
+/* ===== ЖЁСТКИЙ ФИКС ШАПКИ (ПК) ===== */
+.header-inner {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 18px 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  position: relative !important;
+}
+
+.logo {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+  text-decoration: none !important;
+  letter-spacing: 1px !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  flex-shrink: 0 !important;
+}
+
+nav {
+  display: flex !important;
+  gap: 28px !important;
+  position: absolute !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  flex: none !important;
+}
+
+nav a {
+  color: var(--muted) !important;
+  text-decoration: none !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  transition: color 0.2s !important;
+  white-space: nowrap !important;
+}
+
+nav a:hover, nav a.active {
+  color: var(--accent-dark) !important;
+}
+
+.header-actions {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+}
+
+/* ===== МОБИЛЬНЫЙ ФИКС ===== */
+@media (max-width: 720px) {
+  .header-inner {
+    padding: 14px 16px !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+  }
+  nav {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 100% !important;
+    transform: none !important;
+    display: none !important;
+    flex-direction: column !important;
+    background: var(--card) !important;
+    padding: 20px !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: 0 10px 30px rgba(74,46,26,0.2) !important;
+    gap: 10px !important;
+    z-index: 9999 !important;
+  }
+  nav.open { display: flex !important; }
+  nav a {
+    padding: 14px 18px !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+    background: var(--bg) !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+  .burger-menu { display: block !important; }
+  .logo { font-size: 22px !important; }
+  .header-actions { margin-left: 0 !important; }
+}

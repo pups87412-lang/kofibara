@@ -1,47 +1,47 @@
 /* ============================================
-   КофиБара — ПРЕМИУМ палитра
-   Графит • Золото • Крем • Эспрессо
+   КофиБара — ПРЕМИУМ светлая палитра
+   Изумруд • Золото • Слоновая кость
    ============================================ */
 
 :root {
-  /* Основные — графит */
-  --accent: #C9A227;           /* золото (кнопки, акценты) */
-  --accent-dark: #A67C00;      /* тёмное золото (hover) */
-  --accent-light: #E8C547;     /* светлое золото (градиенты) */
-  --accent-soft: #2A2A2A;      /* тёмно-серый (фоны блоков) */
+  /* Основные — изумруд */
+  --accent: #1B4332;           /* глубокий изумруд (кнопки) */
+  --accent-dark: #081C15;      /* тёмный лес (hover) */
+  --accent-light: #52B788;     /* шалфей (градиенты) */
+  --accent-soft: #F1F8F4;      /* мятный крем (фоны блоков) */
 
-  /* Вторичные — графит */
-  --accent-blue: #1F1F1F;      /* графит */
-  --accent-blue-dark: #0F0F0F; /* почти чёрный */
+  /* Вторичные — шалфей */
+  --accent-blue: #52B788;
+  --accent-blue-dark: #2D6A4F;
 
-  /* Акцент — вишня (для десертов) */
+  /* Акцент — вишня (десерты) */
   --accent-pink: #8B2626;
   --accent-pink-dark: #5C1818;
-  --accent-pink-soft: #2A1A1A;
+  --accent-pink-soft: #F5E6E6;
 
-  /* Жёлтый — мёд */
-  --accent-yellow: #D4A017;
+  /* Золото */
+  --accent-yellow: #C9A227;
   --accent-yellow-dark: #A67C00;
-  --accent-yellow-soft: #2A2418;
+  --accent-yellow-soft: #FDF8E8;
 
   /* Фоны и текст */
-  --bg: #0F0F0F;               /* почти чёрный (фон страницы) */
-  --card: #1A1A1A;             /* тёмная карточка */
-  --text: #F5F0E8;             /* кремовый (текст) */
-  --muted: #A89F91;            /* серо-кремовый */
-  --border: #2E2E2E;           /* тёмная граница */
-  --soft: #1F1F1F;             /* мягкий тёмный фон */
+  --bg: #FAF8F3;               /* слоновая кость */
+  --card: #FFFFFF;             /* карточки */
+  --text: #1B2E26;             /* тёмно-зелёный */
+  --muted: #6B7F75;            /* серо-зелёный */
+  --border: #E8E0D5;           /* бежевая граница */
+  --soft: #F1F8F4;             /* мягкий фон */
 
   /* Тени */
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --shadow: 0 4px 20px rgba(27, 67, 50, 0.08);
+  --shadow-strong: 0 8px 30px rgba(27, 67, 50, 0.15);
 
   /* Градиенты */
-  --gradient-main: linear-gradient(135deg, #E8C547 0%, #C9A227 50%, #A67C00 100%);
+  --gradient-main: linear-gradient(135deg, #52B788 0%, #1B4332 50%, #081C15 100%);
   --gradient-pink: linear-gradient(135deg, #8B2626 0%, #5C1818 100%);
-  --gradient-soft: linear-gradient(135deg, #1A1A1A 0%, #0F0F0F 100%);
-  --gradient-dark: linear-gradient(135deg, #0F0F0F 0%, #000000 100%);
+  --gradient-soft: linear-gradient(135deg, #FAF8F3 0%, #F1F8F4 50%, #E8E0D5 100%);
+  --gradient-dark: linear-gradient(135deg, #1B4332 0%, #081C15 100%);
   --gradient-gold: linear-gradient(135deg, #E8C547 0%, #C9A227 100%);
 
-  --accent-old: #C9A227;
+  --accent-old: #1B4332;
 }

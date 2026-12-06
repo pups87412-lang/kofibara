@@ -7,69 +7,119 @@
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="style-v2.css" />
   <style>
+    /* ===== БОЛЬШОЙ БАННЕР ===== */
     .gift-banner-big {
-      max-width: 1200px;
-      margin: 32px auto 0;
-      padding: 32px 36px;
-      background: var(--card);
-      border: 2px solid var(--accent);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-strong);
-      position: relative;
-      overflow: hidden;
+      max-width: 1200px; margin: 32px auto 0; padding: 32px 36px;
+      background: var(--card); border: 2px solid var(--accent);
+      border-radius: 20px; display: flex; align-items: center; gap: 24px;
+      flex-wrap: wrap; box-shadow: var(--shadow-strong);
+      position: relative; overflow: hidden;
     }
     .gift-banner-big::before {
-      content: "";
-      position: absolute;
-      top: -40px; right: -40px;
+      content: ""; position: absolute; top: -40px; right: -40px;
       width: 180px; height: 180px;
-      background: radial-gradient(circle, rgba(244,114,182,0.18), transparent 70%);
+      background: radial-gradient(circle, rgba(124,179,66,0.18), transparent 70%);
       border-radius: 50%;
     }
     .gift-banner-big .gb-emoji { font-size: 64px; line-height: 1; flex-shrink: 0; }
     .gift-banner-big .gb-text { flex: 1; min-width: 240px; position: relative; }
-    .gift-banner-big .gb-text h2 {
-      margin: 0 0 8px;
-      font-size: 26px;
-      color: var(--accent-dark);
-      line-height: 1.25;
-    }
-    .gift-banner-big .gb-text p {
-      margin: 0;
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    .gift-banner-big .gb-text h2 { margin: 0 0 8px; font-size: 26px; color: var(--accent-dark); line-height: 1.25; }
+    .gift-banner-big .gb-text p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
     .gift-banner-big .gb-text p strong { color: var(--accent-pink-dark); }
     .gift-banner-big .gb-btn {
-      background: var(--gradient-main);
-      color: #fff;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 15px;
-      text-decoration: none;
-      display: inline-block;
-      transition: transform 0.15s, box-shadow 0.15s;
-      box-shadow: 0 4px 14px rgba(45,212,191,0.3);
-      position: relative;
+      background: var(--gradient-main); color: #fff; border: none;
+      padding: 14px 28px; border-radius: 12px; font-weight: 700;
+      cursor: pointer; font-size: 15px; text-decoration: none;
+      display: inline-block; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(124,179,66,0.3); position: relative;
     }
-    .gift-banner-big .gb-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(45,212,191,0.45);
-    }
+    .gift-banner-big .gb-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124,179,66,0.45); }
     @media (max-width: 720px) {
       .gift-banner-big { padding: 24px 20px; gap: 16px; }
       .gift-banner-big .gb-emoji { font-size: 48px; }
       .gift-banner-big .gb-text h2 { font-size: 20px; }
       .gift-banner-big .gb-btn { width: 100%; text-align: center; }
     }
+
+    /* ===== ПОЧЕМУ ТОКИО ===== */
+    .why-section { max-width: 1200px; margin: 60px auto 0; padding: 0 20px; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px; margin-top: 24px;
+    }
+    .why-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px 24px; box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-top: 4px solid var(--accent);
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-strong); }
+    .why-card .why-icon { font-size: 40px; margin-bottom: 14px; display: block; }
+    .why-card h3 { font-size: 18px; color: var(--accent-dark); margin-bottom: 10px; }
+    .why-card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 0; }
+
+    /* ===== ОТЗЫВЫ ===== */
+    .reviews-section { max-width: 1200px; margin: 60px auto 0; padding: 0 20px; }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; margin-top: 24px;
+    }
+    .review-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .review-stars { color: var(--accent-yellow); font-size: 18px; margin-bottom: 12px; letter-spacing: 2px; }
+    .review-text { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+    .review-author { font-size: 14px; font-weight: 700; color: var(--accent-dark); }
+
+    /* ===== FAQ КОРОТКИЙ ===== */
+    .faq-section { max-width: 900px; margin: 60px auto 0; padding: 0 20px; }
+    .faq-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 12px; overflow: hidden;
+    }
+    .faq-q {
+      padding: 18px 22px; font-size: 16px; font-weight: 600;
+      color: var(--text); cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center; user-select: none;
+    }
+    .faq-q::after { content: "+"; font-size: 24px; color: var(--accent-dark); transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+      padding: 0 22px; font-size: 15px; color: var(--muted); line-height: 1.7;
+    }
+    .faq-item.open .faq-a { max-height: 400px; padding-bottom: 18px; }
+
+    /* ===== КАК НАС НАЙТИ ===== */
+    .find-section { max-width: 1200px; margin: 60px auto 0; padding: 0 20px; }
+    .find-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;
+    }
+    @media (max-width: 720px) { .find-grid { grid-template-columns: 1fr; } }
+    .find-info {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px; box-shadow: var(--shadow);
+    }
+    .find-info h3 { font-size: 20px; color: var(--accent-dark); margin-bottom: 16px; }
+    .find-info p { font-size: 15px; color: var(--text); margin-bottom: 12px; line-height: 1.7; }
+    .find-info a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+    .find-info a:hover { text-decoration: underline; }
+    .find-map {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+      min-height: 300px;
+    }
+    .find-map iframe { width: 100%; height: 100%; min-height: 300px; border: none; }
+
+    /* ===== CTA ===== */
+    .home-cta {
+      max-width: 1200px; margin: 60px auto; padding: 48px 24px;
+      background: var(--gradient-soft); border-radius: 24px;
+      text-align: center; border: 1px solid var(--border);
+    }
+    .home-cta h2 { font-size: 28px; color: var(--accent-dark); margin-bottom: 12px; }
+    .home-cta p { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
   </style>
 </head>
 <body>
@@ -82,6 +132,8 @@
         <a href="menu.html">Меню</a>
         <a href="delivery.html">Доставка</a>
         <a href="about.html">О нас</a>
+        <a href="guide.html">Гид</a>
+        <a href="faq.html">FAQ</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="header-actions">
@@ -151,11 +203,103 @@
     </div>
   </section>
 
-  <section class="contacts" id="contacts">
-    <h2>Контакты</h2>
-    <p>г. Барнаул, ул. Примерная, 1</p>
-    <p><a href="tel:+79835480494">+7 (983) 548-04-94</a></p>
-    <p><a href="tel:+73852580494">+7 (3852) 58-04-94</a></p>
+  <!-- ПОЧЕМУ ТОКИО -->
+  <section class="why-section">
+    <h2 class="section-title">Почему выбирают ТОКИО</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">🐟</span>
+        <h3>Только свежая рыба</h3>
+        <p>Мы закупаем охлаждённого лосося и угря каждое утро. Никаких заморозок — только свежий продукт, который тает во рту.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">👨‍🍳</span>
+        <h3>Ручная работа</h3>
+        <p>Каждый ролл собирается вручную нашими суши-мастерами. Мы следим за каждым кусочком — от риса до начинки.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">⚡</span>
+        <h3>Быстрая доставка</h3>
+        <p>Доставляем по Барнаулу за 60 минут. Самовывоз — готово за 20–30 минут. Всегда горячее и аккуратно упакованное.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🎁</span>
+        <h3>Подарки</h3>
+        <p>При заказе от 1500 ₽ — ролл «Калифорния» в подарок. Мы любим радовать наших гостей.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="reviews-section">
+    <h2 class="section-title">Отзывы наших гостей</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Лучшая Филадельфия в Барнауле! Рыба всегда свежая, риса не переложено. Заказываем каждую пятницу.»</p>
+        <div class="review-author">— Анна К.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Доставили за 40 минут, всё горячее и аккуратно упаковано. Калифорния — просто огонь!»</p>
+        <div class="review-author">— Сергей М.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">«Берём сеты на семейные праздники. Всегда вкусно, порции большие. Спасибо команде!»</p>
+        <div class="review-author">— Елена В.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ КОРОТКИЙ -->
+  <section class="faq-section">
+    <h2 class="section-title">Частые вопросы</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как быстро вы доставляете?</div>
+      <div class="faq-a">По Барнаулу — в среднем 60 минут. Самовывоз готов через 20–30 минут после оформления заказа.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Сколько стоит доставка?</div>
+      <div class="faq-a">При заказе от 1000 ₽ — бесплатно. Если сумма меньше — 150 ₽ по городу.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как получить ролл в подарок?</div>
+      <div class="faq-a">При заказе от 1500 ₽ ролл «Калифорния» становится бесплатным. Просто добавьте его в корзину — цена обнулится автоматически.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли оплатить картой?</div>
+      <div class="faq-a">Да: наличными курьеру, картой онлайн (ссылка от менеджера) или переводом по СБП.</div>
+    </div>
+    <div style="text-align:center; margin-top:20px;">
+      <a href="faq.html" class="btn btn-outline" style="display:inline-block; padding: 12px 28px;">Все вопросы →</a>
+    </div>
+  </section>
+
+  <!-- КАК НАС НАЙТИ -->
+  <section class="find-section" id="contacts">
+    <h2 class="section-title">Как нас найти</h2>
+    <div class="find-grid">
+      <div class="find-info">
+        <h3>ТОКИО в Барнауле</h3>
+        <p><strong>📍 Адрес:</strong> г. Барнаул, ул. Примерная, 1</p>
+        <p><strong>📞 Телефон:</strong> <a href="tel:+79835480494">+7 (983) 548-04-94</a></p>
+        <p><strong>📞 Телефон:</strong> <a href="tel:+73852580494">+7 (3852) 58-04-94</a></p>
+        <p><strong>🕒 Часы работы:</strong> ежедневно с 10:00 до 23:00</p>
+        <p><strong>🚚 Доставка:</strong> по всему Барнаулу, 60 минут</p>
+        <p><strong>🏃 Самовывоз:</strong> готово за 20–30 минут</p>
+      </div>
+      <div class="find-map">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=83.779836%2C53.346785&z=14&pt=83.779836,53.346785,pm2rdm" width="100%" height="100%" frameborder="0" allowfullscreen="true"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="home-cta">
+    <h2>Готовы сделать заказ?</h2>
+    <p>Выберите блюда в меню — и мы привезём их к вашей двери.</p>
+    <a href="menu.html" class="btn btn-red" style="display:inline-block; font-size:16px; padding:14px 30px;">Перейти в меню</a>
   </section>
 
   <footer>© ТОКИО Суши-бар · Барнаул</footer>
@@ -164,37 +308,27 @@
   <div class="modal-overlay" id="accountModal">
     <div class="modal" style="max-width: 500px;">
       <button class="modal-close" onclick="closeAccount()">×</button>
-
       <div id="accountGuest">
         <h3>Вход в личный кабинет</h3>
         <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Войдите, чтобы видеть историю заказов и избранное.</p>
         <button class="btn btn-red" onclick="loginWithGoogle()" style="width: 100%;">Войти через Google</button>
       </div>
-
       <div id="accountUser" style="display:none;">
         <div style="margin-bottom: 20px;">
           <h3 id="accountName" style="margin-bottom: 4px;">Имя</h3>
           <p id="accountEmail" style="color: var(--muted); font-size: 14px;"></p>
         </div>
-
         <div class="account-tabs">
           <button class="account-tab active" onclick="switchTab('history', event)">Мои заказы</button>
           <button class="account-tab" onclick="switchTab('favorites', event)">Избранное</button>
           <button class="account-tab" onclick="switchTab('profile', event)">Профиль</button>
         </div>
-
         <div id="tab-history" class="tab-content active">
-          <div id="ordersHistoryList">
-            <p style="text-align:center; color:var(--muted);">Загрузка...</p>
-          </div>
+          <div id="ordersHistoryList"><p style="text-align:center; color:var(--muted);">Загрузка...</p></div>
         </div>
-
         <div id="tab-favorites" class="tab-content">
-          <div id="favoritesList">
-            <p style="text-align:center; color:var(--muted);">Нет избранных блюд</p>
-          </div>
+          <div id="favoritesList"><p style="text-align:center; color:var(--muted);">Нет избранных блюд</p></div>
         </div>
-
         <div id="tab-profile" class="tab-content">
           <p style="margin-bottom: 20px;">Вы вошли как <strong id="profileName"></strong>.</p>
           <button class="btn btn-outline" onclick="logoutUser()" style="width: 100%;">Выйти из аккаунта</button>
@@ -203,7 +337,6 @@
     </div>
   </div>
 
-  <!-- СКРИПТ АВТОРИЗАЦИИ -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -295,7 +428,6 @@
       currentUser = user;
       const guest = document.getElementById('accountGuest');
       const userBox = document.getElementById('accountUser');
-
       if (user) {
         if (guest) guest.style.display = 'none';
         if (userBox) userBox.style.display = 'block';
@@ -325,22 +457,18 @@
         const orders = [];
         snap.forEach(doc => orders.push(doc.data()));
         orders.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
-
         list.innerHTML = orders.map(order => {
           let stClass = 'status-new', stText = 'Новый';
           if (order.status === 'В работе') { stClass = 'status-process'; stText = 'Готовится'; }
           if (order.status === 'Готов') { stClass = 'status-ready'; stText = 'Готов'; }
           if (order.status === 'Отменен') { stClass = 'status-cancel'; stText = 'Отменен'; }
-          return `
-            <div class="history-card">
-              <h4>Заказ на ${order.total} ₽</h4>
-              <div class="history-status ${stClass}">${stText}</div>
-              <p style="font-size: 13px; color: var(--muted);">${order.items.map(i => i.name).join(', ')}</p>
-            </div>`;
+          return `<div class="history-card">
+            <h4>Заказ на ${order.total} ₽</h4>
+            <div class="history-status ${stClass}">${stText}</div>
+            <p style="font-size: 13px; color: var(--muted);">${order.items.map(i => i.name).join(', ')}</p>
+          </div>`;
         }).join('');
-      } catch (e) {
-        list.innerHTML = `<p style="color:red; text-align:center;">Ошибка: ${e.message}</p>`;
-      }
+      } catch (e) { list.innerHTML = `<p style="color:red; text-align:center;">Ошибка: ${e.message}</p>`; }
     }
 
     function renderFavorites() {
@@ -353,15 +481,14 @@
       list.innerHTML = favorites.map(id => {
         const dish = menuData.find(d => d.id === id);
         if (!dish) return '';
-        return `
-          <div class="fav-item">
-            <div>
-              <span style="font-size: 20px; margin-right: 10px;">${dish.emoji}</span>
-              <strong>${dish.name}</strong>
-              <div style="font-size: 13px; color: var(--muted);">${dish.price} ₽</div>
-            </div>
-            <a href="menu.html" class="btn btn-red" style="padding: 5px 10px; font-size: 12px;">В меню</a>
-          </div>`;
+        return `<div class="fav-item">
+          <div>
+            <span style="font-size: 20px; margin-right: 10px;">${dish.emoji}</span>
+            <strong>${dish.name}</strong>
+            <div style="font-size: 13px; color: var(--muted);">${dish.price} ₽</div>
+          </div>
+          <a href="menu.html" class="btn btn-red" style="padding: 5px 10px; font-size: 12px;">В меню</a>
+        </div>`;
       }).join('');
     }
   </script>

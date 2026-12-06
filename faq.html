@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FAQ — ТОКИО Суши-бар</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style-v2.css" />
+  <style>
+    .faq-page { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+    .faq-hero { text-align: center; padding: 48px 20px 32px; }
+    .faq-hero h1 { font-size: 40px; color: var(--accent-dark); margin-bottom: 12px; }
+    .faq-hero p { font-size: 17px; color: var(--muted); max-width: 640px; margin: 0 auto; line-height: 1.7; }
+    .faq-category { margin-bottom: 40px; }
+    .faq-category h2 { font-size: 24px; color: var(--accent-dark); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft); }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    .faq-q { padding: 18px 22px; font-size: 16px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .faq-q::after { content: "+"; font-size: 24px; color: var(--accent-dark); transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 22px; font-size: 15px; color: var(--muted); line-height: 1.7; }
+    .faq-item.open .faq-a { max-height: 500px; padding-bottom: 18px; }
+    .faq-cta { text-align: center; background: var(--gradient-soft); border-radius: 20px; padding: 40px 24px; margin-top: 48px; border: 1px solid var(--border); }
+    .faq-cta h2 { font-size: 24px; color: var(--accent-dark); margin-bottom: 10px; }
+    .faq-cta p { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">ТОКИ<span>О</span></a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="delivery.html">Доставка</a>
+        <a href="about.html">О нас</a>
+        <a href="guide.html">Гид</a>
+        <a href="faq.html" class="active">FAQ</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="accountBtn">Вход</button>
+        <button class="btn btn-red" id="cartBtn">Корзина <span id="cartCount"></span></button>
+        <button class="burger-menu" id="burgerBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="faq-page">
+    <div class="faq-hero">
+      <h1>Частые вопросы</h1>
+      <p>Собрали 20 самых популярных вопросов о доставке, заказах, оплате и наших блюдах. Если не нашли ответ — позвоните нам.</p>
+    </div>
+
+    <!-- ДОСТАВКА -->
+    <div class="faq-category">
+      <h2>🚚 Доставка</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как быстро вы доставляете?</div>
+        <div class="faq-a">По Барнаулу — в среднем 60 минут. В часы пик (с 18:00 до 21:00) время может увеличиться до 90 минут. Мы всегда предупреждаем, если заказ задерживается.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Сколько стоит доставка?</div>
+        <div class="faq-a">При заказе от 1000 ₽ — бесплатно. Если сумма меньше — 150 ₽ по городу. Доставка в пригород — по согласованию с менеджером.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">В какие районы вы доставляете?</div>
+        <div class="faq-a">Доставляем по всем районам Барнаула: Центральный, Железнодорожный, Октябрьский, Индустриальный, Ленинский. Пригород — по согласованию.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли забрать заказ самому?</div>
+        <div class="faq-a">Да, самовывоз работает ежедневно с 10:00 до 23:00. Заказ будет готов через 20–30 минут. Адрес: ул. Примерная, 1.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Что делать, если заказ опоздал?</div>
+        <div class="faq-a">Позвоните нам по телефону +7 (983) 548-04-94. Мы свяжемся с курьером и уточним, где он находится. Если задержка по нашей вине — предложим компенсацию.</div>
+      </div>
+    </div>
+
+    <!-- ЗАКАЗ -->
+    <div class="faq-category">
+      <h2>📦 Заказ</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как сделать заказ?</div>
+        <div class="faq-a">Выберите блюда в меню, добавьте их в корзину, укажите телефон и адрес (или самовывоз) и нажмите «Оформить заказ». Для оформления нужно войти через Google.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли заказать без регистрации?</div>
+        <div class="faq-a">К сожалению, нет. Для оформления заказа нужно войти через Google — это нужно, чтобы вы могли видеть историю своих заказов и избранное.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли изменить заказ после оформления?</div>
+        <div class="faq-a">Если заказ ещё не начали готовить — да, позвоните нам. Если уже в работе — изменить нельзя, но можно оформить новый заказ.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как получить ролл в подарок?</div>
+        <div class="faq-a">При заказе от 1500 ₽ ролл «Калифорния» становится бесплатным. Просто добавьте его в корзину — цена обнулится автоматически. Если сумма упадёт ниже 1500 ₽ — подарок уберётся.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли заказать на определённое время?</div>
+        <div class="faq-a">Да, укажите желаемое время в комментарии к заказу или позвоните нам. Мы постараемся учесть ваши пожелания.</div>
+      </div>
+    </div>
+
+    <!-- ОПЛАТА -->
+    <div class="faq-category">
+      <h2>💳 Оплата</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Какие способы оплаты вы принимаете?</div>
+        <div class="faq-a">Наличными курьеру, банковской картой онлайн (ссылка от менеджера) или переводом по СБП. Все способы безопасны.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли оплатить картой при получении?</div>
+        <div class="faq-a">К сожалению, у курьеров нет терминалов. Но вы можете оплатить картой онлайн — мы пришлём ссылку. Или наличными курьеру.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Даёте ли вы чеки?</div>
+        <div class="faq-a">Да, чек приходит на email после оформления заказа. Если нужен бумажный чек — скажите курьеру.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли вернуть деньги, если заказ не понравился?</div>
+        <div class="faq-a">Если блюдо не соответствует описанию или качеству — позвоните нам. Мы разберёмся и предложим решение: заменим блюдо или вернём деньги.</div>
+      </div>
+    </div>
+
+    <!-- БЛЮДА -->
+    <div class="faq-category">
+      <h2>🍣 Блюда</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Из чего вы готовите роллы?</div>
+        <div class="faq-a">Мы используем охлаждённого лосося, угря, креветки, краба, свежие овощи (огурец, авокадо, болгарский перец), рис для суши, нори и фирменные соусы.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Есть ли у вас вегетарианские роллы?</div>
+        <div class="faq-a">Да, «Овощной микс» — вегетарианский ролл с огурцом, авокадо и болгарским перцем. Также есть салат «Чука» и мисо-суп.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Есть ли у вас острая еда?</div>
+        <div class="faq-a">Да, «Спайси лосось» и «Том Ям с креветками» — острые блюда. Если хотите поострее — попросите добавить васаби или чили.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Сколько кусочков в сете?</div>
+        <div class="faq-a">В «Сете Токио Гранд» — 40 кусочков. Этого хватит на большую компанию или семейный ужин.</div>
+      </div>
+    </div>
+
+    <!-- ПРОЧЕЕ -->
+    <div class="faq-category">
+      <h2>❓ Прочее</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как с вами связаться?</div>
+        <div class="faq-a">Позвоните по телефону +7 (983) 548-04-94 или +7 (3852) 58-04-94. Мы работаем ежедневно с 10:00 до 23:00.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Есть ли у вас доставка в пригород?</div>
+        <div class="faq-a">Да, но по согласованию с менеджером. Стоимость и время доставки зависят от расстояния. Позвоните нам для уточнения.</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="faq-cta">
+      <h2>Не нашли ответ?</h2>
+      <p>Позвоните нам — мы всегда рады помочь.</p>
+      <a href="tel:+79835480494" class="btn btn-red" style="display:inline-block; font-size:16px; padding:14px 30px;">Позвонить</a>
+      <a href="menu.html" class="btn btn-outline" style="display:inline-block; font-size:16px; padding:14px 30px; margin-top:10px;">Перейти в меню</a>
+    </div>
+  </div>
+
+  <footer>© ТОКИО Суши-бар · Барнаул</footer>
+</body>
+</html>

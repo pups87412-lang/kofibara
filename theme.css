@@ -1,53 +1,53 @@
 /* ============================================
-   ТОКИО — Палитра «Спелая клубника»
-   Сочный розовый • Персик • Роза
+   ТОКИО — Палитра «Киви»
+   Сочный зелёный • Лайм • Мякоть
    Меняй значения здесь — цвет поменяется везде
    ============================================ */
 
 :root {
-  /* Основные — сочная клубника */
-  --accent: #F06A8A;           /* сочная клубника (кнопки, акценты) */
-  --accent-dark: #C94A68;      /* тёмная клубника (hover, текст) */
-  --accent-light: #F7A0B5;     /* светлая клубника (градиенты) */
-  --accent-soft: #FDE8EE;      /* бледно-розовый (фоны блоков) */
+  /* Основные — киви */
+  --accent: #7CB342;           /* сочный киви (кнопки, акценты) */
+  --accent-dark: #558B2F;      /* тёмный киви (hover, текст) */
+  --accent-light: #AED581;     /* светлый лайм (градиенты) */
+  --accent-soft: #F1F8E9;      /* бледно-зелёный (фоны блоков) */
 
-  /* Вторичные — персик */
-  --accent-blue: #F5B88A;      /* сочный персик */
-  --accent-blue-dark: #E0915E; /* тёплый персик */
+  /* Вторичные — лайм */
+  --accent-blue: #C0CA33;      /* лайм (вторичный акцент) */
+  --accent-blue-dark: #9E9D24; /* тёмный лайм */
 
-  /* Клубника (акцент) */
-  --accent-pink: #E8557A;      /* яркая клубника */
-  --accent-pink-dark: #B83A5A; /* тёмная клубника (итог) */
-  --accent-pink-soft: #FDE8EE; /* нежный розовый */
+  /* Семечки киви (акцент) */
+  --accent-pink: #33691E;      /* тёмно-зелёный (семечки) */
+  --accent-pink-dark: #1B5E20; /* глубокий зелёный (итог) */
+  --accent-pink-soft: #E8F5E9; /* нежный зелёный */
 
-  /* Роза (дополнительный) */
-  --accent-rose: #D94A6A;      /* роза */
-  --accent-rose-dark: #A8324E; /* тёмная роза */
+  /* Мякоть (дополнительный) */
+  --accent-rose: #8BC34A;      /* мякоть киви */
+  --accent-rose-dark: #689F38; /* тёмная мякоть */
 
   /* Жёлтый (подарок, предупреждения) */
-  --accent-yellow: #F5B85A;
-  --accent-yellow-dark: #B8862E;
-  --accent-yellow-soft: #FDF2DE;
+  --accent-yellow: #FBC02D;
+  --accent-yellow-dark: #B8860B;
+  --accent-yellow-soft: #FFF9C4;
 
   /* Фоны и текст */
-  --bg: #FFF9FA;               /* светлый розово-кремовый */
+  --bg: #FAFDF7;               /* светлый зелёно-кремовый */
   --card: #FFFFFF;             /* карточки */
-  --text: #4A2530;             /* тёмно-бордовый */
-  --muted: #9A6A78;            /* серо-розовый */
-  --border: #F5D0DA;           /* розовая граница */
-  --soft: #FDEFF3;             /* мягкий розовый фон */
+  --text: #1B3A1B;             /* тёмно-зелёный (текст) */
+  --muted: #6B8E6B;            /* серо-зелёный */
+  --border: #DCE8D0;           /* светло-зелёная граница */
+  --soft: #F1F8E9;             /* мягкий зелёный фон */
 
   /* Тени */
-  --shadow: 0 4px 20px rgba(240, 106, 138, 0.15);
-  --shadow-strong: 0 8px 30px rgba(240, 106, 138, 0.25);
+  --shadow: 0 4px 20px rgba(124, 179, 66, 0.12);
+  --shadow-strong: 0 8px 30px rgba(124, 179, 66, 0.22);
 
-  /* Градиенты — сочные волны */
-  --gradient-main: linear-gradient(135deg, #F7A0B5 0%, #F06A8A 50%, #D94A6A 100%);
-  --gradient-pink: linear-gradient(135deg, #F06A8A 0%, #D94A6A 100%);
-  --gradient-soft: linear-gradient(135deg, #FFF9FA 0%, #FDE8EE 50%, #F5D0DA 100%);
-  --gradient-peach: linear-gradient(135deg, #FDE8EE 0%, #F5B88A 100%);
-  --gradient-rose: linear-gradient(135deg, #E8557A 0%, #C94A68 100%);
+  /* Градиенты — свежие волны */
+  --gradient-main: linear-gradient(135deg, #AED581 0%, #7CB342 50%, #558B2F 100%);
+  --gradient-pink: linear-gradient(135deg, #8BC34A 0%, #33691E 100%);
+  --gradient-soft: linear-gradient(135deg, #FAFDF7 0%, #F1F8E9 50%, #DCE8D0 100%);
+  --gradient-peach: linear-gradient(135deg, #F1F8E9 0%, #C0CA33 100%);
+  --gradient-rose: linear-gradient(135deg, #7CB342 0%, #33691E 100%);
 
   /* Старые имена — для совместимости */
-  --accent-old: #F06A8A;
+  --accent-old: #7CB342;
 }

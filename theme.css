@@ -1,53 +1,49 @@
 /* ============================================
-   ТОКИО — Палитра «Киви»
-   Сочный зелёный • Лайм • Мякоть
+   ТОКИО — Палитра «Премиум суши»
+   Графит • Золото • Слоновая кость
    Меняй значения здесь — цвет поменяется везде
    ============================================ */
 
 :root {
-  /* Основные — киви */
-  --accent: #7CB342;           /* сочный киви (кнопки, акценты) */
-  --accent-dark: #558B2F;      /* тёмный киви (hover, текст) */
-  --accent-light: #AED581;     /* светлый лайм (градиенты) */
-  --accent-soft: #F1F8E9;      /* бледно-зелёный (фоны блоков) */
+  /* Основные — графит и золото */
+  --accent: #D4AF37;           /* золото (кнопки, акценты) */
+  --accent-dark: #B8860B;      /* бронза (hover, текст) */
+  --accent-light: #F0D77B;     /* светлое золото (градиенты) */
+  --accent-soft: #FDF8E8;      /* бледно-золотой (фоны блоков) */
 
-  /* Вторичные — лайм */
-  --accent-blue: #C0CA33;      /* лайм (вторичный акцент) */
-  --accent-blue-dark: #9E9D24; /* тёмный лайм */
+  /* Вторичные — глубокий графит */
+  --accent-blue: #1A1A2E;      /* графит (вторичный акцент) */
+  --accent-blue-dark: #0F0F1A; /* почти чёрный */
 
-  /* Семечки киви (акцент) */
-  --accent-pink: #33691E;      /* тёмно-зелёный (семечки) */
-  --accent-pink-dark: #1B5E20; /* глубокий зелёный (итог) */
-  --accent-pink-soft: #E8F5E9; /* нежный зелёный */
+  /* Подарок — тёмно-красный */
+  --accent-pink: #8B0000;      /* тёмно-красный (подарок) */
+  --accent-pink-dark: #5C0000; /* бордо (итог) */
+  --accent-pink-soft: #F5E6E6; /* нежный красный */
 
-  /* Мякоть (дополнительный) */
-  --accent-rose: #8BC34A;      /* мякоть киви */
-  --accent-rose-dark: #689F38; /* тёмная мякоть */
-
-  /* Жёлтый (подарок, предупреждения) */
-  --accent-yellow: #FBC02D;
+  /* Золото (подарок, предупреждения) */
+  --accent-yellow: #D4AF37;
   --accent-yellow-dark: #B8860B;
-  --accent-yellow-soft: #FFF9C4;
+  --accent-yellow-soft: #FDF8E8;
 
   /* Фоны и текст */
-  --bg: #FAFDF7;               /* светлый зелёно-кремовый */
+  --bg: #FAF8F5;               /* слоновая кость (фон страницы) */
   --card: #FFFFFF;             /* карточки */
-  --text: #1B3A1B;             /* тёмно-зелёный (текст) */
-  --muted: #6B8E6B;            /* серо-зелёный */
-  --border: #DCE8D0;           /* светло-зелёная граница */
-  --soft: #F1F8E9;             /* мягкий зелёный фон */
+  --text: #1A1A2E;             /* тёмный графит (текст) */
+  --muted: #6B6B7B;            /* серо-бежевый */
+  --border: #E8E0D5;           /* светло-бежевая граница */
+  --soft: #F5F0E8;             /* мягкий бежевый фон */
 
   /* Тени */
-  --shadow: 0 4px 20px rgba(124, 179, 66, 0.12);
-  --shadow-strong: 0 8px 30px rgba(124, 179, 66, 0.22);
+  --shadow: 0 4px 20px rgba(26, 26, 46, 0.08);
+  --shadow-strong: 0 8px 30px rgba(26, 26, 46, 0.15);
 
-  /* Градиенты — свежие волны */
-  --gradient-main: linear-gradient(135deg, #AED581 0%, #7CB342 50%, #558B2F 100%);
-  --gradient-pink: linear-gradient(135deg, #8BC34A 0%, #33691E 100%);
-  --gradient-soft: linear-gradient(135deg, #FAFDF7 0%, #F1F8E9 50%, #DCE8D0 100%);
-  --gradient-peach: linear-gradient(135deg, #F1F8E9 0%, #C0CA33 100%);
-  --gradient-rose: linear-gradient(135deg, #7CB342 0%, #33691E 100%);
+  /* Градиенты — премиум */
+  --gradient-main: linear-gradient(135deg, #F0D77B 0%, #D4AF37 50%, #B8860B 100%);
+  --gradient-pink: linear-gradient(135deg, #8B0000 0%, #5C0000 100%);
+  --gradient-soft: linear-gradient(135deg, #FAF8F5 0%, #F5F0E8 50%, #E8E0D5 100%);
+  --gradient-dark: linear-gradient(135deg, #1A1A2E 0%, #0F0F1A 100%);
+  --gradient-gold: linear-gradient(135deg, #F0D77B 0%, #D4AF37 100%);
 
   /* Старые имена — для совместимости */
-  --accent-old: #7CB342;
+  --accent-old: #D4AF37;
 }

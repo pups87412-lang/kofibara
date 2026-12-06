@@ -102,19 +102,23 @@ body::before {
 }
 
 body > * { position: relative; z-index: 1; }
-/* ===== ЛОГОТИП — РУКОПИСНЫЙ ЖИРНЫЙ ===== */
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
-
+/* ===== ЛОГОТИП — ПРЕМИУМ (не рукописный) ===== */
 .logo {
-  font-family: 'Caveat', cursive !important;
-  font-weight: 700 !important;
-  font-size: 34px !important;
-  letter-spacing: 0 !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 800 !important;
+  font-size: 28px !important;
+  letter-spacing: 1px !important;
   margin-right: auto !important;
   padding-left: 0 !important;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.logo span { color: var(--accent-dark) !important; }
+.logo span {
+  -webkit-text-fill-color: var(--accent-dark);
+}
 
 /* ===== НАВИГАЦИЯ — РОВНО ПО ЦЕНТРУ ===== */
 nav {
@@ -127,29 +131,29 @@ nav {
   left: 50% !important;
   transform: translateX(-50%) !important;
 }
-
-nav a {
-  font-size: 16px !important;
-  padding: 10px 4px !important;
-}
-
-/* ===== КНОПКИ — БОЛЬШЕ ===== */
+/* ===== КНОПКИ — НОРМАЛЬНЫЙ РАЗМЕР ===== */
 .btn, .btn-premium, .filter-btn, .sort-btn {
-  padding: 16px 32px !important;
-  font-size: 16px !important;
-  border-radius: 14px !important;
+  padding: 12px 24px !important;
+  font-size: 14px !important;
+  border-radius: 12px !important;
 }
 
 .btn-red, .btn-premium.btn-gold {
   background: var(--gradient-main) !important;
   color: #4A2E1A !important;
-  box-shadow: 0 6px 24px rgba(240,178,122,0.35) !important;
+  box-shadow: 0 4px 16px rgba(240,178,122,0.3) !important;
 }
 
 .btn-red:hover, .btn-premium.btn-gold:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: 0 10px 36px rgba(240,178,122,0.5) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(240,178,122,0.45) !important;
 }
+nav a {
+  font-size: 16px !important;
+  padding: 10px 4px !important;
+}
+
+
 
 /* ===== АНИМАЦИИ ВЕЗДЕ ===== */
 * {

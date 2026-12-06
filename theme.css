@@ -102,3 +102,71 @@ body::before {
 }
 
 body > * { position: relative; z-index: 1; }
+/* ===== ЛОГОТИП — РУКОПИСНЫЙ ЖИРНЫЙ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
+
+.logo {
+  font-family: 'Caveat', cursive !important;
+  font-weight: 700 !important;
+  font-size: 34px !important;
+  letter-spacing: 0 !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+}
+
+.logo span { color: var(--accent-dark) !important; }
+
+/* ===== НАВИГАЦИЯ — РОВНО ПО ЦЕНТРУ ===== */
+nav {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 28px !important;
+  flex: 1 !important;
+  position: absolute !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+nav a {
+  font-size: 16px !important;
+  padding: 10px 4px !important;
+}
+
+/* ===== КНОПКИ — БОЛЬШЕ ===== */
+.btn, .btn-premium, .filter-btn, .sort-btn {
+  padding: 16px 32px !important;
+  font-size: 16px !important;
+  border-radius: 14px !important;
+}
+
+.btn-red, .btn-premium.btn-gold {
+  background: var(--gradient-main) !important;
+  color: #4A2E1A !important;
+  box-shadow: 0 6px 24px rgba(240,178,122,0.35) !important;
+}
+
+.btn-red:hover, .btn-premium.btn-gold:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 36px rgba(240,178,122,0.5) !important;
+}
+
+/* ===== АНИМАЦИИ ВЕЗДЕ ===== */
+* {
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}

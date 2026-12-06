@@ -16,13 +16,13 @@
     .guide-hero p { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto; line-height: 1.7; }
     .guide-nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 32px 0 48px; }
     .guide-nav a { padding: 10px 22px; background: var(--card); border: 1px solid var(--border); border-radius: 24px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; transition: 0.3s; }
-    .guide-nav a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .guide-nav a:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
     .guide-article { margin-bottom: 64px; scroll-margin-top: 120px; }
     .guide-article h2 { font-size: 32px; color: var(--text); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--accent-soft); }
     .guide-article h2 span { color: var(--accent); }
     .guide-article h3 { font-size: 22px; color: var(--accent); margin: 28px 0 14px; }
     .guide-article p { font-size: 17px; color: var(--text); line-height: 1.9; margin-bottom: 16px; }
-    .guide-article strong { color: var(--accent-dark); }
+    .guide-article strong { color: var(--accent); }
     .guide-article ul { margin: 16px 0 24px 24px; }
     .guide-article li { font-size: 17px; color: var(--text); line-height: 1.8; margin-bottom: 10px; }
     .guide-quote { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 24px 28px; border-radius: 12px; margin: 24px 0; font-style: italic; color: var(--text); font-size: 17px; line-height: 1.8; }
@@ -33,20 +33,28 @@
     .guide-cta h2 { font-size: 32px; color: var(--text); margin-bottom: 12px; }
     .guide-cta h2 span { color: var(--accent); }
     .guide-cta p { font-size: 17px; color: var(--muted); margin-bottom: 28px; }
+    .btn-gold { display: inline-block; padding: 16px 36px; border-radius: 12px; font-size: 16px; font-weight: 700; background: var(--gradient-main); color: var(--bg); text-decoration: none; box-shadow: 0 4px 20px rgba(192,192,192,0.25); transition: 0.3s; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(192,192,192,0.4); }
+    @media (max-width: 720px) {
+      .guide-hero h1 { font-size: 30px; }
+      .guide-article h2 { font-size: 24px; }
+      .guide-article h3 { font-size: 18px; }
+      .guide-article p, .guide-article li { font-size: 15px; }
+    }
   </style>
 </head>
 <body>
-  <header style="background: rgba(250,248,243,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000;">
-    <div class="header-inner" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
-      <a href="index.html" class="logo" style="font-size: 24px; font-weight: 800; letter-spacing: 3px; color: var(--text); text-decoration: none;">Кофи<span style="color: var(--accent);">Бара</span></a>
-      <nav style="display: flex; gap: 28px;">
+  <header style="background: rgba(10,22,40,0.85); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000;">
+    <div class="header-inner" style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+      <a href="index.html" class="logo" style="font-size: 24px; font-weight: 800; letter-spacing: 4px; color: var(--text); text-decoration: none;">Кофи<span style="color: var(--accent);">Бара</span></a>
+      <nav style="display: flex; gap: 30px;">
         <a href="index.html" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Главная</a>
-        <a href="index.html#menu" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Меню</a>
+        <a href="menu.html" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Меню</a>
         <a href="guide.html" style="color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 500;">Гид</a>
         <a href="faq.html" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">FAQ</a>
         <a href="index.html#contacts" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;">Контакты</a>
       </nav>
-      <button class="burger-menu" id="burgerBtn" style="display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer;">☰</button>
+      <button class="burger-menu" id="burgerBtn" style="display: none; background: none; border: none; color: var(--text); font-size: 28px; cursor: pointer;">☰</button>
     </div>
   </header>
 
@@ -179,11 +187,11 @@
     <div class="guide-cta fade-in">
       <h2>Приходите на <span>кофе</span></h2>
       <p>Свежая обжарка, домашние десерты и уютная атмосфера ждут вас.</p>
-      <a href="index.html#menu" class="btn-premium btn-gold" style="display:inline-block; padding: 16px 36px; border-radius: 12px; font-size: 16px; font-weight: 700; background: var(--gradient-main); color: #fff; text-decoration: none; box-shadow: 0 4px 20px rgba(27,67,50,0.25);">Смотреть меню</a>
+      <a href="menu.html" class="btn-gold">Смотреть меню</a>
     </div>
   </div>
 
-  <footer style="text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border);">
+  <footer style="text-align: center; padding: 44px 20px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border);">
     © КофиБара · Барнаул · 2026
   </footer>
 
@@ -209,9 +217,9 @@
       nav.style.width = '100%';
       nav.style.background = 'var(--card)';
       nav.style.flexDirection = 'column';
-      nav.style.padding = '20px';
+      nav.style.padding = '24px';
       nav.style.borderBottom = '1px solid var(--border)';
-      nav.style.gap = '15px';
+      nav.style.gap = '18px';
       burger.style.display = 'block';
     }
   </script>

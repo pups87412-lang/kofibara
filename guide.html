@@ -50,14 +50,14 @@
     .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,178,122,0.45); }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+    /* ===== МОБИЛЬНОЕ МЕНЮ (ЖЁСТКО) ===== */
     @media (max-width: 720px) {
-      .header-inner { flex-wrap: nowrap; padding: 14px 16px; gap: 12px; }
-      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: 0 10px 30px rgba(74,46,26,0.2); gap: 10px; z-index: 999; animation: slideDown 0.35s ease; }
-      nav.open { display: flex; }
-      nav a { padding: 14px 18px; border-radius: 12px; font-size: 16px; background: var(--bg); transition: 0.2s; width: 100%; text-align: left; }
-      nav a:hover { background: var(--accent-soft); color: var(--accent-dark); }
-      .burger-menu { display: block; }
+      html, body { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+      .header-inner { flex-wrap: nowrap !important; padding: 14px 16px !important; gap: 12px !important; }
+      nav { display: none !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; background: var(--card) !important; flex-direction: column !important; padding: 20px !important; border-bottom: 1px solid var(--border) !important; box-shadow: 0 10px 30px rgba(74,46,26,0.2) !important; gap: 10px !important; z-index: 9999 !important; }
+      nav.open { display: flex !important; }
+      nav a { padding: 14px 18px !important; border-radius: 12px !important; font-size: 16px !important; background: var(--bg) !important; width: 100% !important; text-align: left !important; }
+      .burger-menu { display: block !important; }
       .header-actions { gap: 8px; margin-left: 0; }
       .logo { font-size: 22px !important; }
       .guide-hero h1 { font-size: 30px; }
@@ -65,7 +65,6 @@
       .guide-article h3 { font-size: 18px; }
       .guide-article p, .guide-article li { font-size: 15px; }
     }
-    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>

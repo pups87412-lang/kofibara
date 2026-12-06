@@ -551,6 +551,11 @@
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
+            if (user) {
+        localStorage.setItem('kofibara_user', JSON.stringify({ name: user.displayName, email: user.email }));
+      } else {
+        localStorage.removeItem('kofibara_user');
+      }
       const guest = document.getElementById('accountGuest');
       const userBox = document.getElementById('accountUser');
       const accountBtn = document.getElementById('accountBtn');

@@ -20,6 +20,41 @@
     .dish-qty-block .qty-btn { width: 40px; height: 40px; font-size: 22px; }
     .dish-qty-value { font-weight: 800; font-size: 20px; min-width: 32px; text-align: center; color: var(--text); }
     @keyframes successPop { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+        /* ===== КРАСИВАЯ МОДАЛКА БЛЮДА ===== */
+    .dish-modal {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF8F2 100%) !important;
+      border: 2px solid var(--accent);
+      border-radius: 24px;
+      animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dish-hero-img {
+      background: var(--gradient-soft);
+      animation: heroFadeIn 0.6s ease;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .dish-content h3 {
+      animation: slideUp 0.5s ease 0.1s both;
+    }
+    .dish-long-desc {
+      animation: slideUp 0.5s ease 0.2s both;
+    }
+    .dish-comp-block {
+      animation: slideUp 0.5s ease 0.3s both;
+    }
+    .dish-bottom-bar {
+      animation: slideUp 0.5s ease 0.4s both;
+    }
+    .dish-qty-block .qty-btn {
+      transition: transform 0.2s, background 0.2s;
+    }
+    .dish-qty-block .qty-btn:hover {
+      transform: scale(1.1);
+      background: var(--accent);
+      color: #fff;
+    }
   </style>
 </head>
 <body>

@@ -547,7 +547,13 @@
     }
 
     window.loginWithGoogle = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { alert('Ошибка входа: ' + e.message); } };
-    window.logoutUser = async () => { try { await signOut(auth); closeAccount(); } catch (e) { alert(e.message); } };
+      window.logoutUser = async () => {
+      try {
+        await signOut(auth);
+        localStorage.removeItem('kofibara_user');
+        closeAccount();
+      } catch (e) { alert(e.message); }
+    };
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;

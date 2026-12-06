@@ -12,16 +12,16 @@
 
     /* ===== ШАПКА ===== */
     header { background: rgba(255,248,242,0.95); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
-    .header-inner { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; }
-    .logo { font-size: 28px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 1px; font-family: 'Playfair Display', Georgia, serif; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-size: 28px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 1px; font-family: 'Playfair Display', Georgia, serif; flex-shrink: 0; }
     .logo span { color: var(--accent-dark); }
 
-    nav { display: flex; gap: 28px; position: absolute; left: 50%; transform: translateX(-50%); }
-    nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; }
+    nav { display: flex; gap: 28px; flex: 1; justify-content: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; white-space: nowrap; }
     nav a:hover { color: var(--accent-dark); }
     nav a.active { color: var(--accent-dark); }
 
-    .header-actions { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+    .header-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
     .burger-menu { display: none; background: none; border: none; color: var(--text); font-size: 28px; cursor: pointer; padding: 5px; }
 
     /* ===== HERO ===== */
@@ -41,83 +41,13 @@
     .daily-coffee { max-width: 1200px; margin: 0 auto 80px; padding: 0 40px; }
     .daily-card { background: var(--card); border: 1px solid var(--accent); border-radius: 28px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; box-shadow: var(--shadow-strong); position: relative; overflow: hidden; transition: transform 0.4s ease; }
     .daily-card:hover { transform: translateY(-6px); }
-    /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
-    @media (max-width: 720px) {
-      .header-inner { 
-        flex-wrap: nowrap; 
-        padding: 14px 16px; 
-        gap: 12px;
-      }
-      
-      /* Прячем обычную навигацию */
-      nav { 
-        display: none; 
-        position: absolute; 
-        top: 100%; 
-        left: 0; 
-        right: 0; 
-        background: var(--card); 
-        flex-direction: column; 
-        padding: 20px; 
-        border-bottom: 1px solid var(--border); 
-        box-shadow: 0 10px 30px rgba(74,46,26,0.2); 
-        gap: 10px; 
-        z-index: 999; 
-        animation: slideDown 0.35s ease;
-        transform: none;
-      }
-      
-      /* Показываем при клике на бургер */
-      nav.open { 
-        display: flex; 
-      }
-      
-      nav a { 
-        padding: 14px 18px; 
-        border-radius: 12px; 
-        font-size: 16px; 
-        background: var(--bg); 
-        transition: 0.2s;
-        width: 100%;
-        text-align: left;
-      }
-      
-      nav a:hover { 
-        background: var(--accent-soft); 
-        color: var(--accent-dark); 
-      }
-      
-      /* Показываем бургер */
-      .burger-menu { 
-        display: block; 
-        background: none;
-        border: none;
-        color: var(--text);
-        font-size: 28px;
-        cursor: pointer;
-        padding: 5px;
-        margin-left: auto;
-      }
-      
-      .header-actions { 
-        gap: 8px; 
-        margin-left: 0;
-      }
-      
-      .header-actions .btn { 
-        padding: 8px 14px; 
-        font-size: 13px; 
-      }
-      
-      .logo {
-        font-size: 22px !important;
-      }
-    }
-    
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @media (max-width: 720px) { .daily-card { grid-template-columns: 1fr; padding: 32px 24px; } }
+    .daily-card::before { content: "★"; position: absolute; top: -20px; right: 20px; font-size: 200px; color: rgba(240,178,122,0.08); line-height: 1; }
+    .daily-label { display: inline-block; padding: 6px 16px; background: var(--accent-soft); color: var(--accent-dark); border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    .daily-card h2 { font-size: 36px; margin-bottom: 16px; color: var(--text); font-family: 'Playfair Display', Georgia, serif; }
+    .daily-card p { font-size: 17px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+    .daily-price { font-size: 42px; font-weight: 800; color: var(--accent-dark); margin-bottom: 24px; font-family: 'Playfair Display', Georgia, serif; }
+    .daily-visual { font-size: 200px; text-align: center; line-height: 1; }
 
     /* ===== СЕКЦИИ ===== */
     .section { max-width: 1200px; margin: 0 auto; padding: 100px 40px; }
@@ -203,7 +133,7 @@
 
     /* Кнопки */
     .btn-premium { padding: 12px 24px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; font-family: inherit; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
-    .btn-gold { background: var(--gradient-main); color: #4A2E1A; box-shadow: 0 4px 16px rgba(240,178,122,0.3); }
+    .btn-gold { background: var(--gradient-main); color: #FFFFFF; box-shadow: 0 4px 16px rgba(240,178,122,0.3); }
     .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,178,122,0.45); }
     .btn-ghost { background: transparent; color: var(--accent-dark); border: 2px solid var(--accent); }
     .btn-ghost:hover { background: var(--accent); color: #fff; }
@@ -215,14 +145,15 @@
 
     /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
     @media (max-width: 720px) {
-      .header-inner { flex-wrap: wrap; padding: 14px 16px; }
-      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: 0 10px 30px rgba(74,46,26,0.2); gap: 10px; z-index: 999; animation: slideDown 0.35s ease; transform: none; }
+      .header-inner { flex-wrap: nowrap; padding: 14px 16px; gap: 12px; }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: 0 10px 30px rgba(74,46,26,0.2); gap: 10px; z-index: 999; animation: slideDown 0.35s ease; }
       nav.open { display: flex; }
-      nav a { padding: 14px 18px; border-radius: 12px; font-size: 16px; background: var(--bg); transition: 0.2s; }
+      nav a { padding: 14px 18px; border-radius: 12px; font-size: 16px; background: var(--bg); transition: 0.2s; width: 100%; text-align: left; }
       nav a:hover { background: var(--accent-soft); color: var(--accent-dark); }
       .burger-menu { display: block; }
-      .header-actions { gap: 8px; }
+      .header-actions { gap: 8px; margin-left: 0; }
       .header-actions .btn { padding: 8px 14px; font-size: 13px; }
+      .logo { font-size: 22px !important; }
     }
     @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
   </style>

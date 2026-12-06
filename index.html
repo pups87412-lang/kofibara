@@ -7,6 +7,27 @@
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="style-v2.css" />
   <style>
+        /* Блестки на фоне */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(245,215,110,0.4) 1px, transparent 1px),
+        radial-gradient(circle at 85% 15%, rgba(240,178,122,0.3) 1px, transparent 1px),
+        radial-gradient(circle at 45% 65%, rgba(245,215,110,0.3) 1px, transparent 1px),
+        radial-gradient(circle at 75% 85%, rgba(232,200,138,0.4) 1px, transparent 1px),
+        radial-gradient(circle at 25% 90%, rgba(240,178,122,0.3) 1px, transparent 1px);
+      background-size: 200px 200px, 250px 250px, 300px 300px, 180px 180px, 220px 220px;
+      pointer-events: none;
+      z-index: 0;
+      animation: sparkleMove 20s linear infinite;
+    }
+    @keyframes sparkleMove {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 200px 200px, -250px 250px, 300px -300px, -180px 180px, 220px -220px; }
+    }
+    body > * { position: relative; z-index: 1; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Inter, system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; padding-bottom: 90px; }
 

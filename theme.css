@@ -1,50 +1,104 @@
 /* ============================================
-   КофиБара — ПРЕМИУМ «Нежный персик»
-   Персик • Золото • Крем • Блестки
+   КофиБара — ПРЕМИУМ «Нежный персик + золото»
+   Персик • Золото • Крем • Блестки • Playfair
    ============================================ */
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-  /* Основные — нежный персик */
-  --accent: #F0B27A;           /* нежный персик (кнопки, акценты) */
-  --accent-dark: #D99A5E;      /* тёмный персик (hover) */
-  --accent-light: #FAD7B5;     /* светлый персик (градиенты) */
-  --accent-soft: #FDF0E4;      /* бледно-персиковый (фоны блоков) */
+  --accent: #F0B27A;
+  --accent-dark: #D99A5E;
+  --accent-light: #FAD7B5;
+  --accent-soft: #FDF0E4;
 
-  /* Вторичные — нежное золото */
-  --accent-blue: #E8C88A;      /* нежное золото */
-  --accent-blue-dark: #C9A96A; /* тёмное золото */
+  --accent-blue: #E8C88A;
+  --accent-blue-dark: #C9A96A;
 
-  /* Акцент — вишня (для контраста) */
   --accent-pink: #B85C5C;
   --accent-pink-dark: #8B3A3A;
   --accent-pink-soft: #F5E6E6;
 
-  /* Золото с блестками */
   --accent-yellow: #F5D76E;
   --accent-yellow-dark: #D4AF37;
   --accent-yellow-soft: #FDF8E8;
 
-  /* Фоны и текст — нежные персиковые */
-  --bg: #FFF8F2;               /* очень светлый персиковый крем */
-  --card: #FFFFFF;             /* белые карточки */
-  --text: #4A2E1A;             /* тёплый коричневый (текст) */
-  --muted: #A88B72;            /* серо-персиковый */
-  --border: #F5E0CC;           /* персиковая граница */
-  --soft: #FDF0E4;             /* мягкий персиковый фон */
+  --bg: #FFF8F2;
+  --card: #FFFFFF;
+  --text: #4A2E1A;
+  --muted: #A88B72;
+  --border: #F5E0CC;
+  --soft: #FDF0E4;
 
-  /* Тени — мягкие, с золотистым отливом */
   --shadow: 0 4px 20px rgba(240, 178, 122, 0.15);
   --shadow-strong: 0 8px 30px rgba(240, 178, 122, 0.30);
 
-  /* Градиенты — с блестками */
   --gradient-main: linear-gradient(135deg, #FAD7B5 0%, #F0B27A 50%, #E8C88A 100%);
   --gradient-pink: linear-gradient(135deg, #B85C5C 0%, #8B3A3A 100%);
   --gradient-soft: linear-gradient(135deg, #FFF8F2 0%, #FDF0E4 50%, #F5E0CC 100%);
   --gradient-dark: linear-gradient(135deg, #4A2E1A 0%, #2E1A0F 100%);
   --gradient-gold: linear-gradient(135deg, #F5D76E 0%, #E8C88A 50%, #D4AF37 100%);
 
-  /* Блестки — для декоративных элементов */
   --sparkle: radial-gradient(circle, rgba(245, 215, 110, 0.8) 1px, transparent 1px);
 
   --accent-old: #F0B27A;
 }
+
+/* ===== БАЗОВЫЕ ШРИФТЫ ===== */
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== ЛОГОТИП — ПРЕМИУМ ===== */
+.logo {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  letter-spacing: 0.5px !important;
+  font-weight: 700 !important;
+  font-size: 26px !important;
+}
+
+.logo span {
+  color: var(--accent-dark) !important;
+}
+
+/* ===== ЗАГОЛОВКИ — ПРЕМИУМ ===== */
+h1, h2, .section-title, .hero-text h1, .reviews-hero h1, .guide-hero h1, .faq-hero h1 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  letter-spacing: -0.5px !important;
+}
+
+/* ===== КНОПКИ — ЧЁТКИЕ ===== */
+.btn, .btn-premium, .btn-red, .btn-outline, .filter-btn, .sort-btn, .fab-btn {
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  letter-spacing: 0.3px !important;
+}
+
+/* ===== ЦЕНЫ — КРАСИВЫЕ ===== */
+.price, .daily-price, .menu-body .price, .card-qty-total, .cart-summary.total span:last-child {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 700 !important;
+}
+
+/* ===== БЛЕСТКИ НА ФОНЕ ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(245,215,110,0.4) 1px, transparent 1px),
+    radial-gradient(circle at 85% 15%, rgba(240,178,122,0.3) 1px, transparent 1px),
+    radial-gradient(circle at 45% 65%, rgba(245,215,110,0.3) 1px, transparent 1px),
+    radial-gradient(circle at 75% 85%, rgba(232,200,138,0.4) 1px, transparent 1px),
+    radial-gradient(circle at 25% 90%, rgba(240,178,122,0.3) 1px, transparent 1px);
+  background-size: 200px 200px, 250px 250px, 300px 300px, 180px 180px, 220px 220px;
+  pointer-events: none;
+  z-index: 0;
+  animation: sparkleMove 20s linear infinite;
+}
+
+@keyframes sparkleMove {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 200px 200px, -250px 250px, 300px -300px, -180px 180px, 220px -220px; }
+}
+
+body > * { position: relative; z-index: 1; }

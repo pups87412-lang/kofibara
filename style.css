@@ -49,15 +49,15 @@ nav a.active { color: var(--accent-dark); }
 }
 .btn-red {
   background: var(--gradient-main) !important;
-  color: #4A2E1A !important;
-  box-shadow: 0 6px 24px rgba(240,178,122,0.35);
-  padding: 16px 32px;
-  font-size: 16px;
-  border-radius: 14px;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 16px rgba(240,178,122,0.3) !important;
+  padding: 12px 24px;
+  font-size: 14px;
+  border-radius: 12px;
 }
 .btn-red:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 36px rgba(240,178,122,0.5);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(240,178,122,0.45) !important;
 }
 .btn-outline {
   background: transparent; color: var(--accent-dark);

@@ -687,5 +687,10 @@
       }).join('');
     }
   </script>
+      function bindBurgerMenu() {
+      const burger = document.getElementById('burgerBtn');
+      const nav = document.querySelector('nav');
+      if (burger && nav) burger.addEventListener('click', () => nav.classList.toggle('open'));
+    }
 </body>
 </html>

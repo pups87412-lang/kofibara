@@ -155,16 +155,16 @@ nav a.active { color: var(--accent-dark); }
 
 .modal {
   background: #FFFFFF !important;
-  border-radius: 22px;
+  border-radius: 24px;
   padding: 36px 32px;
   max-width: 500px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  box-shadow: 0 20px 60px rgba(74,46,26,0.3);
   border: 2px solid var(--accent);
-  animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes modalPop {
   from { opacity: 0; transform: translateY(30px) scale(0.96); }

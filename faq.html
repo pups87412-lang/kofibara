@@ -110,6 +110,21 @@
   </footer>
 
   <script>
+        // ===== КНОПКА АККАУНТА =====
+    const accountBtn = document.getElementById('accountBtn');
+    if (accountBtn) {
+      // Проверяем, вошёл ли пользователь (localStorage)
+      const user = localStorage.getItem('kofibara_user');
+      if (user) accountBtn.textContent = 'Аккаунт';
+
+      accountBtn.addEventListener('click', () => {
+        if (localStorage.getItem('kofibara_user')) {
+          window.location.href = 'menu.html#account';
+        } else {
+          window.location.href = 'menu.html';
+        }
+      });
+    }
     const burger = document.getElementById('burgerBtn');
     const mainNav = document.getElementById('mainNav');
     if (burger && mainNav) {

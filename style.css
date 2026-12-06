@@ -191,6 +191,7 @@ nav a.active { color: var(--accent-dark); }
   padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
 }
 .cart-item .name { font-weight: 700; color: var(--text); }
+.cart-item .name { color: var(--text) !important; }
 .cart-item .qty { color: var(--muted); font-size: 13px; }
 .qty-btn {
   background: var(--card); border: 1px solid var(--border);

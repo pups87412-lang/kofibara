@@ -34,13 +34,83 @@
     .btn-gold { display: inline-block; padding: 16px 36px; border-radius: 12px; font-size: 16px; font-weight: 700; background: var(--gradient-main); color: #4A2E1A; text-decoration: none; box-shadow: 0 4px 20px rgba(240,178,122,0.25); transition: 0.3s; }
     .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,178,122,0.4); }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
     @media (max-width: 720px) {
-      .guide-hero h1 { font-size: 30px; }
-      .guide-article h2 { font-size: 24px; }
-      .guide-article h3 { font-size: 18px; }
-      .guide-article p, .guide-article li { font-size: 15px; }
+      .header-inner { 
+        flex-wrap: nowrap; 
+        padding: 14px 16px; 
+        gap: 12px;
+      }
+      
+      /* Прячем обычную навигацию */
+      nav { 
+        display: none; 
+        position: absolute; 
+        top: 100%; 
+        left: 0; 
+        right: 0; 
+        background: var(--card); 
+        flex-direction: column; 
+        padding: 20px; 
+        border-bottom: 1px solid var(--border); 
+        box-shadow: 0 10px 30px rgba(74,46,26,0.2); 
+        gap: 10px; 
+        z-index: 999; 
+        animation: slideDown 0.35s ease;
+        transform: none;
+      }
+      
+      /* Показываем при клике на бургер */
+      nav.open { 
+        display: flex; 
+      }
+      
+      nav a { 
+        padding: 14px 18px; 
+        border-radius: 12px; 
+        font-size: 16px; 
+        background: var(--bg); 
+        transition: 0.2s;
+        width: 100%;
+        text-align: left;
+      }
+      
+      nav a:hover { 
+        background: var(--accent-soft); 
+        color: var(--accent-dark); 
+      }
+      
+      /* Показываем бургер */
+      .burger-menu { 
+        display: block; 
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 28px;
+        cursor: pointer;
+        padding: 5px;
+        margin-left: auto;
+      }
+      
+      .header-actions { 
+        gap: 8px; 
+        margin-left: 0;
+      }
+      
+      .header-actions .btn { 
+        padding: 8px 14px; 
+        font-size: 13px; 
+      }
+      
+      .logo {
+        font-size: 22px !important;
+      }
     }
-  </style>
+    
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 </head>
 <body>
 

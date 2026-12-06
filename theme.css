@@ -4,31 +4,43 @@
    ============================================ */
 
 :root {
-  /* Основные акценты */
-  --accent: #2DD4BF;          /* мятно-бирюзовый (кнопки, акценты) */
-  --accent-dark: #0D9488;     /* тёмный мятный (hover, текст на светлом) */
-  --accent-light: #5EEAD4;    /* светлый мятный (градиенты) */
-  --accent-soft: #CCFBF1;     /* нежный мятный (фоны блоков) */
+  /* Основные акценты — мятный */
+  --accent: #2DD4BF;
+  --accent-dark: #0D9488;
+  --accent-light: #5EEAD4;
+  --accent-soft: #CCFBF1;
 
-  /* Вторичные */
-  --accent-blue: #38BDF8;     /* голубой (градиенты, вторичные) */
-  --accent-pink: #F472B6;     /* жвачка/клубника (подарки, бейджи) */
-  --accent-yellow: #F59E0B;   /* жёлтый (подарок, предупреждения) */
+  /* Вторичные — голубой */
+  --accent-blue: #38BDF8;
+  --accent-blue-dark: #0EA5E9;
+
+  /* Клубника / жвачка */
+  --accent-pink: #F472B6;
+  --accent-pink-dark: #DB2777;
+  --accent-pink-soft: #FCE7F3;
+
+  /* Жёлтый (подарок, предупреждения) */
+  --accent-yellow: #F59E0B;
+  --accent-yellow-dark: #B45309;
+  --accent-yellow-soft: #FEF3C7;
 
   /* Фоны и текст */
-  --bg: #F0FDFA;              /* фон страницы (очень светлый мятный) */
-  --card: #FFFFFF;            /* карточки */
-  --text: #134E4A;            /* основной текст (тёмно-бирюзовый) */
-  --muted: #5E7A78;           /* вторичный текст */
-  --border: #D1E7E4;          /* границы */
-  --soft: #E6F7F4;            /* мягкий фон */
+  --bg: #F0FDFA;
+  --card: #FFFFFF;
+  --text: #134E4A;
+  --muted: #5E7A78;
+  --border: #D1E7E4;
+  --soft: #E6F7F4;
 
   /* Тени */
   --shadow: 0 4px 20px rgba(45, 212, 191, 0.12);
-  --shadow-strong: 0 8px 30px rgba(45, 212, 191, 0.20);
+  --shadow-strong: 0 8px 30px rgba(45, 212, 191, 0.22);
 
   /* Градиенты */
   --gradient-main: linear-gradient(135deg, #2DD4BF 0%, #38BDF8 100%);
   --gradient-pink: linear-gradient(135deg, #F472B6 0%, #FB7185 100%);
   --gradient-soft: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%);
+
+  /* Старые имена — для совместимости (если где-то ещё остались) */
+  --accent-old: #2DD4BF;
 }

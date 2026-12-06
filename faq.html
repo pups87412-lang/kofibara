@@ -7,9 +7,24 @@
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="style-v2.css" />
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+
+    /* ===== ШАПКА ===== */
+    header { background: rgba(255,248,242,0.95); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-size: 28px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 1px; font-family: 'Playfair Display', Georgia, serif; flex-shrink: 0; }
+    .logo span { color: var(--accent-dark); }
+    nav { display: flex; gap: 28px; flex: 1; justify-content: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; white-space: nowrap; }
+    nav a:hover { color: var(--accent-dark); }
+    nav a.active { color: var(--accent-dark); }
+    .header-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+    .burger-menu { display: none; background: none; border: none; color: var(--text); font-size: 28px; cursor: pointer; padding: 5px; }
+
     .faq-page { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
     .faq-hero { text-align: center; padding: 80px 20px 32px; animation: fadeInUp 0.6s ease both; }
-    .faq-hero h1 { font-size: 48px; color: var(--text); margin-bottom: 16px; }
+    .faq-hero h1 { font-size: 48px; color: var(--text); margin-bottom: 16px; font-family: 'Playfair Display', Georgia, serif; }
     .faq-hero h1 span { color: var(--accent-dark); }
     .faq-hero p { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto; line-height: 1.7; }
     .faq-category { margin-bottom: 48px; animation: fadeInUp 0.6s ease both; }
@@ -23,88 +38,27 @@
     .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; padding: 0 28px; font-size: 16px; color: var(--muted); line-height: 1.8; }
     .faq-item.open .faq-a { max-height: 500px; padding-bottom: 22px; }
     .faq-cta { text-align: center; background: var(--gradient-soft); border-radius: 24px; padding: 60px 32px; margin-top: 60px; border: 1px solid var(--border); animation: fadeInUp 0.6s ease both; }
-    .faq-cta h2 { font-size: 32px; color: var(--text); margin-bottom: 12px; }
+    .faq-cta h2 { font-size: 32px; color: var(--text); margin-bottom: 12px; font-family: 'Playfair Display', Georgia, serif; }
     .faq-cta h2 span { color: var(--accent-dark); }
     .faq-cta p { font-size: 17px; color: var(--muted); margin-bottom: 28px; }
-    .btn-gold { display: inline-block; padding: 16px 36px; border-radius: 12px; font-size: 16px; font-weight: 700; background: var(--gradient-main); color: #4A2E1A; text-decoration: none; box-shadow: 0 4px 20px rgba(240,178,122,0.25); transition: 0.3s; }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,178,122,0.4); }
+    .btn-gold { display: inline-block; padding: 12px 24px; border-radius: 12px; font-size: 14px; font-weight: 700; background: var(--gradient-main); color: #FFFFFF; text-decoration: none; box-shadow: 0 4px 16px rgba(240,178,122,0.3); transition: 0.3s; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,178,122,0.45); }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-      /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+
+    /* ===== МОБИЛЬНОЕ МЕНЮ (ЖЁСТКО) ===== */
     @media (max-width: 720px) {
-      .header-inner { 
-        flex-wrap: nowrap; 
-        padding: 14px 16px; 
-        gap: 12px;
-      }
-      
-      /* Прячем обычную навигацию */
-      nav { 
-        display: none; 
-        position: absolute; 
-        top: 100%; 
-        left: 0; 
-        right: 0; 
-        background: var(--card); 
-        flex-direction: column; 
-        padding: 20px; 
-        border-bottom: 1px solid var(--border); 
-        box-shadow: 0 10px 30px rgba(74,46,26,0.2); 
-        gap: 10px; 
-        z-index: 999; 
-        animation: slideDown 0.35s ease;
-        transform: none;
-      }
-      
-      /* Показываем при клике на бургер */
-      nav.open { 
-        display: flex; 
-      }
-      
-      nav a { 
-        padding: 14px 18px; 
-        border-radius: 12px; 
-        font-size: 16px; 
-        background: var(--bg); 
-        transition: 0.2s;
-        width: 100%;
-        text-align: left;
-      }
-      
-      nav a:hover { 
-        background: var(--accent-soft); 
-        color: var(--accent-dark); 
-      }
-      
-      /* Показываем бургер */
-      .burger-menu { 
-        display: block; 
-        background: none;
-        border: none;
-        color: var(--text);
-        font-size: 28px;
-        cursor: pointer;
-        padding: 5px;
-        margin-left: auto;
-      }
-      
-      .header-actions { 
-        gap: 8px; 
-        margin-left: 0;
-      }
-      
-      .header-actions .btn { 
-        padding: 8px 14px; 
-        font-size: 13px; 
-      }
-      
-      .logo {
-        font-size: 22px !important;
-      }
-    }
-    
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+      html, body { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+      .header-inner { flex-wrap: nowrap !important; padding: 14px 16px !important; gap: 12px !important; }
+      nav { display: none !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; background: var(--card) !important; flex-direction: column !important; padding: 20px !important; border-bottom: 1px solid var(--border) !important; box-shadow: 0 10px 30px rgba(74,46,26,0.2) !important; gap: 10px !important; z-index: 9999 !important; }
+      nav.open { display: flex !important; }
+      nav a { padding: 14px 18px !important; border-radius: 12px !important; font-size: 16px !important; background: var(--bg) !important; width: 100% !important; text-align: left !important; }
+      .burger-menu { display: block !important; }
+      .header-actions { gap: 8px; margin-left: 0; }
+      .logo { font-size: 22px !important; }
+      .faq-hero h1 { font-size: 30px; }
+      .faq-category h2 { font-size: 22px; }
+      .faq-q { font-size: 15px; padding: 18px 20px; }
+      .faq-a { font-size: 14px; padding: 0 20px; }
     }
   </style>
 </head>
@@ -120,8 +74,7 @@
         <a href="faq.html" class="active">FAQ</a>
         <a href="index.html#contacts">Контакты</a>
       </nav>
-          <div class="header-actions">
-        <button class="btn btn-outline" id="accountBtn">Вход</button>
+      <div class="header-actions">
         <button class="burger-menu" id="burgerBtn">☰</button>
       </div>
     </div>
@@ -181,24 +134,9 @@
   </footer>
 
   <script>
-        // ===== КНОПКА АККАУНТА =====
-    const accountBtn = document.getElementById('accountBtn');
-    if (accountBtn) {
-      // Проверяем, вошёл ли пользователь (localStorage)
-      const user = localStorage.getItem('kofibara_user');
-      if (user) accountBtn.textContent = 'Аккаунт';
-
-      accountBtn.addEventListener('click', () => {
-        if (localStorage.getItem('kofibara_user')) {
-          window.location.href = 'menu.html#account';
-        } else {
-          window.location.href = 'menu.html';
-        }
-      });
-    }
     const burger = document.getElementById('burgerBtn');
     const mainNav = document.getElementById('mainNav');
-    if (burger && mainNav) {
+    if (burger) {
       burger.addEventListener('click', () => {
         mainNav.classList.toggle('open');
         burger.textContent = mainNav.classList.contains('open') ? '✕' : '☰';

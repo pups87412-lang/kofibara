@@ -1,23 +1,23 @@
 /* ============================================
-   ТОКИО — Единая палитра цветов
+   ТОКИО — Палитра «Тёплый закат» + клубника
    Меняй значения здесь — цвет поменяется везде
    ============================================ */
 
 :root {
-  /* Основные акценты — мятный */
-  --accent: #2DD4BF;
-  --accent-dark: #0D9488;
-  --accent-light: #5EEAD4;
-  --accent-soft: #CCFBF1;
+  /* Основные — оранжевый закат */
+  --accent: #F97316;           /* оранжевый (кнопки, акценты) */
+  --accent-dark: #C2410C;      /* тёмно-оранжевый (hover, текст) */
+  --accent-light: #FDBA74;     /* персик (светлый) */
+  --accent-soft: #FFF7ED;      /* бледно-персиковый (фоны блоков) */
 
-  /* Вторичные — голубой */
-  --accent-blue: #38BDF8;
-  --accent-blue-dark: #0EA5E9;
+  /* Вторичные — жёлтый */
+  --accent-blue: #FBBF24;      /* жёлтый (вторичный акцент) */
+  --accent-blue-dark: #D97706; /* тёмно-жёлтый */
 
-  /* Клубника / жвачка */
-  --accent-pink: #F472B6;
-  --accent-pink-dark: #DB2777;
-  --accent-pink-soft: #FCE7F3;
+  /* Клубника — отдельный акцент */
+  --accent-pink: #EC4899;      /* клубника (яркая) */
+  --accent-pink-dark: #BE123C; /* бордо/малина (текст, итог) */
+  --accent-pink-soft: #FCE7F3; /* нежный розовый */
 
   /* Жёлтый (подарок, предупреждения) */
   --accent-yellow: #F59E0B;
@@ -25,22 +25,22 @@
   --accent-yellow-soft: #FEF3C7;
 
   /* Фоны и текст */
-  --bg: #F0FDFA;
-  --card: #FFFFFF;
-  --text: #134E4A;
-  --muted: #5E7A78;
-  --border: #D1E7E4;
-  --soft: #E6F7F4;
+  --bg: #FFFBEB;               /* тёплый крем (фон страницы) */
+  --card: #FFFFFF;             /* карточки */
+  --text: #431407;             /* тёмно-коричневый (текст) */
+  --muted: #78716C;            /* серо-коричневый (вторичный текст) */
+  --border: #FED7AA;           /* персиковая граница */
+  --soft: #FFF7ED;             /* мягкий фон */
 
   /* Тени */
-  --shadow: 0 4px 20px rgba(45, 212, 191, 0.12);
-  --shadow-strong: 0 8px 30px rgba(45, 212, 191, 0.22);
+  --shadow: 0 4px 20px rgba(249, 115, 22, 0.12);
+  --shadow-strong: 0 8px 30px rgba(249, 115, 22, 0.22);
 
   /* Градиенты */
-  --gradient-main: linear-gradient(135deg, #2DD4BF 0%, #38BDF8 100%);
-  --gradient-pink: linear-gradient(135deg, #F472B6 0%, #FB7185 100%);
-  --gradient-soft: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%);
+  --gradient-main: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+  --gradient-pink: linear-gradient(135deg, #EC4899 0%, #BE123C 100%);
+  --gradient-soft: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
 
-  /* Старые имена — для совместимости (если где-то ещё остались) */
-  --accent-old: #2DD4BF;
+  /* Старые имена — для совместимости */
+  --accent-old: #F97316;
 }

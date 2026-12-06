@@ -48,12 +48,16 @@ nav a.active { color: var(--accent-dark); }
   text-decoration: none;
 }
 .btn-red {
-  background: var(--gradient-main); color: #4A2E1A;
-  box-shadow: 0 4px 16px rgba(240,178,122,0.3);
+  background: var(--gradient-main) !important;
+  color: #4A2E1A !important;
+  box-shadow: 0 6px 24px rgba(240,178,122,0.35);
+  padding: 16px 32px;
+  font-size: 16px;
+  border-radius: 14px;
 }
 .btn-red:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(240,178,122,0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(240,178,122,0.5);
 }
 .btn-outline {
   background: transparent; color: var(--accent-dark);

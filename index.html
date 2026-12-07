@@ -388,5 +388,30 @@
     updateLiveStatus();
     setInterval(updateLiveStatus, 60000);
   </script>
+    <script>
+    // Запрет масштабирования двойным тапом
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+
+    // Бургер меню
+    const burger = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    if (burger && mainNav) {
+      burger.addEventListener('click', () => {
+        mainNav.classList.toggle('open');
+        burger.textContent = mainNav.classList.contains('open') ? '✕' : '☰';
+      });
+    }
+
+    // Умная кнопка (Вход/Аккаунт)
+    const accountBtn = document.getElementById('accountBtn');
+    if (accountBtn) {
+      if (localStorage.getItem('kofibara_user')) {
+        accountBtn.textContent = 'Аккаунт';
+      }
+      accountBtn.addEventListener('click', () => {
+        window.location.href = 'menu.html';
+      });
+    }
+  </script>
 </body>
 </html>

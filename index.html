@@ -10,20 +10,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
 
-    /* ===== ШАПКА ===== */
-    header { background: rgba(255,248,242,0.95); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
-    .header-inner { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .logo { font-size: 28px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 1px; font-family: 'Playfair Display', Georgia, serif; flex-shrink: 0; }
-    .logo span { color: var(--accent-dark); }
-
-    nav { display: flex; gap: 28px; flex: 1; justify-content: center; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; white-space: nowrap; }
-    nav a:hover { color: var(--accent-dark); }
-    nav a.active { color: var(--accent-dark); }
-
-    .header-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
-    .burger-menu { display: none; background: none; border: none; color: var(--text); font-size: 28px; cursor: pointer; padding: 5px; }
-
     /* ===== HERO ===== */
     .hero-unique { min-height: 90vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 40px; padding: 100px 40px 80px; max-width: 1400px; margin: 0 auto; }
     @media (max-width: 900px) { .hero-unique { grid-template-columns: 1fr; padding: 80px 24px 60px; } }
@@ -142,19 +128,6 @@
     .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* ===== МОБИЛЬНОЕ МЕНЮ (ЖЁСТКО) ===== */
-    @media (max-width: 720px) {
-      html, body { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
-      .header-inner { flex-wrap: nowrap !important; padding: 14px 16px !important; gap: 12px !important; }
-      nav { display: none !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; background: var(--card) !important; flex-direction: column !important; padding: 20px !important; border-bottom: 1px solid var(--border) !important; box-shadow: 0 10px 30px rgba(74,46,26,0.2) !important; gap: 10px !important; z-index: 9999 !important; }
-      nav.open { display: flex !important; }
-      nav a { padding: 14px 18px !important; border-radius: 12px !important; font-size: 16px !important; background: var(--bg) !important; width: 100% !important; text-align: left !important; }
-      .burger-menu { display: block !important; }
-      .header-actions { gap: 8px; margin-left: 0; }
-      .header-actions .btn { padding: 8px 14px; font-size: 13px; }
-      .logo { font-size: 22px !important; }
-    }
   </style>
 </head>
 <body>
@@ -326,7 +299,6 @@
     © КофиБара · Барнаул · 2026
   </footer>
 
-  <!-- ЛАЙТБОКС -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
     <img id="lightboxImg" src="" alt="">
@@ -340,18 +312,12 @@
 
     const burger = document.getElementById('burgerBtn');
     const mainNav = document.getElementById('mainNav');
-    if (burger) {
+    if (burger && mainNav) {
       burger.addEventListener('click', () => {
         mainNav.classList.toggle('open');
         burger.textContent = mainNav.classList.contains('open') ? '✕' : '☰';
       });
     }
-    document.querySelectorAll('#mainNav a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        burger.textContent = '☰';
-      });
-    });
 
     function openLightbox(src) {
       const lb = document.getElementById('lightbox');
@@ -387,20 +353,9 @@
     }
     updateLiveStatus();
     setInterval(updateLiveStatus, 60000);
-  </script>
-    <script>
+
     // Запрет масштабирования двойным тапом
     document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
-
-    // Бургер меню
-    const burger = document.getElementById('burgerBtn');
-    const mainNav = document.getElementById('mainNav');
-    if (burger && mainNav) {
-      burger.addEventListener('click', () => {
-        mainNav.classList.toggle('open');
-        burger.textContent = mainNav.classList.contains('open') ? '✕' : '☰';
-      });
-    }
 
     // Умная кнопка (Вход/Аккаунт)
     const accountBtn = document.getElementById('accountBtn');
